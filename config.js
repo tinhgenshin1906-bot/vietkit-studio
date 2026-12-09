@@ -33,17 +33,18 @@ window.VIETKIT_CONFIG = {
       id: "CODE-PHONGTRO",
       code: "CDPT",
       category: "code",
-      badge: "Sắp mở bán • Tuần 1",
+      badge: "Đang mở bán • Có Live Demo",
       title: "Full Source Code Hệ Thống Quản Lý Nhà Trọ + Hóa Đơn VietQR",
-      summary: "Ứng dụng web Full-Stack hoàn chỉnh (Dashboard thống kê, quản lý hợp đồng, chốt điện nước, xuất hóa đơn PNG kèm VietQR). Kèm Database mẫu & tài liệu ERD.",
+      summary: "Ứng dụng web Full-Stack Node.js + Express + SQLite hoàn chỉnh (Dashboard biểu đồ, quản lý phòng, hợp đồng, chốt điện nước, phiếu thu VietQR). Kèm script MySQL & tài liệu ERD.",
       price: 299000,
       comparePrice: 399000,
+      demoUrl: "demo-phong-tro/index.html",
       deliverables: [
-        "Full Source Code sạch, phân tầng rõ ràng (Frontend + Backend + DB)",
-        "File dữ liệu mẫu & hướng dẫn chạy 1 lệnh",
-        "Tài liệu mô tả hệ thống, sơ đồ ERD & phân quyền"
+        "Full Source Code sạch, chạy ngay bằng 2 lệnh (không lỗi node-gyp)",
+        "Tự khởi tạo dữ liệu mẫu 10 phòng + 6 tháng hóa đơn & kèm schema MySQL",
+        "Tài liệu thiết kế hệ thống, sơ đồ ERD & danh sách REST API đầy đủ"
       ],
-      status: "coming_soon"
+      status: "available"
     },
     {
       id: "CODE-PICKLEBALL",

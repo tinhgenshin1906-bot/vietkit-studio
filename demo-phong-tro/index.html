@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo — Hệ Thống Quản Lý Nhà Trọ Pro + VietQR | VietKit Studio</title>
+  <meta name="description" content="Trải nghiệm trực tiếp hệ thống web quản lý nhà trọ Full-Stack (Dashboard doanh thu, quản lý phòng, hợp đồng, chốt điện nước & xuất hóa đơn VietQR) từ VietKit Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .demo-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #1e293b;
+    }
+    .demo-bar a {
+      background: #10b981;
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>LIVE DEMO:</strong> Hệ thống Quản Lý Nhà Trọ Pro (Full-Stack Node.js + Express + SQLite + VietQR) — Đăng nhập: <code>admin / admin123</code></span>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <a href="../index.html#san-pham">Mua Full Source Code (299.000đ)</a>
+      <a href="../index.html" style="background:#334155;">Về VietKit Studio</a>
+    </div>
+  </div>
+
+  <!-- Màn hình đăng nhập -->
+  <div id="login-view" class="login-screen" style="min-height: calc(100vh - 44px);">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="logo-box">NT</div>
+        <div>
+          <h1>Quản Lý Nhà Trọ Pro</h1>
+          <p>Bản trải nghiệm trực tiếp • VietKit Studio</p>
+        </div>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-user">Tên đăng nhập</label>
+          <input id="login-user" type="text" value="admin" required />
+        </div>
+        <div class="field">
+          <label for="login-pass">Mật khẩu</label>
+          <input id="login-pass" type="password" value="admin123" required />
+        </div>
+        <div id="login-error" class="form-error" style="display:none;"></div>
+        <button class="btn btn-primary btn-full" type="submit">Vào xem Live Demo ngay</button>
+      </form>
+
+      <div class="demo-creds">
+        <strong>Tài khoản demo có sẵn:</strong><br />
+        Quản trị viên: <code>admin</code> / <code>admin123</code><br />
+        *(Mọi thao tác thêm/sửa/tạo hóa đơn VietQR đều hoạt động thật trên trình duyệt.)*
+      </div>
+    </div>
+  </div>
+
+  <!-- Giao diện quản trị chính -->
+  <div id="app-view" class="app-shell" style="display:none;">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="logo-box">NT</div>
+        <div>
+          <strong id="sidebar-house">Nhà Trọ Pro</strong>
+          <small id="sidebar-user">Quản trị viên</small>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-tab="dashboard" type="button">Tổng quan &amp; Doanh thu</button>
+        <button class="nav-item" data-tab="rooms" type="button">Quản lý Phòng trọ</button>
+        <button class="nav-item" data-tab="tenants" type="button">Khách thuê &amp; Hợp đồng</button>
+        <button class="nav-item" data-tab="invoices" type="button">Hóa đơn &amp; VietQR</button>
+        <button class="nav-item" data-tab="settings" type="button">Cài đặt &amp; Bảng giá</button>
+      </nav>
+      <div class="sidebar-foot">
+        <button id="logout-btn" class="btn btn-outline btn-full" type="button">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Tổng quan hệ thống</h2>
+          <p id="page-subtitle">Theo dõi tình trạng phòng, công nợ và doanh thu hàng tháng</p>
+        </div>
+        <div class="topbar-actions">
+          <select id="global-month" class="month-select" aria-label="Chọn kỳ thanh toán">
+            <option value="2026-12">Tháng 12/2026</option>
+            <option value="2026-11">Tháng 11/2026</option>
+            <option value="2026-10">Tháng 10/2026</option>
+            <option value="2026-09">Tháng 09/2026</option>
+          </select>
+          <button id="quick-invoice-btn" class="btn btn-primary" type="button">+ Lập hóa đơn tháng</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="tab-dashboard" class="tab-panel active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Phòng đang thuê</span>
+              <strong id="kpi-occupancy" class="kpi-value">0 / 0</strong>
+              <small id="kpi-occupancy-sub" class="kpi-sub">Tỷ lệ lấp đầy 0%</small>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Phải thu kỳ này</span>
+              <strong id="kpi-billed" class="kpi-value">0đ</strong>
+              <small id="kpi-billed-sub" class="kpi-sub">0 hóa đơn</small>
+            </div>
+            <div class="kpi-card kpi-green">
+              <span class="kpi-label">Đã thu thực tế</span>
+              <strong id="kpi-paid" class="kpi-value">0đ</strong>
+              <small id="kpi-paid-sub" class="kpi-sub">Hoàn thành 0%</small>
+            </div>
+            <div class="kpi-card kpi-red">
+              <span class="kpi-label">Công nợ chưa thu</span>
+              <strong id="kpi-debt" class="kpi-value">0đ</strong>
+              <small id="kpi-debt-sub" class="kpi-sub">0 phòng chưa đóng đủ</small>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3>Biểu đồ doanh thu 6 tháng gần nhất</h3>
+                <span class="legend"><i class="dot-primary"></i>Phải thu &nbsp; <i class="dot-green"></i>Đã thu</span>
+              </div>
+              <canvas id="revenue-chart" width="640" height="270" style="width:100%; height:260px;"></canvas>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Hóa đơn chưa thanh toán đủ</h3>
+                <button class="btn-link" id="goto-invoices-btn" type="button">Xem tất cả →</button>
+              </div>
+              <div id="dash-unpaid-list" class="unpaid-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-rooms" class="tab-panel">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input id="room-search" class="input" type="search" placeholder="Tìm mã phòng, tầng, khách thuê..." />
+              <select id="room-filter-status" class="input" style="width:auto;">
+                <option value="">Tất cả trạng thái</option>
+                <option value="occupied">Đang thuê</option>
+                <option value="vacant">Phòng trống</option>
+                <option value="maintenance">Đang bảo trì</option>
+              </select>
+            </div>
+            <button id="add-room-btn" class="btn btn-primary" type="button">+ Thêm phòng mới</button>
+          </div>
+          <div class="card table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã phòng</th>
+                  <th>Tầng / Diện tích</th>
+                  <th>Giá thuê</th>
+                  <th>Khách hiện tại</th>
+                  <th>Chỉ số gần nhất</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="rooms-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-tenants" class="tab-panel">
+          <div class="toolbar">
+            <p class="muted" style="margin:0;">Quản lý danh sách khách thuê, hợp đồng và tiền đặt cọc.</p>
+            <button id="add-tenant-btn" class="btn btn-primary" type="button">+ Thêm khách thuê</button>
+          </div>
+          <div class="card table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Phòng</th>
+                  <th>Họ tên &amp; SĐT</th>
+                  <th>CCCD</th>
+                  <th>Người / Xe</th>
+                  <th>Tiền cọc</th>
+                  <th>Thời hạn HĐ</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="tenants-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-invoices" class="tab-panel">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <select id="inv-filter-status" class="input" style="width:auto;">
+                <option value="">Tất cả trạng thái thu</option>
+                <option value="unpaid">Chưa thanh toán</option>
+                <option value="partial">Thu một phần</option>
+                <option value="paid">Đã thanh toán</option>
+              </select>
+            </div>
+            <button id="new-invoice-btn" class="btn btn-primary" type="button">+ Chốt điện nước &amp; Tạo hóa đơn</button>
+          </div>
+          <div class="card table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã HĐ / Kỳ</th>
+                  <th>Phòng &amp; Khách</th>
+                  <th>Tiền phòng</th>
+                  <th>Điện / Nước</th>
+                  <th>Dịch vụ + Khác</th>
+                  <th>Tổng tiền</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="invoices-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-settings" class="tab-panel">
+          <div class="card" style="max-width: 780px;">
+            <h3 style="margin-top:0;">Cấu hình Nhà trọ, Bảng giá &amp; Tài khoản VietQR</h3>
+            <form id="settings-form">
+              <div class="form-grid">
+                <div class="field"><label>Tên nhà trọ</label><input name="house_name" required /></div>
+                <div class="field"><label>Số điện thoại chủ trọ</label><input name="house_phone" /></div>
+                <div class="field span-2"><label>Địa chỉ</label><input name="house_address" /></div>
+                <div class="field"><label>Giá điện (đ/kWh)</label><input name="elec_rate" type="number" min="0" required /></div>
+                <div class="field"><label>Giá nước (đ/m³)</label><input name="water_rate" type="number" min="0" required /></div>
+                <div class="field"><label>Phí Wifi / phòng</label><input name="wifi_fee" type="number" min="0" /></div>
+                <div class="field"><label>Phí rác / phòng</label><input name="trash_fee" type="number" min="0" /></div>
+                <div class="field"><label>Phí gửi xe / xe</label><input name="parking_fee" type="number" min="0" /></div>
+                <div class="field">
+                  <label>Ngân hàng VietQR</label>
+                  <select name="bank_id">
+                    <option value="VCB">Vietcombank (VCB)</option>
+                    <option value="TCB">Techcombank (TCB)</option>
+                    <option value="MB">MB Bank (MB)</option>
+                    <option value="BIDV">BIDV</option>
+                    <option value="ACB">ACB</option>
+                    <option value="VPB">VPBank</option>
+                    <option value="TPB">TPBank</option>
+                    <option value="ICB">VietinBank</option>
+                  </select>
+                </div>
+                <div class="field"><label>Số tài khoản nhận tiền</label><input name="bank_acc" required /></div>
+                <div class="field"><label>Tên chủ TK (KHÔNG DẤU)</label><input name="bank_owner" required /></div>
+                <div class="field span-2"><label>Ghi chú cuối phiếu thu</label><input name="bill_note" /></div>
+              </div>
+              <div style="margin-top:16px;">
+                <button class="btn btn-primary" type="submit">Lưu cài đặt hệ thống</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Tiêu đề</h3>
+        <button id="modal-close" class="icon-btn" type="button">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="demo-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

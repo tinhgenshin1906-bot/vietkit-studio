@@ -81,9 +81,12 @@
                 <span class="price-now">${formatVnd(p.price)}</span>
                 ${p.comparePrice ? `<span class="price-old">${formatVnd(p.comparePrice)}</span>` : ""}
               </div>
-              <button class="btn ${btnClass} btn-sm" type="button" data-product-id="${p.id}">
-                ${btnText}
-              </button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                ${p.demoUrl ? `<a class="btn btn-soft btn-sm" href="${p.demoUrl}" target="_blank" rel="noopener">Live Demo</a>` : ""}
+                <button class="btn ${btnClass} btn-sm" type="button" data-product-id="${p.id}">
+                  ${btnText}
+                </button>
+              </div>
             </div>
           </article>
         `;
