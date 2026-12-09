@@ -263,7 +263,8 @@ body {
   border-bottom: 1px solid #f1f5f9;
   vertical-align: middle;
 }
-.actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+.actions-cell { display: flex; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+.actions-cell .btn { white-space: nowrap; }
 
 .badge {
   display: inline-block;
