@@ -1,0 +1,97 @@
+// Cấu hình trung tâm VietKit Studio
+// Cập nhật contactEmail ngay sau khi có Gmail dự án
+window.VIETKIT_CONFIG = {
+  brandName: "VietKit Studio",
+  tagline: "Công cụ web miễn phí, mã nguồn thực chiến & mẫu quản trị số cho người Việt",
+  contactEmail: "tinhgenshin1906@gmail.com",
+  bank: {
+    id: "VCB",
+    bin: "970436",
+    name: "Vietcombank",
+    accountNo: "1031183832",
+    accountName: "NGUYEN TRONG TINH",
+    fallbackQr: "assets/vietqr-vcb.png"
+  },
+  products: [
+    {
+      id: "PT-EXCEL-PRO",
+      code: "PTEX",
+      category: "excel",
+      badge: "Đang mở bán • Giao ngay qua Email",
+      title: "Bộ Bảng Tính Quản Lý Phòng Trọ Tự Động (Google Sheets & Excel)",
+      summary: "Quản lý 5–50 phòng, tự động tính điện nước theo chỉ số cũ/mới, tạo mã VietQR tự động cho từng phòng, phiếu thu 1 chạm gửi Zalo & sổ thu chi 12 tháng.",
+      price: 99000,
+      comparePrice: 169000,
+      deliverables: [
+        "File Google Sheets bản chuẩn (tự hiện ảnh mã VietQR trong ô cho cả 50 phòng)",
+        "File Microsoft Excel (.xlsx) gồm 6 sheet & hơn 700 công thức tự động",
+        "Tài liệu hướng dẫn sử dụng chi tiết trong 5 phút"
+      ],
+      status: "available"
+    },
+    {
+      id: "CODE-PHONGTRO",
+      code: "CDPT",
+      category: "code",
+      badge: "Sắp mở bán • Tuần 1",
+      title: "Full Source Code Hệ Thống Quản Lý Nhà Trọ + Hóa Đơn VietQR",
+      summary: "Ứng dụng web Full-Stack hoàn chỉnh (Dashboard thống kê, quản lý hợp đồng, chốt điện nước, xuất hóa đơn PNG kèm VietQR). Kèm Database mẫu & tài liệu ERD.",
+      price: 299000,
+      comparePrice: 399000,
+      deliverables: [
+        "Full Source Code sạch, phân tầng rõ ràng (Frontend + Backend + DB)",
+        "File dữ liệu mẫu & hướng dẫn chạy 1 lệnh",
+        "Tài liệu mô tả hệ thống, sơ đồ ERD & phân quyền"
+      ],
+      status: "coming_soon"
+    },
+    {
+      id: "CODE-PICKLEBALL",
+      code: "CDPB",
+      category: "code",
+      badge: "Sắp mở bán • Tuần 1",
+      title: "Full Source Code Website Đặt Lịch Sân Cầu Lông & Pickleball",
+      summary: "Lịch trống theo khung giờ thời gian thực, tính giá giờ vàng tự động, giỏ đặt nhiều sân, thanh toán đặt cọc VietQR & trang Admin quản lý doanh thu.",
+      price: 349000,
+      comparePrice: 449000,
+      deliverables: [
+        "Full Source Code chạy ngay + Live Demo kiểm chứng",
+        "Cơ sở dữ liệu chuẩn hóa & tài liệu cài đặt chi tiết",
+        "Hỗ trợ kỹ thuật cài đặt qua Email"
+      ],
+      status: "coming_soon"
+    },
+    {
+      id: "SVC-LANDING",
+      code: "SVLP",
+      category: "service",
+      badge: "Đang nhận đơn • Giao 24–48h",
+      title: "Thiết Kế & Triển Khai Landing Page Bán Hàng / Giới Thiệu Dịch Vụ",
+      summary: "Trang đích tải dưới 1 giây, chuẩn hiển thị di động & SEO tiếng Việt, tích hợp nút gọi/Zalo/VietQR. Lưu trữ miễn phí trọn đời, bàn giao toàn bộ mã nguồn.",
+      price: 590000,
+      comparePrice: 890000,
+      deliverables: [
+        "Giao diện thiết kế riêng theo ngành nghề của bạn",
+        "Tối ưu tốc độ & SEO cơ bản, chạy tốt trên mọi điện thoại",
+        "Bàn giao 100% mã nguồn & hướng dẫn chỉnh sửa nội dung"
+      ],
+      status: "available"
+    },
+    {
+      id: "SVC-AUTO-SHEET",
+      code: "SVAT",
+      category: "service",
+      badge: "Đang nhận đơn • Giao 48h",
+      title: "Thiết Kế Bảng Tính Tự Động / Tool Xử Lý Dữ Liệu Theo Yêu Cầu",
+      summary: "Tự động hóa file Excel, Google Sheets, Google Apps Script hoặc công cụ Python giúp hộ kinh doanh & văn phòng tiết kiệm hàng giờ nhập liệu mỗi tuần.",
+      price: 490000,
+      comparePrice: 750000,
+      deliverables: [
+        "Phân tích quy trình thực tế và thiết kế công thức/script sạch",
+        "Kiểm thử trên dữ liệu mẫu, chống lỗi thao tác",
+        "Tài liệu hướng dẫn sử dụng ngắn gọn, dễ hiểu"
+      ],
+      status: "available"
+    }
+  ]
+};

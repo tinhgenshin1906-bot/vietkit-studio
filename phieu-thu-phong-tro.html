@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tạo Phiếu Thu Tiền Phòng Trọ &amp; Hóa Đơn Kèm Mã VietQR Miễn Phí | VietKit Studio</title>
+  <meta name="description" content="Công cụ tạo phiếu thu tiền phòng trọ, tính tiền điện nước theo chỉ số cũ mới và xuất ảnh hóa đơn kèm mã VietQR chuyển khoản gửi Zalo miễn phí 100%." />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">VK</span>
+        <span>VietKit Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="active" href="phieu-thu-phong-tro.html">Tạo Phiếu Thu VietQR</a>
+        <a href="index.html#cong-cu">Công cụ miễn phí</a>
+        <a href="index.html#san-pham">Sản phẩm &amp; Dịch vụ</a>
+        <a href="index.html#faq">Hỏi đáp</a>
+      </nav>
+      <a class="btn btn-secondary btn-sm" href="index.html">Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top: 28px;">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 20px;">
+        <div>
+          <span class="badge badge-free" style="margin-bottom: 8px;">Miễn phí 100% • Không cần đăng nhập</span>
+          <h1 style="margin: 0 0 6px; font-size: clamp(1.45rem, 2.6vw, 2rem); letter-spacing: -0.02em;">
+            Tạo Phiếu Thu Tiền Phòng Trọ &amp; Hóa Đơn VietQR
+          </h1>
+          <p>Tự động tính điện nước, tạo mã VietQR điền sẵn số tiền &amp; xuất ảnh PNG sắc nét gửi thẳng qua Zalo cho khách.</p>
+        </div>
+        <button id="reset-btn" class="btn btn-secondary btn-sm" type="button">Đặt lại dữ liệu mẫu</button>
+      </div>
+
+      <div class="tool-layout">
+        <!-- Cột nhập liệu -->
+        <section class="panel" aria-label="Biểu mẫu nhập thông tin phiếu thu">
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-tab active" data-mode="rent" type="button">Phiếu thu tiền phòng trọ</button>
+            <button class="mode-tab" data-mode="shop" type="button">Hóa đơn bán hàng nhanh</button>
+          </div>
+
+          <div class="form-section-title">1. Thông tin chung</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="house-name">Tên nhà trọ / Cửa hàng</label>
+              <input id="house-name" type="text" value="Nhà Trọ An Bình" placeholder="VD: Nhà Trọ An Bình" />
+            </div>
+            <div class="field">
+              <label for="bill-month">Kỳ thanh toán / Ngày lập</label>
+              <input id="bill-month" type="text" value="Tháng 12/2026" placeholder="VD: Tháng 12/2026" />
+            </div>
+            <div class="field">
+              <label for="room-label" id="room-label-text">Số phòng / Mã đơn</label>
+              <input id="room-label" type="text" value="Phòng 201" placeholder="VD: Phòng 201" />
+            </div>
+            <div class="field">
+              <label for="tenant-name">Tên khách thuê / Khách hàng</label>
+              <input id="tenant-name" type="text" value="Nguyễn Minh Anh" placeholder="VD: Nguyễn Minh Anh" />
+            </div>
+          </div>
+
+          <!-- Khu vực nhập cho chế độ Phòng Trọ -->
+          <div id="rent-fields">
+            <div class="form-section-title">2. Tiền phòng, Điện &amp; Nước</div>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="room-price">Tiền thuê phòng (VNĐ)</label>
+                <input id="room-price" type="number" min="0" step="50000" value="3200000" />
+              </div>
+            </div>
+
+            <div class="form-grid-3" style="margin-top: 10px;">
+              <div class="field">
+                <label for="elec-old">Số điện cũ</label>
+                <input id="elec-old" type="number" min="0" value="1240" />
+              </div>
+              <div class="field">
+                <label for="elec-new">Số điện mới</label>
+                <input id="elec-new" type="number" min="0" value="1325" />
+              </div>
+              <div class="field">
+                <label for="elec-rate">Đơn giá điện (đ/kWh)</label>
+                <input id="elec-rate" type="number" min="0" step="100" value="3800" />
+              </div>
+            </div>
+
+            <div class="form-grid" style="margin-top: 10px;">
+              <div class="field span-2">
+                <label for="water-mode">Cách tính tiền nước</label>
+                <select id="water-mode">
+                  <option value="meter">Tính theo chỉ số đồng hồ (m³)</option>
+                  <option value="person">Tính khoán theo số người</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="water-meter-group" class="form-grid-3" style="margin-top: 10px;">
+              <div class="field">
+                <label for="water-old">Số nước cũ</label>
+                <input id="water-old" type="number" min="0" value="58" />
+              </div>
+              <div class="field">
+                <label for="water-new">Số nước mới</label>
+                <input id="water-new" type="number" min="0" value="65" />
+              </div>
+              <div class="field">
+                <label for="water-rate">Đơn giá nước (đ/m³)</label>
+                <input id="water-rate" type="number" min="0" step="1000" value="18000" />
+              </div>
+            </div>
+
+            <div id="water-person-group" class="form-grid" style="margin-top: 10px; display: none;">
+              <div class="field">
+                <label for="water-people">Số người ở</label>
+                <input id="water-people" type="number" min="1" value="2" />
+              </div>
+              <div class="field">
+                <label for="water-per-person">Giá nước mỗi người (đ/tháng)</label>
+                <input id="water-per-person" type="number" min="0" step="10000" value="100000" />
+              </div>
+            </div>
+
+            <div class="form-section-title">3. Dịch vụ &amp; Phụ thu khác</div>
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="fee-wifi">Internet / Wifi (đ)</label>
+                <input id="fee-wifi" type="number" min="0" step="10000" value="100000" />
+              </div>
+              <div class="field">
+                <label for="fee-trash">Rác / Vệ sinh (đ)</label>
+                <input id="fee-trash" type="number" min="0" step="5000" value="30000" />
+              </div>
+              <div class="field">
+                <label for="fee-parking">Gửi xe (đ)</label>
+                <input id="fee-parking" type="number" min="0" step="10000" value="100000" />
+              </div>
+            </div>
+            <div class="form-grid" style="margin-top: 10px;">
+              <div class="field">
+                <label for="fee-other">Phụ thu khác (đ)</label>
+                <input id="fee-other" type="number" min="0" step="10000" value="0" />
+              </div>
+              <div class="field">
+                <label for="fee-discount">Giảm trừ / Đã cọc trước (đ)</label>
+                <input id="fee-discount" type="number" min="0" step="10000" value="0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Khu vực nhập cho chế độ Hóa đơn bán hàng -->
+          <div id="shop-fields" style="display: none;">
+            <div class="form-section-title">2. Danh sách hàng hóa / dịch vụ</div>
+            <div id="shop-items-list"></div>
+            <button id="add-shop-item-btn" class="btn btn-soft btn-sm" type="button" style="margin-top: 6px;">+ Thêm dòng sản phẩm</button>
+            <div class="form-grid" style="margin-top: 12px;">
+              <div class="field">
+                <label for="shop-ship">Phí giao hàng (đ)</label>
+                <input id="shop-ship" type="number" min="0" step="5000" value="0" />
+              </div>
+              <div class="field">
+                <label for="shop-discount">Giảm giá (đ)</label>
+                <input id="shop-discount" type="number" min="0" step="5000" value="0" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section-title">4. Tài khoản nhận tiền (Tự sinh mã VietQR)</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="bank-id">Ngân hàng nhận tiền</label>
+              <select id="bank-id"></select>
+            </div>
+            <div class="field">
+              <label for="bank-acc">Số tài khoản của bạn</label>
+              <input id="bank-acc" type="text" value="" placeholder="Nhập số tài khoản nhận tiền" />
+            </div>
+            <div class="field">
+              <label for="bank-owner">Tên chủ tài khoản (không dấu)</label>
+              <input id="bank-owner" type="text" value="" placeholder="VD: NGUYEN VAN A" />
+            </div>
+            <div class="field">
+              <label for="bank-memo">Nội dung chuyển khoản</label>
+              <input id="bank-memo" type="text" value="" placeholder="Để trống sẽ tự tạo theo tên phòng" />
+            </div>
+            <div class="field span-2">
+              <label for="bill-note">Ghi chú cuối phiếu</label>
+              <input id="bill-note" type="text" value="Vui lòng thanh toán trước ngày 05 hàng tháng. Cảm ơn bạn!" />
+            </div>
+          </div>
+          <p class="inline-note" style="margin-top: 10px;">
+            Thông tin nhà trọ, đơn giá điện nước và tài khoản ngân hàng được tự động lưu trên máy của bạn cho kỳ thu tiền tháng sau.
+          </p>
+        </section>
+
+        <!-- Cột xem trước & Xuất PNG -->
+        <aside class="preview-sticky">
+          <div id="receipt-card" class="receipt-card">
+            <div class="receipt-header">
+              <div class="receipt-header-top">
+                <div>
+                  <p id="pv-house" class="receipt-house">Nhà Trọ An Bình</p>
+                  <p id="pv-title-sub" class="receipt-sub">PHIẾU BÁO TIỀN PHÒNG • Tháng 12/2026</p>
+                </div>
+                <span id="pv-room-badge" class="receipt-room-badge">Phòng 201</span>
+              </div>
+            </div>
+
+            <div class="receipt-body">
+              <div class="receipt-meta">
+                <span>Khách hàng: <strong id="pv-tenant">Nguyễn Minh Anh</strong></span>
+                <span id="pv-date"></span>
+              </div>
+
+              <table class="receipt-table">
+                <thead>
+                  <tr>
+                    <th>Khoản mục</th>
+                    <th>Thành tiền</th>
+                  </tr>
+                </thead>
+                <tbody id="pv-rows"></tbody>
+              </table>
+
+              <div class="receipt-total-box">
+                <span class="receipt-total-label">TỔNG CẦN THANH TOÁN</span>
+                <span id="pv-total" class="receipt-total-amount">0đ</span>
+              </div>
+
+              <div id="pv-qr-box" class="receipt-qr-box">
+                <img id="pv-qr-img" class="receipt-qr-img" alt="Mã VietQR thanh toán" />
+                <div class="receipt-qr-info">
+                  <div><strong>Quét VietQR để chuyển khoản nhanh</strong></div>
+                  <div style="margin-top: 4px;">NH: <strong id="pv-bank-name">-</strong></div>
+                  <div>STK: <strong id="pv-bank-acc">-</strong></div>
+                  <div>Chủ TK: <strong id="pv-bank-owner">-</strong></div>
+                  <div>Nội dung: <strong id="pv-bank-memo">-</strong></div>
+                </div>
+              </div>
+
+              <div id="pv-qr-empty" style="background:#f8fafc; border:1px dashed #cbd5e1; border-radius:12px; padding:12px 14px; font-size:0.84rem; color:#475569; text-align:center;">
+                Nhập <strong>Số tài khoản ngân hàng</strong> ở mục 4 bên trái để tự động hiện mã <strong>VietQR</strong> điền sẵn số tiền trên phiếu thu.
+              </div>
+
+              <p id="pv-note" class="receipt-note"></p>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button id="download-png-btn" class="btn btn-primary" type="button">Tải ảnh PNG gửi Zalo</button>
+            <button id="copy-zalo-btn" class="btn btn-secondary" type="button">Copy tin nhắn gửi Zalo</button>
+          </div>
+
+          <div class="upsell-banner">
+            <h4>Bạn đang quản lý từ 5–100 phòng trọ hoặc cần phần mềm riêng?</h4>
+            <p>
+              VietKit Studio cung cấp <strong>Bộ bảng tính Quản lý phòng trọ tự động (99k)</strong> và <strong>Full Source Code Web Quản lý nhà trọ (299k)</strong> giúp chốt điện nước và tạo QR hàng loạt chỉ trong 1 phút.
+            </p>
+            <a class="btn btn-soft btn-sm" href="index.html#san-pham">Xem giải pháp quản lý nâng cao →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>VietKit Studio</strong> — Công cụ tạo phiếu thu tiền phòng trọ &amp; hóa đơn VietQR miễn phí.</div>
+      <div><a href="index.html">Quay lại trang chủ VietKit Studio</a></div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="tool-phieu-thu.js"></script>
+</body>
+</html>
