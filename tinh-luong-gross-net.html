@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính Lương Gross – Net &amp; Thuế TNCN Mới Nhất 2026 (Biểu Thuế 5 Bậc) | VietKit Studio</title>
+  <meta name="description" content="Công cụ quy đổi lương Gross sang Net và Net sang Gross chuẩn Luật Thuế TNCN mới nhất 2026 (giảm trừ bản thân 15,5 triệu, người phụ thuộc 6,2 triệu, biểu thuế 5 bậc) kèm so sánh tiết kiệm thuế & chia chi tiêu 50/30/20." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">VK</span>
+        <span>VietKit Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="phieu-thu-phong-tro.html">Phiếu Thu VietQR</a>
+        <a href="menu-qr.html">Tạo Menu QR</a>
+        <a class="active" href="tinh-luong-gross-net.html">Tính Lương Gross–Net</a>
+        <a href="index.html#san-pham">Sản phẩm &amp; Dịch vụ</a>
+      </nav>
+      <a class="btn btn-secondary btn-sm" href="index.html">Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:28px;">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="badge badge-live" style="margin-bottom:8px;">Cập nhật Luật Thuế TNCN 2026 • Giảm trừ 15,5tr &amp; Biểu thuế 5 bậc</span>
+          <h1 style="margin:0 0 6px; font-size: clamp(1.45rem, 2.6vw, 2rem);">Tính Lương Gross – Net &amp; Thuế TNCN 2026</h1>
+          <p>Quy đổi chính xác 2 chiều Gross ↔ Net, so sánh số thuế tiết kiệm được so với biểu thuế cũ và gợi ý phân bổ chi tiêu 50/30/20.</p>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <section class="panel">
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-tab active" data-dir="g2n" type="button">Gross → Net</button>
+            <button class="mode-tab" data-dir="n2g" type="button">Net → Gross</button>
+          </div>
+
+          <div class="form-section-title">1. Thông số thu nhập &amp; Quy định áp dụng</div>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="sal-input" id="sal-label">Mức lương Gross hàng tháng (VNĐ)</label>
+              <input id="sal-input" type="number" min="0" step="500000" value="25000000" />
+            </div>
+            <div class="field">
+              <label for="tax-regime">Biểu thuế áp dụng</label>
+              <select id="tax-regime">
+                <option value="2026" selected>Mới nhất 2026 (15,5tr / 6,2tr • 5 bậc)</option>
+                <option value="2025">Quy định cũ (11tr / 4,4tr • 7 bậc)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dependents">Số người phụ thuộc</label>
+              <input id="dependents" type="number" min="0" max="20" value="0" />
+            </div>
+            <div class="field">
+              <label for="ins-mode">Mức lương đóng bảo hiểm</label>
+              <select id="ins-mode">
+                <option value="full">Đóng trên lương chính thức</option>
+                <option value="custom">Đóng trên mức khác</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="region">Vùng lương tối thiểu (trần BHTN)</label>
+              <select id="region">
+                <option value="1">Vùng I (4.960.000đ)</option>
+                <option value="2">Vùng II (4.410.000đ)</option>
+                <option value="3">Vùng III (3.860.000đ)</option>
+                <option value="4">Vùng IV (3.450.000đ)</option>
+              </select>
+            </div>
+            <div id="custom-ins-wrap" class="field span-2" style="display:none;">
+              <label for="custom-ins">Mức lương đóng BHXH/BHYT/BHTN (VNĐ)</label>
+              <input id="custom-ins" type="number" min="0" step="100000" value="6000000" />
+            </div>
+          </div>
+
+          <div class="form-section-title">2. Tỷ lệ trích bảo hiểm người lao động</div>
+          <p class="inline-note" style="margin:0;">
+            BHXH: <strong>8%</strong> • BHYT: <strong>1,5%</strong> (trần 20 × lương cơ sở 2.340.000đ = 46.800.000đ) • BHTN: <strong>1%</strong> (trần 20 × lương tối thiểu vùng).
+          </p>
+        </section>
+
+        <aside class="preview-sticky">
+          <div class="receipt-card">
+            <div class="receipt-header">
+              <div class="receipt-header-top">
+                <div>
+                  <p class="receipt-house">KẾT QUẢ QUY ĐỔI LƯƠNG</p>
+                  <p id="res-regime-sub" class="receipt-sub">Áp dụng quy định mới 2026 (Biểu thuế 5 bậc)</p>
+                </div>
+                <span id="res-dir-badge" class="receipt-room-badge">Gross → Net</span>
+              </div>
+            </div>
+            <div class="receipt-body">
+              <div class="receipt-total-box" style="margin-bottom:12px;">
+                <div>
+                  <span class="receipt-total-label" id="res-main-label">LƯƠNG NET THỰC NHẬN</span>
+                  <div class="inline-note" id="res-saving-note"></div>
+                </div>
+                <span id="res-main-val" class="receipt-total-amount">0đ</span>
+              </div>
+
+              <table class="receipt-table">
+                <thead><tr><th>Diễn giải chi tiết</th><th>Số tiền</th></tr></thead>
+                <tbody id="res-tbody"></tbody>
+              </table>
+
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-top:10px;">
+                <div style="font-size:0.84rem; font-weight:700; margin-bottom:6px; color:#0f172a;">Gợi ý phân bổ lương Net theo quy tắc 50 / 30 / 20</div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; font-size:0.8rem;">
+                  <div style="background:#fff; padding:8px; border-radius:8px; border:1px solid #e2e8f0;">
+                    <div style="color:#64748b;">50% Thiết yếu</div>
+                    <strong id="b-50" style="color:#0f766e;">0đ</strong>
+                  </div>
+                  <div style="background:#fff; padding:8px; border-radius:8px; border:1px solid #e2e8f0;">
+                    <div style="color:#64748b;">30% Mong muốn</div>
+                    <strong id="b-30" style="color:#0369a1;">0đ</strong>
+                  </div>
+                  <div style="background:#fff; padding:8px; border-radius:8px; border:1px solid #e2e8f0;">
+                    <div style="color:#64748b;">20% Tiết kiệm</div>
+                    <strong id="b-20" style="color:#15803d;">0đ</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="upsell-banner">
+            <h4>Cần bảng tính quản lý dòng tiền, chấm công hoặc phần mềm quản trị riêng?</h4>
+            <p>Khám phá kho mẫu bảng tính tự động &amp; giải pháp phần mềm gọn nhẹ tại <strong>VietKit Studio</strong>.</p>
+            <a class="btn btn-soft btn-sm" href="index.html#san-pham">Xem sản phẩm &amp; dịch vụ →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>VietKit Studio</strong> — Công cụ tính lương Gross–Net &amp; Thuế TNCN 2026 miễn phí.</div>
+      <div><a href="index.html">Quay lại trang chủ</a></div>
+    </div>
+  </footer>
+  <script src="tool-luong.js"></script>
+</body>
+</html>

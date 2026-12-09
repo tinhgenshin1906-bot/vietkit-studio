@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo — Website Bán Hàng Công Nghệ + Voucher &amp; VietQR | VietKit Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .demo-bar { background: #1e1b4b; color: #e0e7ff; padding: 8px 16px; font-size: 0.83rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .demo-bar a { background: #4f46e5; color: #fff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>LIVE DEMO:</strong> Website Bán Hàng E-Commerce TechShop Pro (Node.js + SQLite + Voucher + VietQR) — Admin: <code>admin / admin123</code></span>
+    <div style="display:flex; gap:8px;">
+      <a href="../index.html#san-pham">Mua Full Source Code (349.000đ)</a>
+      <a href="../index.html" style="background:#334155;">Về VietKit Studio</a>
+    </div>
+  </div>
+
+  <header class="shop-header">
+    <div class="container head-bar">
+      <div class="brand">
+        <span class="brand-dot">TS</span>
+        <div>
+          <strong>TechShop Pro</strong>
+          <small>Gear Công Nghệ Chính Hãng • Freeship từ 800k</small>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button class="tab-btn active" data-view="store" type="button">Cửa hàng</button>
+        <button class="tab-btn" data-view="admin" type="button">Quản trị (Admin)</button>
+        <button id="open-cart-btn" class="btn btn-primary btn-sm" type="button">Giỏ hàng (<span id="cart-count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-body">
+    <section id="view-store" class="view active">
+      <div class="voucher-strip">
+        <span><strong>Mã ưu đãi (bấm để chọn):</strong></span>
+        <span class="v-chip" data-copy-v="GIAM10">GIAM10 (Giảm 10% đơn ≥ 500k)</span>
+        <span class="v-chip" data-copy-v="GIAM50K">GIAM50K (Giảm 50k đơn ≥ 300k)</span>
+        <span class="v-chip" data-copy-v="FREESHIP">FREESHIP (Giảm 30k ship)</span>
+      </div>
+      <div class="filter-row">
+        <div id="cat-bar" class="cat-bar"></div>
+        <div class="search-sort">
+          <input id="search-input" class="input" type="search" placeholder="Tìm bàn phím, chuột, tai nghe..." />
+          <select id="sort-select" class="input" style="width:auto;">
+            <option value="">Sắp xếp mặc định</option>
+            <option value="price_asc">Giá tăng dần</option>
+            <option value="price_desc">Giá giảm dần</option>
+          </select>
+        </div>
+      </div>
+      <div id="product-grid" class="prod-grid"></div>
+    </section>
+
+    <section id="view-admin" class="view">
+      <div id="adm-login" class="card" style="max-width:420px; margin:20px auto;">
+        <h2 style="margin-top:0;">Đăng nhập Quản trị TechShop</h2>
+        <p class="muted">Tài khoản demo: <code>admin</code> / <code>admin123</code></p>
+        <form id="adm-login-form">
+          <div class="field"><label>Tài khoản</label><input id="adm-u" value="admin" required /></div>
+          <div class="field"><label>Mật khẩu</label><input id="adm-p" type="password" value="admin123" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Đăng nhập</button>
+        </form>
+      </div>
+      <div id="adm-panel" style="display:none;">
+        <div class="kpi-grid">
+          <div class="kpi"><span class="muted">Tổng đơn hàng</span><strong id="k-orders">0</strong></div>
+          <div class="kpi kpi-amber"><span class="muted">Đơn chờ xác nhận</span><strong id="k-pend">0</strong></div>
+          <div class="kpi kpi-green"><span class="muted">Doanh thu ghi nhận</span><strong id="k-rev">0đ</strong></div>
+        </div>
+        <div class="card" style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="margin:0;">Quản lý Đơn hàng</h3>
+            <button id="adm-logout" class="btn btn-secondary btn-sm" type="button">Đăng xuất</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead><tr><th>Mã đơn</th><th>Khách hàng &amp; Địa chỉ</th><th>Sản phẩm</th><th>Thanh toán</th><th>Tổng tiền</th><th>Trạng thái</th><th>Cập nhật</th></tr></thead>
+              <tbody id="adm-orders"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Tồn kho Sản phẩm</h3>
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead><tr><th>SKU</th><th>Sản phẩm</th><th>Danh mục</th><th>Giá bán</th><th>Tồn kho</th></tr></thead>
+              <tbody id="adm-stock"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cart-modal" class="modal-bg">
+    <div class="modal-card">
+      <button id="cart-close" class="modal-x" type="button">×</button>
+      <div id="cart-step-1">
+        <h2 style="margin-top:0;">Giỏ hàng &amp; Thanh toán</h2>
+        <div id="cart-list" class="cart-list"></div>
+        <div class="voucher-box">
+          <input id="voucher-input" class="input" placeholder="Nhập mã giảm giá (VD: GIAM10)" />
+          <button id="apply-voucher-btn" class="btn btn-secondary btn-sm" type="button">Áp mã</button>
+        </div>
+        <div class="summary-box">
+          <div class="s-row"><span>Tạm tính:</span><strong id="s-sub">0đ</strong></div>
+          <div class="s-row"><span>Giảm giá voucher:</span><strong id="s-disc" style="color:#dc2626;">0đ</strong></div>
+          <div class="s-row"><span>Phí vận chuyển (Freeship ≥ 800k):</span><strong id="s-ship">0đ</strong></div>
+          <div class="s-row s-total"><span>TỔNG THANH TOÁN:</span><strong id="s-tot">0đ</strong></div>
+        </div>
+        <form id="checkout-form">
+          <div class="field"><label>Họ tên người nhận *</label><input id="co-name" required placeholder="VD: Nguyễn Văn A" /></div>
+          <div class="field"><label>Số điện thoại *</label><input id="co-phone" required placeholder="VD: 0912345678" /></div>
+          <div class="field"><label>Địa chỉ giao hàng *</label><input id="co-addr" required placeholder="Số nhà, đường, quận/huyện" /></div>
+          <div style="display:flex; gap:18px; margin:8px 0 12px; font-size:0.88rem; font-weight:600;">
+            <label><input type="radio" name="co_pay" value="vietqr" checked /> Chuyển khoản VietQR</label>
+            <label><input type="radio" name="co_pay" value="cod" /> Thanh toán COD</label>
+          </div>
+          <button id="place-order-btn" class="btn btn-primary btn-full" type="submit" disabled>Đặt hàng ngay</button>
+        </form>
+      </div>
+      <div id="cart-step-2" style="display:none;"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="demo-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

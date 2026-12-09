@@ -81,6 +81,23 @@ window.VIETKIT_CONFIG = {
       status: "available"
     },
     {
+      id: "CODE-ECOMMERCE",
+      code: "CDEC",
+      category: "code",
+      badge: "Đang mở bán • Có Live Demo",
+      title: "Full Source Code Website Bán Hàng Công Nghệ + Voucher & VietQR",
+      summary: "Website E-Commerce Full-Stack hoàn chỉnh: lọc danh mục, sắp xếp giá, giỏ hàng, kiểm tra mã giảm giá (GIAM10, GIAM50K), tự trừ tồn kho, VietQR/COD & trang quản trị Admin.",
+      price: 349000,
+      comparePrice: 449000,
+      demoUrl: "demo-ban-hang/index.html",
+      deliverables: [
+        "Full Source Code Node.js + Express + SQLite chạy ngay 2 lệnh (0 lỗi node-gyp)",
+        "Hệ thống mã giảm giá Voucher, chống mua vượt tồn kho & quản lý 5 trạng thái đơn",
+        "Kèm script MySQL (schema_mysql.sql) chuẩn đồ án & hỗ trợ cài đặt qua Email"
+      ],
+      status: "available"
+    },
+    {
       id: "SVC-LANDING",
       code: "SVLP",
       category: "service",
