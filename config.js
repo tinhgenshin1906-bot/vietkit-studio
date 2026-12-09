@@ -41,8 +41,8 @@ window.VIETKIT_CONFIG = {
       demoUrl: "demo-phong-tro/index.html",
       deliverables: [
         "Full Source Code sạch, chạy ngay bằng 2 lệnh (không lỗi node-gyp)",
-        "Tự khởi tạo dữ liệu mẫu 10 phòng + 6 tháng hóa đơn & kèm schema MySQL",
-        "Tài liệu thiết kế hệ thống, sơ đồ ERD & danh sách REST API đầy đủ"
+        "Kèm Báo cáo đồ án Word (.docx) hoàn chỉnh, sơ đồ ERD & script MySQL",
+        "Tự khởi tạo dữ liệu mẫu 10 phòng + 6 tháng hóa đơn & hỗ trợ cài qua Email"
       ],
       status: "available"
     },
@@ -59,7 +59,7 @@ window.VIETKIT_CONFIG = {
       deliverables: [
         "Full Source Code Node.js + Express + SQLite chạy ngay bằng 2 lệnh",
         "Chống đặt trùng khung giờ, tra cứu đơn bằng SĐT & Admin quản trị đầy đủ",
-        "Kèm script MySQL chuẩn hóa (schema_mysql.sql) & hỗ trợ cài đặt qua Email"
+        "Kèm Báo cáo đồ án Word (.docx), script MySQL & hỗ trợ cài qua Email"
       ],
       status: "available"
     },
@@ -76,7 +76,7 @@ window.VIETKIT_CONFIG = {
       deliverables: [
         "Full Source Code Node.js + Express + SQLite chạy ngay 2 lệnh (0 lỗi node-gyp)",
         "Phân quyền Admin / Thu ngân, chuyển bàn, báo cáo tách Tiền mặt & VietQR",
-        "Kèm script MySQL (schema_mysql.sql) & hỗ trợ cài đặt qua Email"
+        "Kèm Báo cáo đồ án Word (.docx), script MySQL & hỗ trợ cài qua Email"
       ],
       status: "available"
     },
@@ -93,7 +93,7 @@ window.VIETKIT_CONFIG = {
       deliverables: [
         "Full Source Code Node.js + Express + SQLite chạy ngay 2 lệnh (0 lỗi node-gyp)",
         "Hệ thống mã giảm giá Voucher, chống mua vượt tồn kho & quản lý 5 trạng thái đơn",
-        "Kèm script MySQL (schema_mysql.sql) chuẩn đồ án & hỗ trợ cài đặt qua Email"
+        "Kèm Báo cáo đồ án Word (.docx), script MySQL & hỗ trợ cài qua Email"
       ],
       status: "available"
     },
