@@ -50,17 +50,18 @@ window.VIETKIT_CONFIG = {
       id: "CODE-PICKLEBALL",
       code: "CDPB",
       category: "code",
-      badge: "Sắp mở bán • Tuần 1",
+      badge: "Đang mở bán • Có Live Demo",
       title: "Full Source Code Website Đặt Lịch Sân Cầu Lông & Pickleball",
-      summary: "Lịch trống theo khung giờ thời gian thực, tính giá giờ vàng tự động, giỏ đặt nhiều sân, thanh toán đặt cọc VietQR & trang Admin quản lý doanh thu.",
+      summary: "Ma trận lịch trống thời gian thực 05h–22h, tự động tính giá giờ vàng (17h–21h), chống trùng lịch ở Backend, đặt cọc VietQR 50% & trang Admin duyệt cọc/doanh thu.",
       price: 349000,
       comparePrice: 449000,
+      demoUrl: "demo-dat-san/index.html",
       deliverables: [
-        "Full Source Code chạy ngay + Live Demo kiểm chứng",
-        "Cơ sở dữ liệu chuẩn hóa & tài liệu cài đặt chi tiết",
-        "Hỗ trợ kỹ thuật cài đặt qua Email"
+        "Full Source Code Node.js + Express + SQLite chạy ngay bằng 2 lệnh",
+        "Chống đặt trùng khung giờ, tra cứu đơn bằng SĐT & Admin quản trị đầy đủ",
+        "Kèm script MySQL chuẩn hóa (schema_mysql.sql) & hỗ trợ cài đặt qua Email"
       ],
-      status: "coming_soon"
+      status: "available"
     },
     {
       id: "SVC-LANDING",

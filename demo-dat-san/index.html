@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo — Website Đặt Lịch Sân Pickleball &amp; Cầu Lông + VietQR | VietKit Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .demo-bar {
+      background: #064e3b;
+      color: #f8fafc;
+      padding: 8px 16px;
+      font-size: 0.83rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .demo-bar a {
+      background: #10b981;
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>LIVE DEMO:</strong> Website Đặt Lịch Sân Pickleball &amp; Cầu Lông (Node.js + SQLite + VietQR) — Admin: <code>admin / admin123</code></span>
+    <div style="display:flex; gap:8px;">
+      <a href="../index.html#san-pham">Mua Full Source Code (349.000đ)</a>
+      <a href="../index.html" style="background:#0f172a;">Về VietKit Studio</a>
+    </div>
+  </div>
+
+  <header class="top-header">
+    <div class="container header-bar">
+      <div class="brand">
+        <span class="brand-badge">VS</span>
+        <div>
+          <strong id="club-name">VietSport Arena</strong>
+          <small id="club-address">Đặt lịch sân Pickleball &amp; Cầu lông trực tuyến</small>
+        </div>
+      </div>
+      <div class="nav-tabs">
+        <button class="nav-btn active" data-view="booking" type="button">Đặt sân online</button>
+        <button class="nav-btn" data-view="lookup" type="button">Tra cứu lịch đặt</button>
+        <button class="nav-btn" data-view="admin" type="button">Quản trị chủ sân</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section id="view-booking" class="view-panel active">
+      <div class="booking-controls card">
+        <div class="ctrl-group">
+          <label for="play-date">Chọn ngày chơi</label>
+          <input id="play-date" type="date" />
+        </div>
+        <div class="ctrl-group">
+          <label for="sport-filter">Bộ môn</label>
+          <select id="sport-filter">
+            <option value="">Tất cả sân (Pickleball &amp; Cầu lông)</option>
+            <option value="pickleball">Sân Pickleball</option>
+            <option value="badminton">Sân Cầu lông</option>
+          </select>
+        </div>
+        <div class="legend-bar">
+          <span><i class="lg-box lg-free"></i>Giờ thường</span>
+          <span><i class="lg-box lg-peak"></i>Giờ vàng (17h–21h)</span>
+          <span><i class="lg-box lg-selected"></i>Đang chọn</span>
+          <span><i class="lg-box lg-booked"></i>Đã có người đặt</span>
+        </div>
+      </div>
+
+      <div class="booking-layout">
+        <div class="card matrix-card">
+          <div class="card-top">
+            <div>
+              <h2>Bảng lịch trống theo khung giờ</h2>
+              <p class="muted">Bấm vào các ô trống để chọn nhiều khung giờ hoặc nhiều sân cùng lúc.</p>
+            </div>
+            <span id="peak-badge" class="pill-peak">Giờ vàng: 17:00 – 21:00</span>
+          </div>
+          <div class="matrix-scroll">
+            <table id="slot-matrix" class="slot-matrix"></table>
+          </div>
+        </div>
+
+        <aside class="card cart-card">
+          <h2>Giỏ đặt sân của bạn</h2>
+          <div id="cart-items" class="cart-list">
+            <p class="muted">Chưa chọn khung giờ nào. Hãy bấm vào các ô trống trên bảng lịch bên trái.</p>
+          </div>
+          <div class="cart-summary">
+            <div class="sum-row"><span>Tổng tiền sân:</span><strong id="cart-total">0đ</strong></div>
+            <div class="sum-row sum-deposit"><span>Tiền cọc giữ sân (<span id="deposit-pct">50</span>%):</span><strong id="cart-deposit">0đ</strong></div>
+          </div>
+
+          <form id="booking-form">
+            <div class="field"><label>Họ tên người đặt *</label><input id="cust-name" required placeholder="VD: Nguyễn Văn Nam" /></div>
+            <div class="field"><label>Số điện thoại *</label><input id="cust-phone" required placeholder="VD: 0912345678" /></div>
+            <div class="field"><label>Ghi chú (thuê vợt, cầu...)</label><input id="cust-note" placeholder="Không bắt buộc" /></div>
+            <button id="submit-booking-btn" class="btn btn-primary btn-full" type="submit" disabled>Xác nhận đặt sân &amp; Lấy mã VietQR</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-lookup" class="view-panel">
+      <div class="card" style="max-width:760px; margin:0 auto;">
+        <h2>Tra cứu đơn đặt sân</h2>
+        <p class="muted">Nhập số điện thoại hoặc mã đặt sân (VD: <code>0911223344</code> hoặc <code>VS-202612-101</code>).</p>
+        <form id="lookup-form" style="display:flex; gap:10px; margin:14px 0 18px;">
+          <input id="lookup-q" class="input" type="search" required placeholder="Nhập SĐT hoặc mã đơn..." />
+          <button class="btn btn-primary" type="submit">Tra cứu</button>
+        </form>
+        <div id="lookup-results"></div>
+      </div>
+    </section>
+
+    <section id="view-admin" class="view-panel">
+      <div id="admin-login-box" class="card" style="max-width:420px; margin:24px auto;">
+        <h2>Đăng nhập Chủ sân</h2>
+        <p class="muted">Tài khoản demo: <code>admin</code> / <code>admin123</code></p>
+        <form id="admin-login-form">
+          <div class="field"><label>Tên đăng nhập</label><input id="adm-user" value="admin" required /></div>
+          <div class="field"><label>Mật khẩu</label><input id="adm-pass" type="password" value="admin123" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Đăng nhập quản trị</button>
+        </form>
+      </div>
+
+      <div id="admin-panel" style="display:none;">
+        <div class="kpi-row">
+          <div class="kpi"><span class="muted">Tổng đơn đặt</span><strong id="adm-kpi-total">0</strong></div>
+          <div class="kpi kpi-amber"><span class="muted">Chờ xác nhận cọc</span><strong id="adm-kpi-pending">0</strong></div>
+          <div class="kpi kpi-green"><span class="muted">Doanh thu ghi nhận</span><strong id="adm-kpi-rev">0đ</strong></div>
+          <div class="kpi"><span class="muted">Đã thu thực tế</span><strong id="adm-kpi-paid">0đ</strong></div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h2>Danh sách đơn đặt sân</h2>
+            <div style="display:flex; gap:8px;">
+              <button id="adm-refresh-btn" class="btn btn-secondary btn-sm" type="button">Làm mới</button>
+              <button id="adm-logout-btn" class="btn btn-danger btn-sm" type="button">Đăng xuất</button>
+            </div>
+          </div>
+          <div class="matrix-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Mã đơn / Ngày</th>
+                  <th>Khách hàng</th>
+                  <th>Sân &amp; Khung giờ</th>
+                  <th>Tổng tiền / Đã thu</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="adm-bookings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="qr-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <button id="qr-modal-close" class="modal-close" type="button">×</button>
+      <div id="qr-modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="demo-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
