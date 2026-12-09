@@ -10,7 +10,7 @@ window.VIETKIT_CONFIG = {
     name: "Vietcombank",
     accountNo: "1031183832",
     accountName: "NGUYEN TRONG TINH",
-    fallbackQr: "assets/vietqr-vcb.png"
+    fallbackQr: "vietqr-vcb.png"
   },
   products: [
     {
