@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tạo Bảng Giá Menu &amp; Poster VietQR Dán Bàn Miễn Phí | VietKit Studio</title>
+  <meta name="description" content="Công cụ tạo poster bảng giá menu quán cafe, trà sữa, tiệm nail, quán ăn kèm mã VietQR chuyển khoản và Wifi miễn phí — xuất ảnh PNG sắc nét in dán bàn ngay." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">VK</span>
+        <span>VietKit Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="phieu-thu-phong-tro.html">Phiếu Thu VietQR</a>
+        <a class="active" href="menu-qr.html">Tạo Menu QR</a>
+        <a href="index.html#san-pham">Sản phẩm &amp; Dịch vụ</a>
+      </nav>
+      <a class="btn btn-secondary btn-sm" href="index.html">Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:28px;">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="badge badge-free" style="margin-bottom:8px;">Miễn phí 100% • Xuất ảnh in A5/A4 sắc nét</span>
+          <h1 style="margin:0 0 6px; font-size: clamp(1.45rem, 2.6vw, 2rem);">Tạo Bảng Giá Menu &amp; Poster VietQR Dán Bàn</h1>
+          <p>Dành cho quán cafe, trà sữa, quán ăn, tiệm cắt tóc/nail: nhập thực đơn + thông tin chuyển khoản → tải ảnh PNG sắc nét để in để bàn hoặc gửi Zalo.</p>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <section class="panel">
+          <div class="form-section-title">1. Thông tin cửa hàng &amp; Màu chủ đạo</div>
+          <div class="form-grid">
+            <div class="field"><label for="m-shop">Tên quán / Cửa hàng</label><input id="m-shop" value="Góc Phố Coffee & Tea" /></div>
+            <div class="field"><label for="m-sub">Khẩu hiệu / Địa chỉ ngắn</label><input id="m-sub" value="Mở cửa 06:30 – 22:00 • Giao hàng tận nơi" /></div>
+            <div class="field"><label for="m-wifi">Wifi quán (không bắt buộc)</label><input id="m-wifi" value="GocPho_Free / Pass: 88888888" /></div>
+            <div class="field">
+              <label for="m-theme">Tông màu bảng giá</label>
+              <select id="m-theme">
+                <option value="#0f766e">Xanh Ngọc Hiện Đại</option>
+                <option value="#78350f">Nâu Cà Phê Ấm Áp</option>
+                <option value="#1e293b">Đen Xám Tối Giản</option>
+                <option value="#be123c">Đỏ Đô Nổi Bật</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section-title">2. Danh sách món ăn / dịch vụ</div>
+          <div id="menu-rows"></div>
+          <button id="add-menu-row" class="btn btn-soft btn-sm" type="button" style="margin-top:6px;">+ Thêm món vào bảng giá</button>
+
+          <div class="form-section-title">3. Mã VietQR chuyển khoản dán kèm (tùy chọn)</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="m-bank">Ngân hàng</label>
+              <select id="m-bank">
+                <option value="VCB">Vietcombank (VCB)</option>
+                <option value="TCB">Techcombank (TCB)</option>
+                <option value="MB">MB Bank (MB)</option>
+                <option value="BIDV">BIDV</option>
+                <option value="ICB">VietinBank</option>
+                <option value="ACB">ACB</option>
+                <option value="VPB">VPBank</option>
+                <option value="TPB">TPBank</option>
+                <option value="STB">Sacombank</option>
+              </select>
+            </div>
+            <div class="field"><label for="m-acc">Số tài khoản nhận tiền</label><input id="m-acc" placeholder="Nhập STK của quán để hiện VietQR" /></div>
+            <div class="field span-2"><label for="m-owner">Tên chủ tài khoản (không dấu)</label><input id="m-owner" placeholder="VD: NGUYEN VAN A" /></div>
+          </div>
+        </section>
+
+        <aside class="preview-sticky">
+          <div id="poster-card" class="receipt-card">
+            <div id="p-head" class="receipt-header" style="text-align:center;">
+              <p id="p-shop" class="receipt-house" style="font-size:1.3rem;">Góc Phố Coffee &amp; Tea</p>
+              <p id="p-sub" class="receipt-sub">Mở cửa 06:30 – 22:00 • Giao hàng tận nơi</p>
+            </div>
+            <div class="receipt-body">
+              <table class="receipt-table">
+                <thead><tr><th>Thực đơn / Dịch vụ</th><th>Giá</th></tr></thead>
+                <tbody id="p-rows"></tbody>
+              </table>
+
+              <div id="p-qr-wrap" class="receipt-qr-box" style="display:none; margin-top:12px;">
+                <img id="p-qr-img" class="receipt-qr-img" alt="Mã VietQR thanh toán tại quán" />
+                <div class="receipt-qr-info">
+                  <div><strong>Quét VietQR thanh toán không tiền mặt</strong></div>
+                  <div style="margin-top:4px;">NH: <strong id="p-bank">-</strong></div>
+                  <div>STK: <strong id="p-acc">-</strong></div>
+                  <div>Chủ TK: <strong id="p-owner">-</strong></div>
+                </div>
+              </div>
+              <div id="p-qr-hint" style="background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; padding:10px; font-size:0.82rem; color:#475569; text-align:center; margin-top:10px;">
+                Nhập <strong>Số tài khoản</strong> bên trái nếu muốn in kèm mã <strong>VietQR</strong> trên bảng menu.
+              </div>
+              <p id="p-wifi" class="receipt-note" style="font-weight:600; color:#0f172a; margin-top:12px;"></p>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button id="dl-poster-btn" class="btn btn-primary" type="button">Tải ảnh Poster PNG in dán bàn</button>
+            <a class="btn btn-secondary" href="demo-pos-cafe/index.html" target="_blank" rel="noopener">Thử phần mềm POS Cafe →</a>
+          </div>
+
+          <div class="upsell-banner">
+            <h4>Quán bạn cần phần mềm POS gọi món theo sơ đồ bàn + In Bill VietQR?</h4>
+            <p>Xem ngay <strong>Live Demo Phần Mềm POS Cafe &amp; Trà Sữa Pro</strong> — Full Source Code chạy ngay trên máy tính/tablet chỉ <strong>299.000đ</strong> (không phí duy trì hàng tháng).</p>
+            <a class="btn btn-soft btn-sm" href="index.html#san-pham">Xem chi tiết gói POS Cafe Pro →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>VietKit Studio</strong> — Bộ công cụ web miễn phí cho hộ kinh doanh Việt Nam.</div>
+      <div><a href="index.html">Quay lại trang chủ</a></div>
+    </div>
+  </footer>
+  <div id="toast" class="toast"></div>
+  <script src="tool-menu-qr.js"></script>
+</body>
+</html>

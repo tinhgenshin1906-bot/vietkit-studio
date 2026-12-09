@@ -64,6 +64,23 @@ window.VIETKIT_CONFIG = {
       status: "available"
     },
     {
+      id: "CODE-POS-CAFE",
+      code: "CDCF",
+      category: "code",
+      badge: "Đang mở bán • Có Live Demo",
+      title: "Full Source Code Phần Mềm POS Quản Lý Quán Cafe & Trà Sữa",
+      summary: "Giao diện thu ngân 3 cột (Sơ đồ 10 bàn, thực đơn phân loại, phiếu gọi món), hỗ trợ chuyển bàn, giảm giá, In Bill K80 tích hợp VietQR & thống kê doanh thu ca.",
+      price: 299000,
+      comparePrice: 399000,
+      demoUrl: "demo-pos-cafe/index.html",
+      deliverables: [
+        "Full Source Code Node.js + Express + SQLite chạy ngay 2 lệnh (0 lỗi node-gyp)",
+        "Phân quyền Admin / Thu ngân, chuyển bàn, báo cáo tách Tiền mặt & VietQR",
+        "Kèm script MySQL (schema_mysql.sql) & hỗ trợ cài đặt qua Email"
+      ],
+      status: "available"
+    },
+    {
       id: "SVC-LANDING",
       code: "SVLP",
       category: "service",

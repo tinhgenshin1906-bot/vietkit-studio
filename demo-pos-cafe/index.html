@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo — Phần Mềm POS Quán Cafe &amp; Trà Sữa + VietQR | VietKit Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .demo-bar { background: #1c1917; color: #fef3c7; padding: 8px 16px; font-size: 0.83rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .demo-bar a { background: #d97706; color: #fff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>LIVE DEMO:</strong> Phần mềm POS Quản Lý Quán Cafe &amp; Trà Sữa (Node.js + SQLite + VietQR) — Tài khoản: <code>admin / admin123</code></span>
+    <div style="display:flex; gap:8px;">
+      <a href="../index.html#san-pham">Mua Full Source Code (299.000đ)</a>
+      <a href="../index.html" style="background:#44403c;">Về VietKit Studio</a>
+    </div>
+  </div>
+
+  <div id="login-view" class="login-wrap" style="min-height: calc(100vh - 44px);">
+    <div class="login-box">
+      <div class="brand-row">
+        <span class="brand-icon">CF</span>
+        <div>
+          <h1>POS Cafe &amp; Trà Sữa Pro</h1>
+          <p>Trải nghiệm trực tiếp • VietKit Studio</p>
+        </div>
+      </div>
+      <form id="login-form">
+        <div class="field"><label>Tài khoản</label><input id="l-user" value="admin" required /></div>
+        <div class="field"><label>Mật khẩu</label><input id="l-pass" type="password" value="admin123" required /></div>
+        <div id="l-err" class="err-box" style="display:none;"></div>
+        <button class="btn btn-primary btn-full" type="submit">Vào trải nghiệm POS ngay</button>
+      </form>
+      <div class="creds">Admin: <code>admin / admin123</code> • Thu ngân: <code>thungan / 123456</code></div>
+    </div>
+  </div>
+
+  <div id="pos-app" style="display:none;">
+    <header class="pos-header">
+      <div class="brand-row">
+        <span class="brand-icon">CF</span>
+        <div>
+          <strong id="shop-name">Cà Phê Góc Phố Studio</strong>
+          <small id="cashier-label">Thu ngân</small>
+        </div>
+      </div>
+      <div class="header-tabs">
+        <button class="htab active" data-view="sell" type="button">Bán hàng (POS)</button>
+        <button class="htab" data-view="report" type="button">Doanh thu &amp; Thực đơn</button>
+        <button id="logout-btn" class="btn btn-outline btn-sm" type="button">Đăng xuất</button>
+      </div>
+    </header>
+
+    <main id="view-sell" class="pos-grid">
+      <section class="panel">
+        <div class="panel-head"><h3>Sơ đồ bàn (<span id="occ-count">0</span> đang phục vụ)</h3></div>
+        <div id="tables-grid" class="tables-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Thực đơn gọi món</h3>
+          <input id="menu-search" class="search-inp" type="search" placeholder="Tìm món..." />
+        </div>
+        <div id="cat-pills" class="cat-pills"></div>
+        <div id="products-grid" class="products-grid"></div>
+      </section>
+
+      <aside class="panel bill-panel">
+        <div class="panel-head">
+          <h3 id="bill-table-title">Chọn bàn để gọi món</h3>
+          <button id="move-table-btn" class="btn btn-soft btn-sm" type="button" style="display:none;">Chuyển bàn</button>
+        </div>
+        <div id="bill-items" class="bill-items"><p class="muted">Hãy chọn 1 bàn bên trái rồi bấm chọn món ở giữa.</p></div>
+        <div class="bill-footer">
+          <div class="bill-row"><span>Tạm tính:</span><strong id="bill-sub">0đ</strong></div>
+          <div class="bill-row">
+            <span>Giảm giá (đ):</span>
+            <input id="bill-discount" type="number" min="0" step="5000" value="0" style="width:110px; text-align:right;" />
+          </div>
+          <div class="bill-row bill-total"><span>THÀNH TIỀN:</span><strong id="bill-total">0đ</strong></div>
+          <div class="pay-methods">
+            <label><input type="radio" name="pay_method" value="vietqr" checked /> VietQR</label>
+            <label><input type="radio" name="pay_method" value="cash" /> Tiền mặt</label>
+          </div>
+          <button id="pay-btn" class="btn btn-primary btn-full" type="button" disabled>Thanh toán &amp; Xuất Bill VietQR</button>
+        </div>
+      </aside>
+    </main>
+
+    <main id="view-report" class="report-wrap" style="display:none;">
+      <div class="kpi-row">
+        <div class="kpi"><span class="muted">Tổng doanh thu đã thu</span><strong id="st-rev">0đ</strong></div>
+        <div class="kpi kpi-teal"><span class="muted">Thu qua VietQR</span><strong id="st-qr">0đ</strong></div>
+        <div class="kpi kpi-amber"><span class="muted">Thu tiền mặt</span><strong id="st-cash">0đ</strong></div>
+        <div class="kpi"><span class="muted">Đơn đã thu / Đang mở</span><strong id="st-cnt">0 / 0</strong></div>
+      </div>
+      <div class="report-grid">
+        <div class="panel">
+          <h3>Lịch sử hóa đơn gần nhất</h3>
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead><tr><th>Mã đơn</th><th>Bàn</th><th>Phương thức</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
+              <tbody id="orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Thêm món mới vào thực đơn</h3>
+          <form id="add-prod-form">
+            <div class="field"><label>Danh mục</label><select id="new-prod-cat" required></select></div>
+            <div class="field"><label>Tên món</label><input id="new-prod-name" required placeholder="VD: Trà sữa Matcha" /></div>
+            <div class="field"><label>Giá bán (VNĐ)</label><input id="new-prod-price" type="number" step="1000" value="45000" required /></div>
+            <button class="btn btn-primary btn-full" type="submit">+ Thêm món vào menu</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-bg" class="modal-bg">
+    <div class="modal-card">
+      <button id="modal-x" class="modal-x" type="button">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="demo-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
