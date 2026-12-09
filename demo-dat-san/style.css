@@ -120,7 +120,8 @@ body {
   gap: 18px;
   align-items: start;
 }
-.matrix-scroll { overflow-x: auto; }
+.matrix-card { min-width: 0; }
+.matrix-scroll { overflow-x: auto; max-width: 100%; }
 .slot-matrix {
   width: 100%;
   border-collapse: separate;
