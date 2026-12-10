@@ -131,6 +131,23 @@ window.VIETKIT_CONFIG = {
       status: "available"
     },
     {
+      id: "CODE-HRM-LUONG",
+      code: "CDHR",
+      category: "code",
+      badge: "Mới ra mắt • Chuẩn Thuế 2026",
+      title: "Full Source Code Quản Lý Nhân Sự, Chấm Công & Tính Lương 2026",
+      summary: "Quản lý hồ sơ phòng ban, chấm công & OT x1,5, tự động tính BHXH 10,5% + Luật Thuế TNCN 2026 mới (15,5tr / 6,2tr / 5 bậc) & xuất Phiếu lương in PDF kèm VietQR.",
+      price: 349000,
+      comparePrice: 449000,
+      demoUrl: "demo-nhan-su/index.html",
+      deliverables: [
+        "Full Source Code Node.js + Express + SQLite chạy ngay 2 lệnh (0 lỗi node-gyp)",
+        "Tích hợp Luật Thuế TNCN 2026 (5 bậc), Phiếu lương in PDF & mã VietQR chi lương",
+        "Kèm Báo cáo đồ án Word (.docx), script MySQL & hỗ trợ cài qua Email"
+      ],
+      status: "available"
+    },
+    {
       id: "SVC-LANDING",
       code: "SVLP",
       category: "service",

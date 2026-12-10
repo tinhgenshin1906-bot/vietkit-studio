@@ -17,7 +17,7 @@ Bộ công cụ trực tuyến miễn phí tích hợp chuẩn **VietQR / Napas 
 
 ---
 
-## 2. Bộ 5 Live Demo Hệ Thống Full-Stack (Node.js + Express + SQLite/MySQL + VietQR)
+## 2. Bộ 6 Live Demo Hệ Thống Full-Stack (Node.js + Express + SQLite/MySQL + VietQR)
 
 Tất cả hệ thống Full-Stack đều cài chạy bằng 2 lệnh (`npm install` → `npm start`), không lỗi `node-gyp`, kèm sẵn **Script MySQL (`schema_mysql.sql`)** và **Báo cáo đồ án Word (`.docx`)**:
 
@@ -26,6 +26,7 @@ Tất cả hệ thống Full-Stack đều cài chạy bằng 2 lệnh (`npm inst
 3. **Phần Mềm POS Quán Cafe & Trà Sữa 3 Cột + Bill K80 VietQR** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-pos-cafe/) *(Admin: `admin / admin123`)*
 4. **Website Bán Hàng Công Nghệ E-Commerce + Voucher & VietQR** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-ban-hang/) *(Admin: `admin / admin123`)*
 5. **Hệ Thống Thi Trắc Nghiệm Online + Chống Chuyển Tab** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-trac-nghiem/) *(Giảng viên: `admin / admin123`)*
+6. **Hệ Thống Quản Lý Nhân Sự, Chấm Công & Tính Lương 2026 (Thuế 5 bậc + VietQR)** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-nhan-su/) *(Admin: `admin / admin123`)*
 
 ---
 
