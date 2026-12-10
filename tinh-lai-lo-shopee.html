@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính Giá Bán, Phí Sàn &amp; Lãi Lỗ Shopee / TikTok Shop 2026 Miễn Phí | VietKit Studio</title>
+  <meta name="description" content="Công cụ tính giá bán, phí sàn, thuế 1,5%, chi phí Ads, ROAS hòa vốn và lãi ròng thực tế từng đơn hàng Shopee & TikTok Shop 2026 miễn phí 100%." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tính Giá Bán, Phí Sàn &amp; Lãi Lỗ Shopee / TikTok Shop 2026 | VietKit Studio" />
+  <meta property="og:description" content="Tính nhanh lãi ròng thực tế mỗi đơn hàng, ROAS hòa vốn và giá bán khuyến nghị đạt biên lãi mục tiêu." />
+  <meta property="og:image" content="https://tinhgenshin1906-bot.github.io/vietkit-studio/og-cover.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">VK</span>
+        <span>VietKit Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="phieu-thu-phong-tro.html">Phiếu Thu VietQR</a>
+        <a href="menu-qr.html">Menu QR</a>
+        <a href="tinh-luong-gross-net.html">Lương Gross–Net</a>
+        <a class="active" href="tinh-lai-lo-shopee.html">Tính Lãi Lỗ Sàn TMĐT</a>
+      </nav>
+      <a class="btn btn-secondary btn-sm" href="index.html">Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:28px;">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="badge badge-live" style="margin-bottom:8px;">Miễn phí 100% • Dành cho nhà bán Shopee / TikTok Shop</span>
+          <h1 style="margin:0 0 6px; font-size: clamp(1.45rem, 2.6vw, 2rem);">Tính Giá Bán, Phí Sàn &amp; Lãi Lỗ Shopee / TikTok Shop</h1>
+          <p>Tránh bán càng nhiều càng lỗ: tự tính tổng phí sàn, thuế, hoàn hàng, chi phí Ads, <strong>ROAS hòa vốn</strong> và gợi ý giá bán đạt biên lãi mong muốn.</p>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <section class="panel">
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-tab active" data-plat="shopee" type="button">Mẫu phí Shopee</button>
+            <button class="mode-tab" data-plat="tiktok" type="button">Mẫu phí TikTok Shop</button>
+          </div>
+
+          <div class="form-section-title">1. Giá vốn &amp; Giá bán dự kiến</div>
+          <div class="form-grid">
+            <div class="field"><label for="sp-cost">Giá nhập / Giá vốn (VNĐ)</label><input id="sp-cost" type="number" min="0" step="5000" value="110000" /></div>
+            <div class="field"><label for="sp-price">Giá bán trên sàn (VNĐ)</label><input id="sp-price" type="number" min="0" step="5000" value="249000" /></div>
+            <div class="field"><label for="sp-voucher">Voucher Shop tài trợ (VNĐ)</label><input id="sp-voucher" type="number" min="0" step="5000" value="15000" /></div>
+            <div class="field"><label for="sp-pack">Đóng gói, hộp, băng keo (VNĐ)</label><input id="sp-pack" type="number" min="0" step="1000" value="7000" /></div>
+          </div>
+
+          <div class="form-section-title">2. Tỷ lệ phí sàn &amp; Thuế (% trên giá sau voucher)</div>
+          <div class="form-grid-3">
+            <div class="field"><label for="sp-fixed">Phí cố định (%)</label><input id="sp-fixed" type="number" min="0" max="30" step="0.1" value="6.0" /></div>
+            <div class="field"><label for="sp-pay">Phí thanh toán (%)</label><input id="sp-pay" type="number" min="0" max="15" step="0.01" value="4.91" /></div>
+            <div class="field"><label for="sp-service">Freeship/Voucher Xtra (%)</label><input id="sp-service" type="number" min="0" max="20" step="0.1" value="6.0" /></div>
+          </div>
+          <div class="form-grid-3" style="margin-top:10px;">
+            <div class="field"><label for="sp-tax">Thuế HKD (%)</label><input id="sp-tax" type="number" min="0" max="10" step="0.1" value="1.5" /></div>
+            <div class="field"><label for="sp-ads">Chi phí Ads / đơn (%)</label><input id="sp-ads" type="number" min="0" max="50" step="0.5" value="10.0" /></div>
+            <div class="field"><label for="sp-return">Dự phòng hoàn hàng (%)</label><input id="sp-return" type="number" min="0" max="30" step="0.5" value="3.0" /></div>
+          </div>
+
+          <div class="form-section-title">3. Mục tiêu biên lợi nhuận</div>
+          <div class="form-grid">
+            <div class="field"><label for="sp-target">Biên lãi ròng mong muốn (%)</label><input id="sp-target" type="number" min="5" max="60" step="1" value="20" /></div>
+            <div class="field"><label for="sp-qty">Sản lượng dự kiến / tháng (đơn)</label><input id="sp-qty" type="number" min="1" step="10" value="300" /></div>
+          </div>
+        </section>
+
+        <aside class="preview-sticky">
+          <div class="receipt-card">
+            <div class="receipt-header">
+              <div class="receipt-header-top">
+                <div>
+                  <p class="receipt-house">PHÂN TÍCH LÃI LỖ ĐƠN HÀNG</p>
+                  <p id="sp-plat-sub" class="receipt-sub">Cấu hình mẫu sàn Shopee (có thể tùy chỉnh % thực tế)</p>
+                </div>
+                <span id="sp-margin-badge" class="receipt-room-badge">Biên lãi 0%</span>
+              </div>
+            </div>
+            <div class="receipt-body">
+              <div id="sp-total-box" class="receipt-total-box" style="margin-bottom:12px;">
+                <div>
+                  <span class="receipt-total-label">LÃI RÒNG THỰC TẾ / 1 ĐƠN</span>
+                  <div class="inline-note" id="sp-month-est"></div>
+                </div>
+                <span id="sp-profit-val" class="receipt-total-amount">0đ</span>
+              </div>
+
+              <table class="receipt-table">
+                <thead><tr><th>Khoản mục chi phí</th><th>Giá trị</th></tr></thead>
+                <tbody id="sp-tbody"></tbody>
+              </table>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; text-align:center;">
+                  <div class="inline-note">ROAS hòa vốn (chạy Ads)</div>
+                  <strong id="sp-roas" style="font-size:1.15rem; color:#0f766e;">0.0x</strong>
+                </div>
+                <div style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:10px; text-align:center;">
+                  <div class="inline-note">Giá bán đạt lãi mục tiêu</div>
+                  <strong id="sp-rec-price" style="font-size:1.15rem; color:#047857;">0đ</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="upsell-banner">
+            <h4>Bạn bán hàng chục mã SKU trên cả Shopee &amp; TikTok Shop?</h4>
+            <p>Dùng ngay <strong>Bộ Bảng Tính Quản Lý Lãi Lỗ &amp; Dòng Tiền Shop Online Pro (Excel &amp; Google Sheets — 99.000đ)</strong>: theo dõi toàn bộ SKU, tự trừ phí sàn từng kênh, chi phí Ads &amp; lãi ròng cả tháng!</p>
+            <a class="btn btn-soft btn-sm" href="index.html#san-pham">Xem Bộ Excel Shop Online Pro (99k) →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>VietKit Studio</strong> — Công cụ tính giá bán &amp; lãi lỗ sàn TMĐT miễn phí.</div>
+      <div><a href="index.html">Quay lại trang chủ</a></div>
+    </div>
+  </footer>
+  <script src="tool-shopee.js"></script>
+</body>
+</html>

@@ -30,6 +30,22 @@ window.VIETKIT_CONFIG = {
       status: "available"
     },
     {
+      id: "SHOP-EXCEL-PRO",
+      code: "SHEX",
+      category: "excel",
+      badge: "Đang mở bán • Giao ngay qua Email",
+      title: "Bộ Bảng Tính Quản Lý Lãi Lỗ Shop Online (Shopee & TikTok Shop)",
+      summary: "Theo dõi tới 50 SKU & 200 đơn/tháng, tự động trừ phí sàn từng kênh, thuế HKD 1,5%, chi phí hoàn hàng & Ads — nắm chính xác lãi ròng thực tế của shop.",
+      price: 99000,
+      comparePrice: 169000,
+      deliverables: [
+        "File Excel & Google Sheets chuẩn gồm 5 sheet liên kết tự động",
+        "Tách riêng cấu hình phí Shopee và TikTok Shop, tự xử lý đơn hoàn hàng",
+        "Dashboard báo cáo lãi ròng & hướng dẫn sử dụng chi tiết"
+      ],
+      status: "available"
+    },
+    {
       id: "CODE-PHONGTRO",
       code: "CDPT",
       category: "code",
