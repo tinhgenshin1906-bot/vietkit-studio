@@ -229,4 +229,11 @@
   }
 
   renderProducts("all");
+
+  // Hỗ trợ deep-link ?buy=PRODUCT_ID từ Live Demo / Free Tools để mở thẳng VietQR Checkout
+  const buyParam = new URLSearchParams(window.location.search).get("buy");
+  if (buyParam) {
+    const target = cfg.products.find((p) => p.id.toLowerCase() === buyParam.toLowerCase());
+    if (target) openModal(target);
+  }
 })();
