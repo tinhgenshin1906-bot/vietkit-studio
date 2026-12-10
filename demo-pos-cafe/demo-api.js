@@ -53,6 +53,13 @@
   }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} }
 
+  // Tự động cấp phiên demo để khách vào thẳng màn hình POS 3 cột trải nghiệm ngay lập tức
+  try {
+    if (!localStorage.getItem("vk_pos_cafe_token") && !sessionStorage.getItem("vk_pos_logged_out")) {
+      localStorage.setItem("vk_pos_cafe_token", "demo-pos");
+    }
+  } catch {}
+
   window.VIETKIT_POS_DEMO_API = async function (url, options = {}) {
     const db = load();
     const method = (options.method || "GET").toUpperCase();

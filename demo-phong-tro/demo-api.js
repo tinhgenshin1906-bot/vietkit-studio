@@ -79,6 +79,13 @@
     });
   }
 
+  // Tự động cấp phiên demo để khách từ Topcode/Sharecode vào thẳng Dashboard xem biểu đồ ngay lập tức
+  try {
+    if (!localStorage.getItem("vk_nhatro_token") && !sessionStorage.getItem("vk_demo_logged_out")) {
+      localStorage.setItem("vk_nhatro_token", "demo-token-admin");
+    }
+  } catch {}
+
   window.VIETKIT_DEMO_API = async function (url, options = {}) {
     const db = loadDb();
     const method = (options.method || "GET").toUpperCase();
