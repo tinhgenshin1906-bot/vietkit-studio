@@ -114,6 +114,23 @@ window.VIETKIT_CONFIG = {
       status: "available"
     },
     {
+      id: "CODE-TRACNGHIEM",
+      code: "CDTN",
+      category: "code",
+      badge: "Mới ra mắt • Có Live Demo",
+      title: "Full Source Code Hệ Thống Thi Trắc Nghiệm Online + Chống Chuyển Tab",
+      summary: "Phòng thi đếm ngược tự nộp bài, bản đồ câu hỏi, phát hiện gian lận chuyển tab thời gian thực, chấm điểm kèm lời giải chi tiết & trang Giảng viên quản lý ngân hàng câu hỏi.",
+      price: 299000,
+      comparePrice: 399000,
+      demoUrl: "demo-trac-nghiem/index.html",
+      deliverables: [
+        "Full Source Code Node.js + Express + SQLite chạy ngay 2 lệnh (0 lỗi node-gyp)",
+        "Giám sát chuyển tab, chấm điểm tự động kèm giải thích & bảng điểm Giảng viên",
+        "Kèm Báo cáo đồ án Word (.docx), script MySQL & hỗ trợ cài qua Email"
+      ],
+      status: "available"
+    },
+    {
       id: "SVC-LANDING",
       code: "SVLP",
       category: "service",

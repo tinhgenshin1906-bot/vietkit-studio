@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo — Hệ Thống Thi Trắc Nghiệm Online &amp; Chống Chuyển Tab | VietKit Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .demo-bar { background: #1e3a8a; color: #dbeafe; padding: 8px 16px; font-size: 0.83rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .demo-bar a { background: #2563eb; color: #fff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>LIVE DEMO:</strong> Hệ Thống Thi Trắc Nghiệm Online EduExam Pro (Node.js + SQLite + Chống Chuyển Tab) — Giảng viên: <code>admin / admin123</code></span>
+    <div style="display:flex; gap:8px;">
+      <a href="../index.html#san-pham">Mua Full Source Code (299.000đ)</a>
+      <a href="../index.html" style="background:#334155;">Về VietKit Studio</a>
+    </div>
+  </div>
+
+  <header class="top-bar">
+    <div class="container bar-in">
+      <div class="brand">
+        <span class="b-icon">EX</span>
+        <div>
+          <strong>EduExam Pro</strong>
+          <small>Thi trắc nghiệm trực tuyến • Chống gian lận chuyển tab</small>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn active" data-view="home" type="button">Danh sách đề thi</button>
+        <button class="nav-btn" data-view="admin" type="button">Giảng viên / Quản trị</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <section id="view-home" class="view active">
+      <div class="card intro-box">
+        <div>
+          <h1 style="margin:0 0 6px; font-size:1.45rem;">Phòng Thi Trắc Nghiệm Trực Tuyến</h1>
+          <p class="muted" style="margin:0;">Nhập họ tên thí sinh rồi chọn đề thi bên dưới. Hệ thống tự động đếm ngược thời gian, phát hiện chuyển tab và chấm điểm kèm lời giải chi tiết.</p>
+        </div>
+        <div class="student-inputs">
+          <input id="stu-name" class="input" value="Nguyễn Văn An" placeholder="Họ tên thí sinh *" />
+          <input id="stu-code" class="input" value="SV202601" placeholder="Mã SV / SBD" />
+        </div>
+      </div>
+      <div id="exams-grid" class="exams-grid"></div>
+    </section>
+
+    <section id="view-room" class="view">
+      <div class="exam-head card">
+        <div>
+          <strong id="rm-title">Đề thi</strong>
+          <div class="muted" id="rm-student">Thí sinh</div>
+        </div>
+        <div class="exam-monitors">
+          <span class="mon-pill mon-warn">Cảnh báo chuyển tab: <strong id="rm-warnings">0</strong></span>
+          <span class="mon-pill mon-time">Thời gian: <strong id="rm-timer">15:00</strong></span>
+          <button id="submit-exam-btn" class="btn btn-primary btn-sm" type="button">Nộp bài thi</button>
+        </div>
+      </div>
+      <div class="room-grid">
+        <div id="questions-wrap" class="q-list"></div>
+        <aside class="card nav-panel">
+          <h3 style="margin-top:0;">Bản đồ câu hỏi</h3>
+          <div id="q-map" class="q-map"></div>
+          <p class="muted" style="margin:12px 0 0; font-size:0.8rem;">Cảnh báo: Không chuyển sang tab hoặc cửa sổ khác trong khi làm bài — hệ thống tự động ghi nhận số lần rời màn hình thi.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-result" class="view">
+      <div class="card result-card">
+        <span id="rs-badge" class="badge b-pass">ĐẠT YÊU CẦU</span>
+        <h2 id="rs-score" style="font-size:2.4rem; margin:10px 0 4px; color:#0f766e;">0 / 10</h2>
+        <p id="rs-meta" class="muted"></p>
+        <div style="margin:14px 0;">
+          <button id="back-home-btn" class="btn btn-secondary btn-sm" type="button">← Quay lại chọn đề khác</button>
+        </div>
+        <div id="rs-review" class="review-list"></div>
+      </div>
+    </section>
+
+    <section id="view-admin" class="view">
+      <div id="adm-login" class="card" style="max-width:420px; margin:20px auto;">
+        <h2 style="margin-top:0;">Đăng nhập Giảng viên</h2>
+        <p class="muted">Tài khoản mặc định: <code>admin</code> / <code>admin123</code></p>
+        <form id="adm-login-form">
+          <div class="field"><label>Tài khoản</label><input id="a-user" value="admin" required /></div>
+          <div class="field"><label>Mật khẩu</label><input id="a-pass" type="password" value="admin123" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Đăng nhập</button>
+        </form>
+      </div>
+
+      <div id="adm-panel" style="display:none;">
+        <div class="kpi-row">
+          <div class="kpi"><span class="muted">Tổng lượt nộp bài</span><strong id="k-att">0</strong></div>
+          <div class="kpi kpi-green"><span class="muted">Điểm trung bình</span><strong id="k-avg">0</strong></div>
+          <div class="kpi"><span class="muted">Số bài Đạt</span><strong id="k-pass">0</strong></div>
+          <div class="kpi kpi-red"><span class="muted">Bài có cảnh báo chuyển tab</span><strong id="k-flag">0</strong></div>
+        </div>
+        <div class="adm-grid">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="margin:0;">Bảng điểm &amp; Giám sát thi</h3>
+              <button id="adm-logout" class="btn btn-secondary btn-sm" type="button">Đăng xuất</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="tbl">
+                <thead><tr><th>Thí sinh</th><th>Đề thi</th><th>Đúng</th><th>Điểm</th><th>Cảnh báo tab</th><th>Kết quả</th></tr></thead>
+                <tbody id="adm-subs"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Thêm câu hỏi vào ngân hàng đề</h3>
+            <form id="add-q-form">
+              <div class="field"><label>Chọn đề thi</label><select id="nq-exam" required></select></div>
+              <div class="field"><label>Nội dung câu hỏi *</label><input id="nq-text" required placeholder="Nhập câu hỏi trắc nghiệm..." /></div>
+              <div class="field"><label>Đáp án A *</label><input id="nq-a" required /></div>
+              <div class="field"><label>Đáp án B *</label><input id="nq-b" required /></div>
+              <div class="field"><label>Đáp án C *</label><input id="nq-c" required /></div>
+              <div class="field"><label>Đáp án D *</label><input id="nq-d" required /></div>
+              <div class="field">
+                <label>Đáp án đúng *</label>
+                <select id="nq-correct"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+              </div>
+              <div class="field"><label>Giải thích ngắn</label><input id="nq-exp" placeholder="Giải thích vì sao đúng..." /></div>
+              <button class="btn btn-primary btn-full" type="submit">+ Lưu câu hỏi mới</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="demo-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
