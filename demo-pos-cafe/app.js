@@ -415,12 +415,12 @@
       const rowH = Math.floor((H - 20) / bs.topItems.length);
       bs.topItems.forEach((it, i) => {
         const y = 12 + i * rowH;
-        const barW = Math.max(12, ((W - 250) * Number(it.revenue)) / maxR);
+        const barW = Math.max(12, ((W - 315) * Number(it.revenue)) / maxR);
         ctx.fillStyle = "#1c1917"; ctx.font = "600 12px Be Vietnam Pro, sans-serif";
-        ctx.fillText(it.label.slice(0, 24), 6, y + 15);
+        ctx.fillText(it.label.slice(0, 22), 6, y + 15);
         ctx.fillStyle = "#d97706";
-        ctx.beginPath(); ctx.roundRect(175, y + 3, barW, 18, 5); ctx.fill();
-        ctx.fillStyle = "#57534e"; ctx.fillText(`${vnd(it.revenue)} (${it.qty_sold} ly)`, 182 + barW, y + 16);
+        ctx.beginPath(); ctx.roundRect(170, y + 3, barW, 18, 5); ctx.fill();
+        ctx.fillStyle = "#57534e"; ctx.fillText(`${vnd(it.revenue)} (${it.qty_sold} ly)`, 178 + barW, y + 16);
       });
     }
 

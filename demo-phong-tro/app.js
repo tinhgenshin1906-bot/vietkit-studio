@@ -278,6 +278,7 @@
           <td>${t.is_active ? `<span class="badge b-green">Đang ở</span>` : `<span class="badge b-slate">Đã trả phòng</span>`}</td>
           <td>
             <div class="actions-cell">
+              <button class="btn btn-soft btn-sm" data-contract-tenant="${t.id}" type="button">In HĐ</button>
               <button class="btn btn-secondary btn-sm" data-edit-tenant="${t.id}" type="button">Sửa</button>
               <button class="btn btn-danger btn-sm" data-del-tenant="${t.id}" type="button">Xóa</button>
             </div>
@@ -287,6 +288,9 @@
       )
       .join("");
 
+    $("tenants-tbody").querySelectorAll("[data-contract-tenant]").forEach((b) => {
+      b.addEventListener("click", () => openContractModal(tenantsCache.find((x) => x.id === Number(b.dataset.contractTenant))));
+    });
     $("tenants-tbody").querySelectorAll("[data-edit-tenant]").forEach((b) => {
       b.addEventListener("click", () => openTenantModal(tenantsCache.find((x) => x.id === Number(b.dataset.editTenant))));
     });
@@ -345,6 +349,35 @@
         toast(err.message);
       }
     });
+  }
+
+  function openContractModal(t) {
+    if (!t) return;
+    const s = settingsCache || {};
+    const r = roomsCache.find((x) => x.id === t.room_id) || {};
+    openModal(
+      `Hợp đồng thuê phòng ${t.room_code || ""} — ${t.full_name}`,
+      `
+      <div style="border:1px solid #cbd5e1; border-radius:10px; padding:18px; background:#fff; font-size:0.86rem; line-height:1.55;">
+        <div style="text-align:center; margin-bottom:12px;">
+          <strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br/>
+          <small>Độc lập - Tự do - Hạnh phúc</small><br/><br/>
+          <strong style="font-size:1.05rem;">HỢP ĐỒNG THUÊ PHÒNG TRỌ</strong>
+        </div>
+        <p><strong>BÊN A (Bên cho thuê):</strong> ${esc(s.house_name || "Nhà Trọ Pro")} — Địa chỉ: ${esc(s.house_address || "")} — SĐT: ${esc(s.house_phone || "")}</p>
+        <p><strong>BÊN B (Bên thuê):</strong> ${esc(t.full_name)} — CCCD: <strong>${esc(t.cccd || "................")}</strong> — SĐT: ${esc(t.phone)}</p>
+        <p><strong>Điều 1 (Phòng &amp; Thời hạn):</strong> Thuê phòng <strong>${esc(t.room_code || "")}</strong> (${r.area_m2 || 22} m²), số người ở: ${t.num_people}, số xe: ${t.num_bikes}. Thời hạn từ <strong>${esc(t.start_date)}</strong> đến <strong>${esc(t.end_date || "không thời hạn")}</strong>.</p>
+        <p><strong>Điều 2 (Giá thuê &amp; Tiền cọc):</strong> Giá thuê: <strong>${fmt(r.base_rent || t.base_rent || 0)}/tháng</strong>. Tiền đặt cọc đảm bảo hợp đồng: <strong>${fmt(t.deposit_amount)}</strong>. Điện: ${fmt(s.elec_rate || 3800)}/kWh; Nước: ${fmt(s.water_rate || 18000)}/m³; Wifi: ${fmt(s.wifi_fee || 100000)}/tháng; Rác: ${fmt(s.trash_fee || 30000)}/tháng.</p>
+        <p><strong>Điều 3 (Thanh toán):</strong> Thanh toán từ ngày 01–05 hàng tháng qua VietQR (${esc(s.bank_id || "VCB")} - ${esc(s.bank_acc || "")} - ${esc(s.bank_owner || "")}). Hai bên cam kết giữ gìn an ninh trật tự và báo trước 30 ngày khi trả phòng.</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; text-align:center; margin-top:20px; padding-bottom:26px;">
+          <div><strong>ĐẠI DIỆN BÊN A</strong><br/><small>(Ký, ghi rõ họ tên)</small></div>
+          <div><strong>ĐẠI DIỆN BÊN B</strong><br/><small>(Ký, ghi rõ họ tên)</small></div>
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="window.print()" type="button">In Hợp Đồng / Lưu PDF</button>
+      </div>`
+    );
   }
 
   // ==================== INVOICES & VIETQR ====================
@@ -526,6 +559,49 @@
     });
   }
 
+  // ==================== EXPENSES, PORTAL & CSV (v2.0) ====================
+  async function loadExpenses() {
+    const month = $("global-month").value;
+    const rows = await api(`/api/expenses?month=${encodeURIComponent(month)}`);
+    const expTot = rows.reduce((s, x) => s + Number(x.amount || 0), 0);
+    const revPaid = invoicesCache.filter((i) => i.billing_month === month).reduce((s, x) => s + Number(x.paid_amount || 0), 0);
+    if ($("exp-rev")) $("exp-rev").textContent = fmt(revPaid);
+    if ($("exp-tot")) $("exp-tot").textContent = fmt(expTot);
+    if ($("exp-net")) $("exp-net").textContent = fmt(revPaid - expTot);
+    if ($("expenses-tbody")) {
+      $("expenses-tbody").innerHTML = rows.length
+        ? rows.map((x) => `<tr><td>${esc(x.expense_month)}</td><td><span class="badge b-amber">${esc(x.category)}</span></td><td><strong>${esc(x.title)}</strong></td><td><strong>${fmt(x.amount)}</strong></td><td><small class="muted">${esc(x.note)}</small></td><td><button class="btn btn-danger btn-sm" data-del-exp="${x.id}" type="button">Xóa</button></td></tr>`).join("")
+        : `<tr><td colspan="6" class="muted" style="text-align:center;">Chưa có khoản chi nào trong kỳ ${esc(month)}.</td></tr>`;
+      $("expenses-tbody").querySelectorAll("[data-del-exp]").forEach((b) =>
+        b.addEventListener("click", async () => {
+          await api(`/api/expenses/${b.dataset.delExp}`, { method: "DELETE" });
+          toast("Đã xóa khoản chi.");
+          loadExpenses();
+        })
+      );
+    }
+  }
+
+  async function runPortalSearch(query, targetId) {
+    const res = await api(`/api/portal/lookup?q=${encodeURIComponent(query)}`);
+    const el = $(targetId);
+    if (!el) return;
+    if (!res.invoices || !res.invoices.length) {
+      el.innerHTML = `<p class="muted">Không tìm thấy hóa đơn nào cho "${esc(query)}" (thử nhập P103 hoặc P203).</p>`;
+      return;
+    }
+    const s = res.settings || settingsCache || {};
+    el.innerHTML = res.invoices.slice(0, 4).map((inv) => {
+      const remain = Math.max(0, inv.total_amount - inv.paid_amount);
+      const amt = remain > 0 ? remain : inv.total_amount;
+      const qr = `https://img.vietqr.io/image/${s.bank_id || "VCB"}-${encodeURIComponent(s.bank_acc || "1234567890")}-compact.png?amount=${amt}&addInfo=${encodeURIComponent(inv.room_code + " " + inv.billing_month)}&accountName=${encodeURIComponent(s.bank_owner || "NGUYEN VAN A")}`;
+      return `<div style="border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:10px; display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; background:#f8fafc;">
+        <div><strong>Phòng ${esc(inv.room_code)} — Kỳ ${esc(inv.billing_month)}</strong> (${invStatusBadge(inv.status)})<br/><small class="muted">Khách: ${esc(inv.tenant_name || "-")} • Điện ${inv.elec_new - inv.elec_old} kWh • Nước ${inv.water_new - inv.water_old} m³</small><br/><strong>Tổng: ${fmt(inv.total_amount)}</strong> (Còn nợ: <b style="color:#dc2626;">${fmt(remain)}</b>)</div>
+        <img src="${qr}" alt="VietQR" style="width:110px; border-radius:8px; border:1px solid #cbd5e1;" />
+      </div>`;
+    }).join("");
+  }
+
   // ==================== SETTINGS ====================
   async function loadSettings() {
     settingsCache = await api("/api/settings");
@@ -541,6 +617,7 @@
     await loadRooms();
     await loadTenants();
     await loadInvoices();
+    await loadExpenses();
     await loadDashboard();
   }
 
@@ -548,14 +625,18 @@
     const titles = {
       dashboard: ["Tổng quan hệ thống", "Theo dõi tình trạng phòng, công nợ và doanh thu hàng tháng"],
       rooms: ["Quản lý Phòng trọ", "Danh sách phòng, giá thuê và chỉ số điện nước gần nhất"],
-      tenants: ["Khách thuê & Hợp đồng", "Quản lý hợp đồng thuê, số người ở và tiền cọc"],
-      invoices: ["Hóa đơn & Mã VietQR", "Chốt điện nước, xuất phiếu thu gửi Zalo và xác nhận thanh toán"],
-      settings: ["Cài đặt & Bảng giá", "Cấu hình đơn giá dịch vụ và tài khoản nhận tiền VietQR"]
+      tenants: ["Khách thuê & Hợp đồng", "Quản lý hợp đồng thuê, in hợp đồng PDF và tiền cọc"],
+      invoices: ["Hóa đơn & Mã VietQR", "Chốt điện nước, xuất phiếu thu Zalo, CSV & xác nhận thanh toán"],
+      expenses: ["Chi phí & Lợi nhuận ròng", "Ghi nhận chi phí vận hành và theo dõi lợi nhuận ròng thực tế"],
+      portal: ["Cổng Khách Thuê Tra Cứu", "Khách nhập Mã phòng hoặc SĐT để xem hóa đơn & quét VietQR"],
+      settings: ["Cài đặt & Bảng giá", "Cấu hình đơn giá dịch vụ và tài khoản nhận tiền VietQR"],
+      guide: ["Hướng dẫn sử dụng v2.0", "Quy trình vận hành, OAuth Google/FB & cấu hình SQL Server"]
     };
     document.querySelectorAll(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.tab === tab));
     document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tab}`));
     $("page-title").textContent = titles[tab][0];
     $("page-subtitle").textContent = titles[tab][1];
+    if (tab === "expenses") loadExpenses();
   }
 
   // Event bindings
@@ -591,7 +672,7 @@
   });
 
   $("global-month").addEventListener("change", () => {
-    loadInvoices();
+    loadInvoices().then(loadExpenses);
     loadDashboard();
   });
   $("room-search").addEventListener("input", loadRooms);
@@ -602,6 +683,70 @@
   $("new-invoice-btn").addEventListener("click", openCreateInvoiceModal);
   $("quick-invoice-btn").addEventListener("click", openCreateInvoiceModal);
   $("goto-invoices-btn").addEventListener("click", () => switchTab("invoices"));
+
+  // v2.0 Auth Tabs, OAuth Google/FB, Forgot OTP, Expenses, Portal & CSV
+  $("nt-auth-tabs")?.querySelectorAll("[data-ntauth]").forEach((b) =>
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".ntauth-pane").forEach((p) => (p.style.display = p.id === `ntauth-${b.dataset.ntauth}` ? "block" : "none"));
+    })
+  );
+  async function doNtOAuth(provider) {
+    const email = provider === "google" ? "chutro.google@gmail.com" : "chutro.fb@facebook.com";
+    const fullName = provider === "google" ? "Nguyễn Chủ Trọ (Google)" : "Trần Chủ Trọ (Facebook)";
+    const res = await api("/api/auth/oauth/demo", { method: "POST", body: JSON.stringify({ provider, email, full_name: fullName }) });
+    token = res.token; currentUser = res.user; localStorage.setItem(TOKEN_KEY, token);
+    $("sidebar-user").textContent = `${currentUser.full_name} (${provider.toUpperCase()})`;
+    $("login-view").style.display = "none"; $("app-view").style.display = "grid";
+    toast(`Đăng nhập ${provider.toUpperCase()} thành công!`);
+    await refreshAll();
+  }
+  $("nt-oauth-g")?.addEventListener("click", () => doNtOAuth("google"));
+  $("nt-oauth-fb")?.addEventListener("click", () => doNtOAuth("facebook"));
+  $("nt-reg-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const res = await api("/api/auth/register", { method: "POST", body: JSON.stringify({ full_name: $("ntr-name").value, email: $("ntr-email").value, password: $("ntr-pass").value }) });
+      token = res.token; currentUser = res.user; localStorage.setItem(TOKEN_KEY, token);
+      $("sidebar-user").textContent = currentUser.full_name;
+      $("login-view").style.display = "none"; $("app-view").style.display = "grid";
+      toast("Đăng ký tài khoản chủ trọ thành công!");
+      await refreshAll();
+    } catch (err) { toast(err.message); }
+  });
+  $("nt-fg-req")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const r = await api("/api/auth/forgot-password", { method: "POST", body: JSON.stringify({ email: $("ntf-email").value }) });
+      $("ntf-step2").style.display = "block";
+      $("ntf-otp-box").innerHTML = `Mã OTP Demo: <strong>${esc(r.demo_otp)}</strong>`;
+      $("ntf-otp").value = r.demo_otp;
+    } catch (err) { toast(err.message); }
+  });
+  $("nt-fg-reset")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      await api("/api/auth/reset-password", { method: "POST", body: JSON.stringify({ email: $("ntf-email").value, otp: $("ntf-otp").value, new_password: $("ntf-newpw").value }) });
+      toast("Đặt lại mật khẩu thành công!");
+      $("ntf-step2").style.display = "none";
+      $("nt-auth-tabs").querySelector('[data-ntauth="login"]').click();
+    } catch (err) { toast(err.message); }
+  });
+  $("login-portal-form")?.addEventListener("submit", (e) => { e.preventDefault(); runPortalSearch($("lp-q").value, "lp-res"); });
+  $("portal-form")?.addEventListener("submit", (e) => { e.preventDefault(); runPortalSearch($("portal-q").value, "portal-res"); });
+  $("expense-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    await api("/api/expenses", { method: "POST", body: JSON.stringify({ expense_month: $("global-month").value, category: $("ex-cat").value, title: $("ex-title").value, amount: Number($("ex-amt").value), note: $("ex-note").value }) });
+    $("expense-form").reset(); toast("Đã lưu khoản chi vận hành!"); loadExpenses();
+  });
+  $("export-inv-csv")?.addEventListener("click", () => {
+    const rows = [["MaHD", "Ky", "Phong", "KhachThue", "TienPhong", "TienDien", "TienNuoc", "DichVu", "TongCong", "DaThu", "TrangThai"]];
+    invoicesCache.forEach((i) => rows.push([i.invoice_code, i.billing_month, i.room_code, i.tenant_name, i.room_rent, i.elec_amount, i.water_amount, i.service_amount, i.total_amount, i.paid_amount, i.status]));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + rows.map((r) => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" }));
+    a.download = `CongNo_NhaTro_${$("global-month").value}.csv`;
+    a.click();
+    toast("Đã xuất file CSV Công nợ (mở trực tiếp bằng Excel)!");
+  });
 
   $("settings-form").addEventListener("submit", async (e) => {
     e.preventDefault();

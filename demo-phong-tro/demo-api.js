@@ -54,7 +54,12 @@
       bank_owner: "NGUYEN VAN A",
       bill_note: "Vui lòng thanh toán trước ngày 05 hàng tháng. Cảm ơn quý khách!"
     };
-    return { nextId: 100, rooms, tenants, invoices, settings };
+    const expenses = [
+      { id: 1, expense_month: "2026-12", category: "Điện nước tổng", title: "Tiền điện tổng nhà trọ (EVN)", amount: 2850000, note: "Đã thanh toán qua app EVN" },
+      { id: 2, expense_month: "2026-12", category: "Internet & Rác", title: "Cước Wifi cáp quang 3 đường truyền + Rác", amount: 980000, note: "VNPT + Viettel" },
+      { id: 3, expense_month: "2026-12", category: "Bảo trì sửa chữa", title: "Vệ sinh bảo dưỡng 3 máy lạnh tầng 2", amount: 750000, note: "Phòng P201, P203, P206" }
+    ];
+    return { nextId: 100, rooms, tenants, invoices, expenses, otps: {}, settings };
   }
 
   function loadDb() {
@@ -101,6 +106,40 @@
         return { token: "demo-token-" + user.username, user };
       }
       throw new Error("Sai tên đăng nhập hoặc mật khẩu (Demo: admin / admin123).");
+    }
+
+    if (path === "/api/auth/register" && method === "POST") {
+      return { token: "demo-token-reg", user: { id: 9, username: body.email, full_name: body.full_name || "Chủ Trọ Mới", role: "admin" } };
+    }
+    if (path === "/api/auth/oauth/demo" && method === "POST") {
+      return { token: "demo-token-oauth", user: { id: 10, username: body.email, full_name: body.full_name || "Chủ Trọ OAuth", role: "admin", auth_provider: body.provider } };
+    }
+    if (path === "/api/auth/forgot-password" && method === "POST") {
+      const otp = String(Math.floor(100000 + Math.random() * 900000));
+      db.otps = db.otps || {}; db.otps[String(body.email || "").toLowerCase()] = otp; saveDb(db);
+      return { message: "Đã gửi mã OTP 6 số.", demo_otp: otp };
+    }
+    if (path === "/api/auth/reset-password" && method === "POST") {
+      return { ok: true };
+    }
+    if (path === "/api/portal/lookup") {
+      const q = (parsed.searchParams.get("q") || "").trim().toUpperCase();
+      const list = enrichInvoices(db).filter((i) => i.room_code.toUpperCase() === q || i.invoice_code.toUpperCase() === q || i.tenant_phone === q.toLowerCase());
+      return { settings: db.settings, invoices: list };
+    }
+    if (path === "/api/expenses" && method === "GET") {
+      const m = parsed.searchParams.get("month") || "";
+      db.expenses = db.expenses || [];
+      return m ? db.expenses.filter((e) => e.expense_month === m) : db.expenses;
+    }
+    if (path === "/api/expenses" && method === "POST") {
+      db.expenses = db.expenses || [];
+      const item = { id: ++db.nextId, expense_month: body.expense_month || "2026-12", category: body.category || "Khác", title: body.title, amount: Number(body.amount) || 0, note: body.note || "" };
+      db.expenses.unshift(item); saveDb(db); return item;
+    }
+    if (path.startsWith("/api/expenses/") && method === "DELETE") {
+      const id = Number(path.split("/").pop());
+      db.expenses = (db.expenses || []).filter((e) => e.id !== id); saveDb(db); return { deleted: true };
     }
 
     if (path === "/api/auth/me") {

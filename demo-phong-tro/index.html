@@ -3,73 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Demo — Hệ Thống Quản Lý Nhà Trọ Pro + VietQR | VietKit Studio</title>
-  <meta name="description" content="Trải nghiệm trực tiếp hệ thống web quản lý nhà trọ Full-Stack (Dashboard doanh thu, quản lý phòng, hợp đồng, chốt điện nước & xuất hóa đơn VietQR) từ VietKit Studio." />
+  <title>Quản Lý Nhà Trọ Pro — Dashboard &amp; Hóa Đơn VietQR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .demo-bar {
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 8px 16px;
-      font-size: 0.84rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid #1e293b;
-    }
-    .demo-bar a {
-      background: #10b981;
-      color: #ffffff;
-      padding: 5px 12px;
-      border-radius: 7px;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 0.8rem;
-    }
+    .demo-bar { background: #0f172a; color: #f8fafc; padding: 8px 16px; font-size: 0.82rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #1e293b; }
+    .demo-bar a { background: #10b981; color: #ffffff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.79rem; }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span><strong>LIVE DEMO:</strong> Hệ thống Quản Lý Nhà Trọ Pro (Full-Stack Node.js + Express + SQLite + VietQR) — Đăng nhập: <code>admin / admin123</code></span>
-    <div style="display:flex; gap:8px; align-items:center;">
-      <a href="../index.html?buy=CODE-PHONGTRO">Mua Full Source Code (299.000đ)</a>
+    <span><strong>LIVE DEMO v2.0:</strong> Quản Lý Nhà Trọ Pro (Biểu đồ 6 tháng • In Hợp Đồng PDF • Chi Phí &amp; Lợi Nhuận • Cổng Khách QR • OAuth Google/FB • SQL Server/MySQL/SQLite)</span>
+    <div style="display:flex; gap:8px;">
+      <a href="../index.html?buy=CODE-PHONGTRO">Mua Full Source Code v2.0 (299.000đ)</a>
       <a href="../index.html" style="background:#334155;">Về VietKit Studio</a>
     </div>
   </div>
-
   <!-- Màn hình đăng nhập -->
-  <div id="login-view" class="login-screen" style="min-height: calc(100vh - 44px);">
+  <div id="login-view" class="login-screen">
     <div class="login-card">
       <div class="login-brand">
         <div class="logo-box">NT</div>
         <div>
           <h1>Quản Lý Nhà Trọ Pro</h1>
-          <p>Bản trải nghiệm trực tiếp • VietKit Studio</p>
+          <p>Hệ thống quản trị phòng trọ, điện nước &amp; VietQR</p>
         </div>
       </div>
 
-      <form id="login-form">
-        <div class="field">
-          <label for="login-user">Tên đăng nhập</label>
-          <input id="login-user" type="text" value="admin" required />
-        </div>
-        <div class="field">
-          <label for="login-pass">Mật khẩu</label>
-          <input id="login-pass" type="password" value="admin123" required />
-        </div>
-        <div id="login-error" class="form-error" style="display:none;"></div>
-        <button class="btn btn-primary btn-full" type="submit">Vào xem Live Demo ngay</button>
-      </form>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;" id="nt-auth-tabs">
+        <button class="btn btn-primary btn-sm" data-ntauth="login" type="button">Đăng nhập</button>
+        <button class="btn btn-secondary btn-sm" data-ntauth="register" type="button">Đăng ký</button>
+        <button class="btn btn-secondary btn-sm" data-ntauth="forgot" type="button">Quên MK (OTP)</button>
+        <button class="btn btn-soft btn-sm" data-ntauth="portal" type="button">Khách tra cứu QR</button>
+      </div>
 
-      <div class="demo-creds">
-        <strong>Tài khoản demo có sẵn:</strong><br />
-        Quản trị viên: <code>admin</code> / <code>admin123</code><br />
-        *(Mọi thao tác thêm/sửa/tạo hóa đơn VietQR đều hoạt động thật trên trình duyệt.)*
+      <div id="ntauth-login" class="ntauth-pane">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-outline btn-sm" id="nt-oauth-g" type="button"><strong style="color:#ea4335;">G</strong> Google</button>
+          <button class="btn btn-sm" id="nt-oauth-fb" style="background:#1877f2; color:#fff;" type="button"><strong>f</strong> Facebook</button>
+        </div>
+        <form id="login-form">
+          <div class="field">
+            <label for="login-user">Tên đăng nhập / Email</label>
+            <input id="login-user" type="text" value="admin" required />
+          </div>
+          <div class="field">
+            <label for="login-pass">Mật khẩu</label>
+            <input id="login-pass" type="password" value="admin123" required />
+          </div>
+          <div id="login-error" class="form-error" style="display:none;"></div>
+          <button class="btn btn-primary btn-full" type="submit">Đăng nhập hệ thống</button>
+        </form>
+        <div class="demo-creds">
+          <strong>Tài khoản mặc định:</strong><br />
+          Quản trị viên: <code>admin</code> / <code>admin123</code> • Nhân viên: <code>nhanvien</code> / <code>123456</code>
+        </div>
+      </div>
+
+      <div id="ntauth-register" class="ntauth-pane" style="display:none;">
+        <form id="nt-reg-form">
+          <div class="field"><label>Họ tên chủ trọ / quản lý *</label><input id="ntr-name" placeholder="Nguyễn Văn Bình" required /></div>
+          <div class="field"><label>Email *</label><input id="ntr-email" type="email" placeholder="binh@nhatro.vn" required /></div>
+          <div class="field"><label>Mật khẩu (>= 6 ký tự) *</label><input id="ntr-pass" type="password" minlength="6" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Tạo tài khoản chủ trọ</button>
+        </form>
+      </div>
+
+      <div id="ntauth-forgot" class="ntauth-pane" style="display:none;">
+        <form id="nt-fg-req">
+          <div class="field"><label>Email tài khoản *</label><input id="ntf-email" type="email" value="admin@nhatropro.vn" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Gửi mã OTP 6 số</button>
+        </form>
+        <div id="ntf-step2" style="display:none; margin-top:10px;">
+          <div id="ntf-otp-box" style="background:#fef3c7; padding:8px; border-radius:8px; font-size:0.82rem; margin-bottom:8px;"></div>
+          <form id="nt-fg-reset">
+            <div class="field"><label>Mã OTP *</label><input id="ntf-otp" required /></div>
+            <div class="field"><label>Mật khẩu mới *</label><input id="ntf-newpw" type="password" minlength="6" required /></div>
+            <button class="btn btn-primary btn-full" type="submit">Đặt lại mật khẩu</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="ntauth-portal" class="ntauth-pane" style="display:none;">
+        <p class="muted" style="margin-top:0;">Khách thuê nhập <strong>Mã phòng</strong> (VD: <code>P103</code>, <code>P203</code>) hoặc <strong>SĐT</strong> để xem hóa đơn &amp; quét mã VietQR:</p>
+        <form id="login-portal-form" style="display:flex; gap:6px; margin-bottom:10px;">
+          <input id="lp-q" class="input" value="P103" placeholder="Mã phòng P103 hoặc SĐT..." required style="flex:1;" />
+          <button class="btn btn-primary btn-sm" type="submit">Tra cứu</button>
+        </form>
+        <div id="lp-res"></div>
       </div>
     </div>
   </div>
@@ -89,7 +112,10 @@
         <button class="nav-item" data-tab="rooms" type="button">Quản lý Phòng trọ</button>
         <button class="nav-item" data-tab="tenants" type="button">Khách thuê &amp; Hợp đồng</button>
         <button class="nav-item" data-tab="invoices" type="button">Hóa đơn &amp; VietQR</button>
+        <button class="nav-item" data-tab="expenses" type="button">Chi phí &amp; Lợi nhuận</button>
+        <button class="nav-item" data-tab="portal" type="button">Cổng Khách Tra Cứu</button>
         <button class="nav-item" data-tab="settings" type="button">Cài đặt &amp; Bảng giá</button>
+        <button class="nav-item" data-tab="guide" type="button" style="color:#5eead4;">Hướng dẫn sử dụng</button>
       </nav>
       <div class="sidebar-foot">
         <button id="logout-btn" class="btn btn-outline btn-full" type="button">Đăng xuất</button>
@@ -114,6 +140,7 @@
       </header>
 
       <main class="content">
+        <!-- TAB 1: DASHBOARD -->
         <section id="tab-dashboard" class="tab-panel active">
           <div class="kpi-grid">
             <div class="kpi-card">
@@ -157,6 +184,7 @@
           </div>
         </section>
 
+        <!-- TAB 2: ROOMS -->
         <section id="tab-rooms" class="tab-panel">
           <div class="toolbar">
             <div class="toolbar-left">
@@ -188,6 +216,7 @@
           </div>
         </section>
 
+        <!-- TAB 3: TENANTS -->
         <section id="tab-tenants" class="tab-panel">
           <div class="toolbar">
             <p class="muted" style="margin:0;">Quản lý danh sách khách thuê, hợp đồng và tiền đặt cọc.</p>
@@ -212,6 +241,7 @@
           </div>
         </section>
 
+        <!-- TAB 4: INVOICES -->
         <section id="tab-invoices" class="tab-panel">
           <div class="toolbar">
             <div class="toolbar-left">
@@ -222,7 +252,10 @@
                 <option value="paid">Đã thanh toán</option>
               </select>
             </div>
-            <button id="new-invoice-btn" class="btn btn-primary" type="button">+ Chốt điện nước &amp; Tạo hóa đơn</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="export-inv-csv" class="btn btn-secondary" type="button">⬇ Xuất CSV Công Nợ</button>
+              <button id="new-invoice-btn" class="btn btn-primary" type="button">+ Chốt điện nước &amp; Tạo hóa đơn</button>
+            </div>
           </div>
           <div class="card table-wrap">
             <table class="data-table">
@@ -243,6 +276,61 @@
           </div>
         </section>
 
+        <!-- TAB 5: EXPENSES & NET PROFIT -->
+        <section id="tab-expenses" class="tab-panel">
+          <div class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom:16px;">
+            <div class="kpi-card kpi-green"><span class="kpi-label">Thực thu tiền phòng kỳ này</span><strong id="exp-rev" class="kpi-value">0đ</strong></div>
+            <div class="kpi-card kpi-red"><span class="kpi-label">Tổng chi vận hành kỳ này</span><strong id="exp-tot" class="kpi-value">0đ</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Lợi nhuận ròng thực tế</span><strong id="exp-net" class="kpi-value" style="color:#0f766e;">0đ</strong></div>
+          </div>
+          <div style="display:grid; grid-template-columns:1.35fr 0.65fr; gap:16px; align-items:start;">
+            <div class="card table-wrap">
+              <h3 style="margin-top:0;">Sổ Chi Phí Vận Hành Nhà Trọ</h3>
+              <table class="data-table">
+                <thead><tr><th>Kỳ</th><th>Hạng mục</th><th>Nội dung chi</th><th>Số tiền</th><th>Ghi chú</th><th></th></tr></thead>
+                <tbody id="expenses-tbody"></tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Ghi Nhận Khoản Chi Mới</h3>
+              <form id="expense-form">
+                <div class="field"><label>Hạng mục</label><select id="ex-cat"><option>Điện nước tổng</option><option>Internet &amp; Rác</option><option>Bảo trì sửa chữa</option><option>Vệ sinh / An ninh</option><option>Chi phí khác</option></select></div>
+                <div class="field"><label>Nội dung chi *</label><input id="ex-title" placeholder="VD: Thay bóng đèn hành lang" required /></div>
+                <div class="field"><label>Số tiền (VNĐ) *</label><input id="ex-amt" type="number" step="10000" value="250000" required /></div>
+                <div class="field"><label>Ghi chú</label><input id="ex-note" placeholder="Số hóa đơn / thợ sửa..." /></div>
+                <button class="btn btn-primary btn-full" type="submit">+ Lưu khoản chi</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: TENANT PORTAL -->
+        <section id="tab-portal" class="tab-panel">
+          <div class="card" style="max-width:780px;">
+            <h3 style="margin-top:0;">Cổng Khách Thuê Tự Tra Cứu Hóa Đơn &amp; Quét VietQR</h3>
+            <p class="muted">Khách thuê không cần tài khoản quản trị — chỉ cần nhập <strong>Mã phòng</strong> (VD: <code>P103</code>, <code>P203</code>) hoặc <strong>SĐT</strong> để xem chi tiết điện nước và quét VietQR nộp tiền phòng.</p>
+            <form id="portal-form" style="display:flex; gap:10px; margin:12px 0;">
+              <input id="portal-q" class="input" value="P103" placeholder="Nhập mã phòng (P101, P103...) hoặc SĐT khách..." style="flex:1;" required />
+              <button class="btn btn-primary" type="submit">Tra cứu hóa đơn</button>
+            </form>
+            <div id="portal-res"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: GUIDE -->
+        <section id="tab-guide" class="tab-panel">
+          <div class="card">
+            <h3 style="margin-top:0;">Hướng Dẫn Sử Dụng &amp; Triển Khai Quản Lý Nhà Trọ Pro v2.0</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-top:12px;">
+              <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>1. Đăng nhập, Đăng ký &amp; OAuth</strong><p class="muted">Hỗ trợ Đăng ký mới, Đăng nhập thường, <strong>Google / Facebook OAuth 2.0</strong> và Quên mật khẩu OTP 6 số. Bấm <em>Đăng xuất</em> để trải nghiệm trọn vẹn màn hình Auth &amp; Cổng Khách Tra Cứu.</p></div>
+              <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>2. Phòng, Khách &amp; In Hợp Đồng</strong><p class="muted">Thêm phòng và gán khách thuê tự động đồng bộ trạng thái phòng. Bấm nút <strong>In HĐ</strong> ở tab Khách thuê để xuất mẫu Hợp đồng thuê nhà chuẩn Việt Nam (in PDF 1 chạm).</p></div>
+              <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>3. Chốt Điện Nước, VietQR &amp; CSV</strong><p class="muted">Hệ thống tự điền chỉ số điện nước kỳ trước, tính tổng, sinh mã VietQR động gửi Zalo và hỗ trợ <strong>Xuất CSV Công Nợ</strong> mở trực tiếp bằng Excel.</p></div>
+              <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>4. Chi phí, Lợi nhuận &amp; SQL Server</strong><p class="muted">Ghi chi phí điện tổng/sửa chữa để biết Lợi nhuận ròng từng tháng. Kèm sẵn script <code>database/schema_sqlserver.sql</code> (SSMS 2019/2022), <code>schema_mysql.sql</code> và <code>.env.example</code>.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: SETTINGS -->
         <section id="tab-settings" class="tab-panel">
           <div class="card" style="max-width: 780px;">
             <h3 style="margin-top:0;">Cấu hình Nhà trọ, Bảng giá &amp; Tài khoản VietQR</h3>
@@ -283,6 +371,7 @@
     </div>
   </div>
 
+  <!-- Modal dùng chung -->
   <div id="modal-backdrop" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-head">
@@ -295,7 +384,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="demo-api.js"></script>
-  <script src="app.js"></script>
+  <script src="demo-api.js?v=20261210v2"></script>
+  <script src="app.js?v=20261210v2"></script>
 </body>
 </html>
