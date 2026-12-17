@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tạo Hợp Đồng Thuê Phòng Trọ &amp; Bàn Giao Tài Sản Miễn Phí (PDF / Word) | VietKit Studio</title>
+  <meta name="description" content="Công cụ soạn Hợp đồng thuê phòng trọ, chung cư mini &amp; Biên bản bàn giao nội thất chuẩn Việt Nam miễn phí 100%. In PDF chuẩn A4, tải file Word (.doc) chỉnh sửa ngay và copy xác nhận cọc gửi Zalo." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tạo Hợp Đồng Thuê Phòng Trọ &amp; Bàn Giao Tài Sản Miễn Phí | VietKit Studio" />
+  <meta property="og:description" content="Điền thông tin 30 giây → In PDF chuẩn A4 hoặc tải file Word (.doc) kèm phụ lục bàn giao nội thất và chỉ số điện nước ban đầu." />
+  <meta property="og:url" content="https://tinhgenshin1906-bot.github.io/vietkit-studio/tao-hop-dong-thue-tro.html" />
+  <meta property="og:image" content="https://tinhgenshin1906-bot.github.io/vietkit-studio/og-cover.png" />
+  <link rel="canonical" href="https://tinhgenshin1906-bot.github.io/vietkit-studio/tao-hop-dong-thue-tro.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Công Cụ Tạo Hợp Đồng Thuê Phòng Trọ & Bàn Giao Tài Sản",
+    "url": "https://tinhgenshin1906-bot.github.io/vietkit-studio/tao-hop-dong-thue-tro.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261217v2" />
+  <style>
+    .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; margin-top: 8px; }
+    .asset-chk { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .asset-chk input { width: auto; margin: 0; accent-color: #0f766e; }
+    .contract-paper {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 28px 30px;
+      color: #0f172a;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 13.5px;
+      line-height: 1.55;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      max-height: 760px;
+      overflow-y: auto;
+    }
+    .contract-paper h2 { font-size: 15.5px; text-align: center; margin: 12px 0 4px; text-transform: uppercase; letter-spacing: 0.02em; }
+    .contract-paper h3 { font-size: 13.5px; margin: 12px 0 4px; text-transform: uppercase; }
+    .contract-paper .qh { text-align: center; font-weight: 700; font-size: 13.5px; }
+    .contract-paper .tn { text-align: center; font-weight: 700; font-size: 13.5px; text-decoration: underline; margin-bottom: 8px; }
+    .contract-paper .meta-date { text-align: right; font-style: italic; margin-bottom: 6px; font-size: 13px; }
+    .contract-paper p { margin: 4px 0; text-align: justify; }
+    .contract-paper table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+    .contract-paper th, .contract-paper td { border: 1px solid #475569; padding: 5px 8px; text-align: left; }
+    .contract-paper th { background: #f1f5f9; }
+    .sign-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 22px; text-align: center; }
+    .sign-box { min-height: 92px; }
+    .upsell-box { margin-top: 16px; background: linear-gradient(135deg, #f0fdfa, #ecfdf5); border: 1px solid #99f6e4; border-radius: 14px; padding: 16px 18px; }
+    @media print {
+      body { background: #fff !important; }
+      .site-header, .no-print, .site-footer, .upsell-box, .toast { display: none !important; }
+      main.section { padding: 0 !important; }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .tool-layout { display: block !important; }
+      .preview-sticky { position: static !important; }
+      .contract-paper { border: none !important; box-shadow: none !important; max-height: none !important; overflow: visible !important; padding: 0 !important; font-size: 13pt !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">VK</span>
+        <span>VietKit Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng công cụ">
+        <a href="phieu-thu-phong-tro.html">Phiếu Thu VietQR</a>
+        <a class="active" href="tao-hop-dong-thue-tro.html">Hợp Đồng Trọ</a>
+        <a href="chia-tien-san-vietqr.html">Chia Tiền Sân QR</a>
+        <a href="index.html#san-pham">Sản phẩm &amp; Dịch vụ</a>
+      </nav>
+      <a class="btn btn-secondary btn-sm" href="index.html">Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:26px;">
+    <div class="container">
+      <div class="section-head no-print" style="margin-bottom:20px;">
+        <div>
+          <span class="badge badge-free" style="margin-bottom:8px;">Miễn phí 100% • In A4 PDF &amp; Tải Word (.doc)</span>
+          <h1 style="margin:0 0 6px; font-size:clamp(1.4rem, 2.5vw, 1.95rem);">Tạo Hợp Đồng Thuê Phòng Trọ &amp; Bàn Giao Tài Sản</h1>
+          <p>Chuẩn bố cục hợp đồng dân sự Việt Nam, tự lưu thông tin chủ trọ trên máy bạn để lần sau lập hợp đồng khách mới chỉ mất 15 giây.</p>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <section class="panel no-print">
+          <div class="form-section-title">1. Thông tin Bên A (Chủ nhà / Bên cho thuê — tự lưu)</div>
+          <div class="form-grid">
+            <div class="field"><label for="a-name">Họ và tên Chủ nhà *</label><input id="a-name" value="Nguyễn Văn Minh" /></div>
+            <div class="field"><label for="a-cccd">Số CCCD Bên A</label><input id="a-cccd" value="079085001234" /></div>
+            <div class="field"><label for="a-phone">Số điện thoại Bên A</label><input id="a-phone" value="0909 123 456" /></div>
+            <div class="field"><label for="a-city">Tỉnh / Thành phố lập HĐ</label><input id="a-city" value="TP. Hồ Chí Minh" /></div>
+            <div class="field span-2"><label for="a-addr">Địa chỉ nhà trọ / phòng cho thuê *</label><input id="a-addr" value="Số 45/12 Đường Lê Văn Việt, Phường Tăng Nhơn Phú A, TP. Thủ Đức, TP.HCM" /></div>
+          </div>
+
+          <div class="form-section-title">2. Thông tin Bên B (Khách thuê phòng)</div>
+          <div class="form-grid">
+            <div class="field"><label for="b-name">Họ và tên Khách thuê *</label><input id="b-name" value="Trần Thị Lan Anh" /></div>
+            <div class="field"><label for="b-cccd">Số CCCD Bên B</label><input id="b-cccd" value="052199004567" /></div>
+            <div class="field"><label for="b-phone">Số điện thoại Bên B</label><input id="b-phone" value="0938 654 321" /></div>
+            <div class="field"><label for="b-hometown">Thường trú / Quê quán</label><input id="b-hometown" value="Bình Định" /></div>
+            <div class="field"><label for="b-people">Số người ở tối đa</label><input id="b-people" type="number" min="1" value="2" /></div>
+            <div class="field"><label for="b-plate">Biển số xe (nếu có)</label><input id="b-plate" value="59X3-456.78" /></div>
+          </div>
+
+          <div class="form-section-title">3. Phòng thuê, Thời hạn, Tiền cọc &amp; Đơn giá điện nước</div>
+          <div class="form-grid">
+            <div class="field"><label for="c-room">Mã phòng / Tầng *</label><input id="c-room" value="Phòng 202 — Tầng 2" /></div>
+            <div class="field"><label for="c-months">Thời hạn thuê (tháng)</label><input id="c-months" type="number" min="1" value="12" /></div>
+            <div class="field"><label for="c-start">Ngày bắt đầu ở</label><input id="c-start" type="date" /></div>
+            <div class="field"><label for="c-payday">Hạn đóng tiền hàng tháng</label><input id="c-payday" value="Từ ngày 01 đến ngày 05" /></div>
+            <div class="field"><label for="c-rent">Giá thuê / tháng (VNĐ)</label><input id="c-rent" type="number" step="50000" value="3500000" /></div>
+            <div class="field"><label for="c-deposit">Tiền đặt cọc (VNĐ)</label><input id="c-deposit" type="number" step="50000" value="3500000" /></div>
+            <div class="field"><label for="c-elec-price">Đơn giá Điện (đ/kWh)</label><input id="c-elec-price" type="number" step="100" value="3800" /></div>
+            <div class="field"><label for="c-water-price">Đơn giá Nước (đ/m³ hoặc đ/người)</label><input id="c-water-price" value="20.000đ / m³" /></div>
+            <div class="field"><label for="c-elec-init">Chỉ số Điện bàn giao (kWh)</label><input id="c-elec-init" type="number" value="1245" /></div>
+            <div class="field"><label for="c-water-init">Chỉ số Nước bàn giao (m³)</label><input id="c-water-init" type="number" value="68" /></div>
+            <div class="field span-2"><label for="c-services">Phí dịch vụ khác (Wifi, Rác, Giữ xe)</label><input id="c-services" value="Wifi + Rác + Vệ sinh chung: 150.000đ/phòng/tháng; Giữ xe máy: 100.000đ/xe/tháng." /></div>
+          </div>
+
+          <div class="form-section-title">4. Phụ lục Bàn giao Tài sản / Nội thất trong phòng</div>
+          <div class="asset-grid" id="asset-grid">
+            <label class="asset-chk"><input type="checkbox" value="Máy lạnh / Điều hòa Inverter (01 bộ + Remote)" checked /> Máy lạnh + Remote</label>
+            <label class="asset-chk"><input type="checkbox" value="Bình nước nóng lạnh (01 bộ)" checked /> Bình nóng lạnh</label>
+            <label class="asset-chk"><input type="checkbox" value="Giường ngủ + Nệm (01 bộ)" checked /> Giường + Nệm</label>
+            <label class="asset-chk"><input type="checkbox" value="Tủ quần áo (01 cái)" checked /> Tủ quần áo</label>
+            <label class="asset-chk"><input type="checkbox" value="Kệ bếp + Bồn rửa chén (01 bộ)" checked /> Kệ bếp + Bồn rửa</label>
+            <label class="asset-chk"><input type="checkbox" value="Quạt treo tường / Quạt trần (01 cái)" /> Quạt treo tường</label>
+            <label class="asset-chk"><input type="checkbox" value="Tủ lạnh mini (01 cái)" /> Tủ lạnh mini</label>
+            <label class="asset-chk"><input type="checkbox" value="Chìa khóa phòng + Thẻ từ / Vân tay cổng (02 bộ)" checked /> Chìa khóa + Thẻ cổng</label>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="c-extra-note">Ghi chú / Nội quy bổ sung (nếu có)</label>
+            <textarea id="c-extra-note" rows="2">Không nuôi thú cưng gây ồn; giữ yên tĩnh sau 22h00; báo trước 30 ngày nếu kết thúc hợp đồng đúng hạn để hoàn trả 100% tiền cọc.</textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button id="btn-save-landlord" class="btn btn-soft btn-sm" type="button">💾 Lưu thông tin Chủ nhà</button>
+            <button id="btn-clear-landlord" class="btn btn-secondary btn-sm" type="button">Xóa dữ liệu đã lưu</button>
+          </div>
+        </section>
+
+        <aside class="preview-sticky">
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <button id="btn-print-pdf" class="btn btn-primary" style="flex:1;" type="button">🖨️ In / Lưu PDF Chuẩn A4</button>
+            <button id="btn-export-word" class="btn btn-secondary" type="button">📄 Tải File Word (.doc)</button>
+            <button id="btn-copy-zalo" class="btn btn-soft" type="button">💬 Copy Xác Nhận Zalo</button>
+          </div>
+
+          <article id="contract-preview" class="contract-paper" aria-label="Bản xem trước Hợp đồng thuê phòng trọ"></article>
+
+          <div class="upsell-box no-print">
+            <strong style="color:#0f766e; display:block; margin-bottom:4px;">Quản lý từ 5–50 phòng trọ mỗi tháng?</strong>
+            <p class="inline-note" style="margin:0 0 10px; color:#334155;">
+              Dùng miễn phí <a href="phieu-thu-phong-tro.html" style="color:#0f766e; font-weight:700;">Công cụ tạo Phiếu Thu Điện Nước VietQR</a>, hoặc nâng cấp lên bản quản lý đồng loạt cả dãy trọ tự động 100%:
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn btn-primary btn-sm" href="index.html?buy=PT-EXCEL-PRO">Mua Excel/Sheets 50 Phòng (99k)</a>
+              <a class="btn btn-secondary btn-sm" href="demo-phong-tro/">Xem Live Demo Web Nhà Trọ v2.0</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div><strong>VietKit Studio</strong> — Bộ công cụ web miễn phí cho chủ nhà trọ &amp; hộ kinh doanh.</div>
+      <div>Hỗ trợ: <a href="mailto:tinhgenshin1906@gmail.com">tinhgenshin1906@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    const STORAGE_KEY = "vietkit_landlord_contract_v1";
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => new Intl.NumberFormat("vi-VN").format(Math.round(Number(n) || 0)) + " đồng";
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function formatDateVN(iso) {
+      if (!iso) return "..../..../20....";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+    function addMonthsISO(iso, months) {
+      if (!iso) return "";
+      const dt = new Date(iso + "T00:00:00");
+      if (isNaN(dt.getTime())) return "";
+      dt.setMonth(dt.getMonth() + (Number(months) || 12));
+      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+    }
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        ["a-name", "a-cccd", "a-phone", "a-city", "a-addr", "c-elec-price", "c-water-price", "c-services", "c-extra-note"].forEach((k) => {
+          if (d[k] !== undefined && $(k)) $(k).value = d[k];
+        });
+      } catch {}
+    }
+
+    function getData() {
+      const startIso = $("c-start").value;
+      const months = Math.max(1, Number($("c-months").value) || 12);
+      const endIso = addMonthsISO(startIso, months);
+      const assets = Array.from(document.querySelectorAll("#asset-grid input:checked")).map((c) => c.value);
+      const now = new Date();
+      return {
+        aName: $("a-name").value.trim(),
+        aCccd: $("a-cccd").value.trim(),
+        aPhone: $("a-phone").value.trim(),
+        aCity: $("a-city").value.trim() || "TP. Hồ Chí Minh",
+        aAddr: $("a-addr").value.trim(),
+        bName: $("b-name").value.trim(),
+        bCccd: $("b-cccd").value.trim(),
+        bPhone: $("b-phone").value.trim(),
+        bHometown: $("b-hometown").value.trim(),
+        bPeople: Number($("b-people").value) || 1,
+        bPlate: $("b-plate").value.trim() || "Không có",
+        room: $("c-room").value.trim(),
+        months,
+        startVN: formatDateVN(startIso),
+        endVN: formatDateVN(endIso),
+        payday: $("c-payday").value.trim(),
+        rent: Number($("c-rent").value) || 0,
+        deposit: Number($("c-deposit").value) || 0,
+        elecPrice: Number($("c-elec-price").value) || 0,
+        waterPrice: $("c-water-price").value.trim(),
+        elecInit: $("c-elec-init").value,
+        waterInit: $("c-water-init").value,
+        services: $("c-services").value.trim(),
+        extraNote: $("c-extra-note").value.trim(),
+        assets,
+        todayDay: pad(now.getDate()),
+        todayMonth: pad(now.getMonth() + 1),
+        todayYear: now.getFullYear()
+      };
+    }
+
+    function buildContractHTML(d) {
+      const assetRows = d.assets.length
+        ? d.assets.map((a, idx) => `<tr><td style="text-align:center;">${idx + 1}</td><td>${esc(a)}</td><td>Bình thường / Nguyên vẹn</td></tr>`).join("")
+        : `<tr><td style="text-align:center;">1</td><td>Phòng trống (không bao gồm nội thất rời)</td><td>Sạch sẽ, nguyên vẹn</td></tr>`;
+
+      return `
+        <div class="qh">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+        <div class="tn">Độc lập – Tự do – Hạnh phúc</div>
+        <div class="meta-date">${esc(d.aCity)}, ngày ${d.todayDay} tháng ${d.todayMonth} năm ${d.todayYear}</div>
+        <h2>HỢP ĐỒNG THUÊ PHÒNG TRỌ &amp; BÀN GIAO TÀI SẢN</h2>
+        <p style="text-align:center; font-style:italic; margin-bottom:10px;">(Phòng: ${esc(d.room)})</p>
+
+        <p><strong>BÊN CHO THUÊ (BÊN A):</strong></p>
+        <p>Ông/Bà: <strong>${esc(d.aName)}</strong> &nbsp;|&nbsp; CCCD số: <strong>${esc(d.aCccd)}</strong> &nbsp;|&nbsp; SĐT: <strong>${esc(d.aPhone)}</strong></p>
+        <p>Địa chỉ nhà cho thuê: ${esc(d.aAddr)}</p>
+
+        <p style="margin-top:8px;"><strong>BÊN THUÊ PHÒNG (BÊN B):</strong></p>
+        <p>Ông/Bà: <strong>${esc(d.bName)}</strong> &nbsp;|&nbsp; CCCD số: <strong>${esc(d.bCccd)}</strong> &nbsp;|&nbsp; SĐT: <strong>${esc(d.bPhone)}</strong></p>
+        <p>Thường trú: ${esc(d.bHometown)} &nbsp;|&nbsp; Số người ở tối đa: <strong>${d.bPeople} người</strong> &nbsp;|&nbsp; Biển số xe: <strong>${esc(d.bPlate)}</strong></p>
+
+        <p style="margin-top:8px;">Hai bên tự nguyện thỏa thuận ký kết Hợp đồng thuê phòng trọ với các điều khoản sau:</p>
+
+        <h3>Điều 1. Đối tượng và thời hạn thuê</h3>
+        <p>1.1. Bên A đồng ý cho Bên B thuê <strong>${esc(d.room)}</strong> tại địa chỉ: ${esc(d.aAddr)} dùng vào mục đích để ở hợp pháp.</p>
+        <p>1.2. Thời hạn thuê là <strong>${d.months} tháng</strong>, tính từ ngày <strong>${d.startVN}</strong> đến hết ngày <strong>${d.endVN}</strong>.</p>
+
+        <h3>Điều 2. Giá thuê, tiền đặt cọc và chi phí dịch vụ</h3>
+        <p>2.1. Giá thuê phòng cố định: <strong>${fmt(d.rent)} / tháng</strong>. Thanh toán định kỳ: <strong>${esc(d.payday)}</strong> hàng tháng bằng tiền mặt hoặc chuyển khoản VietQR.</p>
+        <p>2.2. Tiền đặt cọc đảm bảo thực hiện hợp đồng: <strong>${fmt(d.deposit)}</strong>. Tiền cọc sẽ được hoàn trả 100% khi hết hạn hợp đồng, Bên B báo trước đủ thời gian quy định và bàn giao nguyên trạng phòng, tài sản, thanh toán hết điện nước.</p>
+        <p>2.3. Chi phí dịch vụ: Tiền điện <strong>${fmt(d.elecPrice)}/kWh</strong> (chỉ số bàn giao: <strong>${esc(d.elecInit)} kWh</strong>); Tiền nước <strong>${esc(d.waterPrice)}</strong> (chỉ số bàn giao: <strong>${esc(d.waterInit)} m³</strong>). Dịch vụ khác: ${esc(d.services)}</p>
+
+        <h3>Điều 3. Quyền và nghĩa vụ của các bên</h3>
+        <p>3.1. Bên A giao phòng sạch sẽ, đầy đủ trang thiết bị theo Phụ lục dưới đây và hỗ trợ Bên B đăng ký tạm trú theo quy định pháp luật.</p>
+        <p>3.2. Bên B thanh toán tiền phòng đúng hạn; sử dụng điện nước an toàn PCCC; không tự ý khoan đục, cải tạo cấu trúc phòng hoặc sang nhượng lại khi chưa có sự đồng ý của Bên A; chịu trách nhiệm bồi thường nếu làm hư hỏng, mất mát tài sản đã bàn giao.</p>
+        <p>3.3. Nội quy &amp; thỏa thuận bổ sung: ${esc(d.extraNote)}</p>
+
+        <h3>Điều 4. Phụ lục bàn giao trang thiết bị &amp; tài sản</h3>
+        <table>
+          <thead><tr><th style="width:42px; text-align:center;">STT</th><th>Tên tài sản / Trang thiết bị bàn giao</th><th style="width:165px;">Tình trạng khi nhận</th></tr></thead>
+          <tbody>${assetRows}</tbody>
+        </table>
+
+        <h3>Điều 5. Hiệu lực hợp đồng</h3>
+        <p>Hợp đồng được lập thành 02 (hai) bản có giá trị pháp lý như nhau, mỗi bên giữ 01 (một) bản và có hiệu lực kể từ ngày ký.</p>
+
+        <div class="sign-row">
+          <div class="sign-box"><strong>ĐẠI DIỆN BÊN A</strong><br /><em>(Ký và ghi rõ họ tên)</em><br /><br /><br /><br /><strong>${esc(d.aName)}</strong></div>
+          <div class="sign-box"><strong>ĐẠI DIỆN BÊN B</strong><br /><em>(Ký và ghi rõ họ tên)</em><br /><br /><br /><br /><strong>${esc(d.bName)}</strong></div>
+        </div>
+      `;
+    }
+
+    function render() {
+      $("contract-preview").innerHTML = buildContractHTML(getData());
+    }
+
+    // Default start date = today
+    const now = new Date();
+    $("c-start").value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    loadSaved();
+    render();
+
+    document.querySelectorAll("input, textarea, select").forEach((el) => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+
+    $("btn-save-landlord").addEventListener("click", () => {
+      const payload = {};
+      ["a-name", "a-cccd", "a-phone", "a-city", "a-addr", "c-elec-price", "c-water-price", "c-services", "c-extra-note"].forEach((k) => {
+        payload[k] = $(k).value;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      toast("Đã lưu thông tin Chủ nhà & đơn giá vào máy của bạn!");
+    });
+
+    $("btn-clear-landlord").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      toast("Đã xóa dữ liệu chủ nhà đã lưu.");
+    });
+
+    $("btn-print-pdf").addEventListener("click", () => window.print());
+
+    $("btn-export-word").addEventListener("click", () => {
+      const d = getData();
+      const bodyHtml = buildContractHTML(d);
+      const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Hop Dong Thue Phong Tro</title><style>body{font-family:'Times New Roman',serif;font-size:13pt;line-height:1.45;margin:1.8cm 2cm;}h2{text-align:center;font-size:15pt;text-transform:uppercase;}h3{font-size:13pt;text-transform:uppercase;margin-top:10pt;}p{margin:4pt 0;text-align:justify;}.qh,.tn{text-align:center;font-weight:bold;}.tn{text-decoration:underline;}.meta-date{text-align:right;font-style:italic;}table{width:100%;border-collapse:collapse;margin:8pt 0;}th,td{border:1px solid #333;padding:4pt 6pt;}.sign-row{width:100%;margin-top:20pt;}.sign-box{display:inline-block;width:48%;text-align:center;vertical-align:top;}</style></head><body>${bodyHtml}</body></html>`;
+      const blob = new Blob(["\uFEFF" + docHtml], { type: "application/msword;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      const safeRoom = (d.room || "PhongTro").replace(/[^a-zA-Z0-9_-]+/g, "_");
+      a.download = `HopDong_ThueTro_${safeRoom}.doc`;
+      a.click();
+      toast("Đã tải file Word (.doc) chuẩn A4!");
+    });
+
+    $("btn-copy-zalo").addEventListener("click", async () => {
+      const d = getData();
+      const msg = [
+        `XÁC NHẬN HỢP ĐỒNG & ĐẶT CỌC THUÊ PHÒNG`,
+        `- Phòng: ${d.room}`,
+        `- Địa chỉ: ${d.aAddr}`,
+        `- Khách thuê: ${d.bName} (SĐT: ${d.bPhone})`,
+        `- Thời hạn: ${d.months} tháng (${d.startVN} → ${d.endVN})`,
+        `- Giá thuê: ${fmt(d.rent)}/tháng | Tiền cọc: ${fmt(d.deposit)}`,
+        `- Chỉ số bàn giao: Điện ${d.elecInit} kWh (${fmt(d.elecPrice)}/kWh) | Nước ${d.waterInit} m³ (${d.waterPrice})`,
+        `- Dịch vụ: ${d.services}`
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(msg);
+        toast("Đã copy tóm tắt Hợp đồng để dán thẳng vào Zalo!");
+      } catch {
+        toast("Trình duyệt chặn copy tự động — hãy bấm In PDF hoặc Tải Word.");
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

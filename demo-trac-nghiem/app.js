@@ -240,6 +240,27 @@
     $("adm-panel").style.display = "none";
     $("adm-login").style.display = "block";
   });
+  $("add-exam-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      await api("/api/admin/exams", {
+        method: "POST",
+        body: JSON.stringify({
+          exam_code: $("ne-code").value.trim(),
+          title: $("ne-title").value.trim(),
+          subject: $("ne-subject").value.trim(),
+          duration_minutes: Number($("ne-dur").value) || 15,
+          pass_score: Number($("ne-pass").value) || 5
+        })
+      });
+      $("add-exam-form").reset();
+      toast("Đã tạo đề thi mới thành công!");
+      loadAdmin();
+      loadExams();
+    } catch (err) {
+      toast(err.message);
+    }
+  });
   $("add-q-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     await api("/api/admin/questions", {

@@ -103,7 +103,7 @@
           <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>1. Xác thực Google / Facebook &amp; SBD</strong><p class="muted">Thí sinh có thể nhập trực tiếp Họ tên/SBD hoặc bấm <strong>Google / Facebook OAuth</strong> trên thanh menu để tự động điền thông tin thí sinh.</p></div>
           <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>2. Trộn câu hỏi &amp; Chống chuyển tab</strong><p class="muted">Tích chọn <em>Trộn câu hỏi</em> để xáo thứ tự đề thi mỗi lượt vào phòng. Chuyển tab trong giờ thi sẽ lập tức ghi nhận cảnh báo vào bảng điểm giảng viên.</p></div>
           <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>3. Giảng viên tạo đề, Phổ điểm &amp; CSV</strong><p class="muted">Đăng nhập <code>admin / admin123</code> để xem 4 KPI, biểu đồ phổ điểm, tạo Đề thi mới, thêm câu hỏi ngân hàng và <strong>Xuất CSV Bảng điểm Excel</strong>.</p></div>
-          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>4. Tương thích SQL Server (SSMS)</strong><p class="muted">Chạy ngay trong 10 giây bằng SQLite (`npm install && npm start`), kèm sẵn file <code>database/schema_sqlserver.sql</code>, <code>schema_mysql.sql</code> và <code>.env.example</code>.</p></div>
+          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>4. Tương thích SQL Server (SSMS)</strong><p class="muted">Chạy ngay trong 10 giây bằng SQLite (<code>npm install &amp;&amp; npm start</code>), kèm sẵn file <code>database/schema_sqlserver.sql</code>, <code>schema_mysql.sql</code> và <code>.env.example</code>.</p></div>
         </div>
       </div>
     </section>
@@ -145,6 +145,19 @@
             </div>
           </div>
           <div class="card">
+            <h3 style="margin-top:0;">Tạo đề thi mới</h3>
+            <form id="add-exam-form" style="margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid #e2e8f0;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div class="field"><label>Mã đề *</label><input id="ne-code" required placeholder="VD: NET-404" /></div>
+                <div class="field"><label>Môn học *</label><input id="ne-subject" required placeholder="Mạng máy tính" /></div>
+              </div>
+              <div class="field"><label>Tên đề thi *</label><input id="ne-title" required placeholder="Kiểm tra giữa kỳ Mạng máy tính" /></div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div class="field"><label>Thời lượng (phút)</label><input id="ne-dur" type="number" min="1" value="15" /></div>
+                <div class="field"><label>Điểm đạt</label><input id="ne-pass" type="number" step="0.5" min="1" max="10" value="5" /></div>
+              </div>
+              <button class="btn btn-secondary btn-full" type="submit">+ Tạo đề thi mới</button>
+            </form>
             <h3 style="margin-top:0;">Thêm câu hỏi vào ngân hàng đề</h3>
             <form id="add-q-form">
               <div class="field"><label>Chọn đề thi</label><select id="nq-exam" required></select></div>
@@ -167,7 +180,7 @@
   </main>
 
   <div id="toast" class="toast"></div>
-  <script src="demo-api.js?v=20261217v2"></script>
-  <script src="app.js?v=20261217v2"></script>
+  <script src="demo-api.js?v=20261217v3"></script>
+  <script src="app.js?v=20261217v3"></script>
 </body>
 </html>

@@ -141,6 +141,24 @@
       return { stats: { total_attempts: total, avg_score: avg, pass_count: pass, flagged_count: flagged }, submissions, exams };
     }
 
+    if (url === "/api/admin/exams" && method === "POST") {
+      const code = String(body.exam_code || "").trim().toUpperCase();
+      if (!code || !body.title || !body.subject) throw new Error("Nhập đủ mã đề, tên đề và môn học.");
+      if (state.exams.some((x) => x.exam_code === code)) throw new Error("Mã đề thi đã tồn tại.");
+      const id = (state.exams.reduce((m, x) => Math.max(m, x.id), 0) || 0) + 1;
+      state.exams.push({
+        id,
+        exam_code: code,
+        title: String(body.title).trim(),
+        subject: String(body.subject).trim(),
+        duration_minutes: Number(body.duration_minutes) || 15,
+        pass_score: Number(body.pass_score) || 5,
+        description: String(body.description || "Đề thi mới do giảng viên khởi tạo.").trim()
+      });
+      saveState(state);
+      return { id };
+    }
+
     if (url === "/api/admin/questions" && method === "POST") {
       const qid = state.nextQId++;
       state.questions.push({
