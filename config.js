@@ -1,8 +1,7 @@
-// Cấu hình trung tâm VietKit Studio
-// Cập nhật contactEmail ngay sau khi có Gmail dự án
+// Cấu hình trung tâm VietKit Studio (v2.0 — 8 Hệ Thống Full-Stack + Combo Tiết Kiệm)
 window.VIETKIT_CONFIG = {
   brandName: "VietKit Studio",
-  tagline: "Công cụ web miễn phí, mã nguồn thực chiến & mẫu quản trị số cho người Việt",
+  tagline: "6 công cụ web miễn phí, 8 mã nguồn Full-Stack v2.0 & mẫu quản trị thực chiến cho người Việt",
   contactEmail: "tinhgenshin1906@gmail.com",
   bank: {
     id: "VCB",
@@ -14,10 +13,27 @@ window.VIETKIT_CONFIG = {
   },
   products: [
     {
+      id: "CODE-COMBO-6-TOOLS",
+      code: "CB6T",
+      category: "code",
+      badge: "Siêu hời • HTML/JS Thuần (0 Cài Server)",
+      title: "Combo Full Source Code 6 Công Cụ Web VietQR & Tiện Ích Việt Nam",
+      summary: "Trọn bộ 6 web app HTML5/CSS3/JS mở chạy thẳng trên trình duyệt: Phiếu thu trọ QR, Hợp đồng trọ PDF/Word, Chia tiền sân Pickleball QR, Menu QR, Tính lương 2026 & Lãi lỗ Shopee.",
+      price: 59000,
+      comparePrice: 129000,
+      demoUrl: "chia-tien-san-vietqr.html",
+      deliverables: [
+        "6 bộ công cụ web hoàn chỉnh sạch đẹp + trang chủ điều hướng index.html",
+        "Chạy ngay trên trình duyệt, đưa lên GitHub Pages/Netlify miễn phí trọn đời",
+        "Hỗ trợ HTML5 Canvas xuất PNG 2x, in PDF chuẩn A4 & tải file Word .doc"
+      ],
+      status: "available"
+    },
+    {
       id: "PT-EXCEL-PRO",
       code: "PTEX",
       category: "excel",
-      badge: "Đang mở bán • Giao ngay qua Email",
+      badge: "Bán chạy • Giao ngay qua Email",
       title: "Bộ Bảng Tính Quản Lý Phòng Trọ Tự Động (Google Sheets & Excel)",
       summary: "Quản lý 5–50 phòng, tự động tính điện nước theo chỉ số cũ/mới, tạo mã VietQR tự động cho từng phòng, phiếu thu 1 chạm gửi Zalo & sổ thu chi 12 tháng.",
       price: 99000,
@@ -39,9 +55,76 @@ window.VIETKIT_CONFIG = {
       price: 99000,
       comparePrice: 169000,
       deliverables: [
-        "File Excel & Google Sheets chuẩn gồm 5 sheet liên kết tự động",
+        "File Excel & Google Sheets chuẩn gồm 5 sheet liên kết tự động (1.314 công thức)",
         "Tách riêng cấu hình phí Shopee và TikTok Shop, tự xử lý đơn hoàn hàng",
         "Dashboard báo cáo lãi ròng & hướng dẫn sử dụng chi tiết"
+      ],
+      status: "available"
+    },
+    {
+      id: "COMBO-EXCEL-2IN1",
+      code: "CBEX",
+      category: "excel",
+      badge: "Tiết kiệm 49k • 2 Bộ Excel + Sheets",
+      title: "Combo 2 Bộ Bảng Tính Pro: Quản Lý Phòng Trọ + Shop Online TMĐT",
+      summary: "Sở hữu trọn bộ cả 2 hệ thống Excel & Google Sheets tự động (Phòng Trọ 50 phòng VietQR + Lãi Lỗ Shopee/TikTok 50 SKU) với giá ưu đãi nhất.",
+      price: 149000,
+      comparePrice: 198000,
+      deliverables: [
+        "Trọn bộ PT-EXCEL-PRO (705 công thức Excel + 755 công thức Google Sheets)",
+        "Trọn bộ SHOP-EXCEL-PRO (5 sheet liên kết, 1.314 công thức TMĐT 2026)",
+        "Bàn giao ngay 2 file ZIP kèm hướng dẫn đầy đủ qua Email"
+      ],
+      status: "available"
+    },
+    {
+      id: "CODE-GOIMON-QR",
+      code: "CDQR",
+      category: "code",
+      badge: "Mới v2.0 • Quét QR Bàn + Bếp KDS + SQL Server",
+      title: "Full Source Code Gọi Món QR Tại Bàn + Màn Hình Bếp KDS & VietQR v2.0",
+      summary: "Đủ 3 vai trò thực tế: Khách quét QR bàn gọi món & xem tiến độ nấu, Màn hình Bếp KDS 3 cột (Chờ/Đang nấu/Ra món), Thu ngân In Poster QR từng bàn, Bill VietQR, OAuth & Biểu đồ.",
+      price: 229000,
+      comparePrice: 349000,
+      demoUrl: "demo-goi-mon-qr/index.html",
+      deliverables: [
+        "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
+        "Đủ 3 luồng: Khách QR bàn, Bếp KDS 3 cột, Thu ngân In QR + VietQR + CSV",
+        "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, Test Case & Hướng dẫn trong app"
+      ],
+      status: "available"
+    },
+    {
+      id: "CODE-PHONGKHAM",
+      code: "CDPK",
+      category: "code",
+      badge: "Mới v2.0 • Bệnh Án + Đơn Thuốc PDF + SQL Server",
+      title: "Full Source Code Quản Lý Phòng Khám Nha Khoa & Đa Khoa Pro v2.0",
+      summary: "3 vai trò chuẩn đồ án Y tế: Bệnh nhân đặt lịch chống trùng bác sĩ (HTTP 409) & tra cứu bệnh án, Bác sĩ khám & kê Đơn Thuốc in PDF tự tạo hóa đơn, Lễ tân thu Viện phí VietQR & CSV.",
+      price: 229000,
+      comparePrice: 349000,
+      demoUrl: "demo-phong-kham/index.html",
+      deliverables: [
+        "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
+        "Đủ luồng: Đặt lịch 409, Khám & Kê đơn in PDF, Viện phí VietQR, OAuth & CSV",
+        "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, Test Case & Hướng dẫn trong app"
+      ],
+      status: "available"
+    },
+    {
+      id: "CODE-ECOMMERCE",
+      code: "CDEC",
+      category: "code",
+      badge: "Bản v2.0 • OAuth Google/FB + SQL Server",
+      title: "Full Source Code Website Bán Hàng Công Nghệ Pro v2.0 + OAuth & VietQR",
+      summary: "E-Commerce Full-Stack đủ flow: Đăng ký/Đăng nhập Google & Facebook, Quên MK OTP, Chi tiết sản phẩm + Biến thể + Đánh giá sao, Wishlist, Voucher, Hủy đơn hoàn kho, Admin CRUD & Biểu đồ.",
+      price: 249000,
+      comparePrice: 399000,
+      demoUrl: "demo-ban-hang/index.html",
+      deliverables: [
+        "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
+        "Đủ Flow: OAuth Google/FB, OTP, Hồ sơ/Wishlist/Đánh giá, Admin 5 phân hệ & xuất CSV",
+        "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, Test Case & Hướng dẫn trong app"
       ],
       status: "available"
     },
@@ -52,8 +135,8 @@ window.VIETKIT_CONFIG = {
       badge: "Bản v2.0 • Hợp Đồng + OAuth + SQL Server",
       title: "Full Source Code Hệ Thống Quản Lý Nhà Trọ Pro v2.0 + VietQR",
       summary: "Đủ Flow v2.0: Dashboard biểu đồ 6 tháng, In Hợp đồng thuê trọ chuẩn VN, Cổng Khách tra cứu VietQR, Sổ Chi phí & Lợi nhuận ròng, Xuất CSV, OAuth Google/FB & SQL Server/MySQL.",
-      price: 299000,
-      comparePrice: 399000,
+      price: 229000,
+      comparePrice: 349000,
       demoUrl: "demo-phong-tro/index.html",
       deliverables: [
         "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
@@ -69,8 +152,8 @@ window.VIETKIT_CONFIG = {
       badge: "Bản v2.0 • Pro Shop + Cố Định Tháng + SQL Server",
       title: "Full Source Code Website Đặt Lịch Sân Pickleball & Cầu Lông v2.0",
       summary: "Ma trận lịch trống 06h–22h, giá giờ vàng, chống trùng lịch 409, Thuê vợt/bóng/nước Pro Shop, Gói cố định tháng (-10%), OAuth Google/FB, Biểu đồ khung giờ & VietQR 50%.",
-      price: 349000,
-      comparePrice: 449000,
+      price: 249000,
+      comparePrice: 399000,
       demoUrl: "demo-dat-san/index.html",
       deliverables: [
         "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
@@ -86,8 +169,8 @@ window.VIETKIT_CONFIG = {
       badge: "Bản v2.0 • OAuth Google/FB + SQL Server",
       title: "Full Source Code Phần Mềm POS Quản Lý Quán Cafe & Trà Sữa v2.0",
       summary: "Giao diện POS 3 cột có ảnh đồ uống, chọn Size/Đường/Đá/Topping, Mở–Chốt ca đối soát két, Chuyển/Gộp bàn, Hội viên tích điểm, OAuth Google/FB, Bill K80 VietQR & Hướng dẫn trong app.",
-      price: 299000,
-      comparePrice: 399000,
+      price: 229000,
+      comparePrice: 349000,
       demoUrl: "demo-pos-cafe/index.html",
       deliverables: [
         "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
@@ -97,35 +180,18 @@ window.VIETKIT_CONFIG = {
       status: "available"
     },
     {
-      id: "CODE-ECOMMERCE",
-      code: "CDEC",
-      category: "code",
-      badge: "Bản v2.0 • OAuth Google/FB + SQL Server",
-      title: "Full Source Code Website Bán Hàng Công Nghệ Pro v2.0 + OAuth & VietQR",
-      summary: "E-Commerce Full-Stack đủ flow: Đăng ký/Đăng nhập Google & Facebook, Quên MK OTP, Chi tiết sản phẩm + Biến thể + Đánh giá sao, Wishlist, Voucher, Hủy đơn hoàn kho, Admin CRUD & Biểu đồ.",
-      price: 349000,
-      comparePrice: 449000,
-      demoUrl: "demo-ban-hang/index.html",
-      deliverables: [
-        "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
-        "Đủ Flow: OAuth Google/FB, OTP, Hồ sơ/Wishlist/Đánh giá, Admin 5 phân hệ & xuất CSV",
-        "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, Test Case & Hướng dẫn trong app"
-      ],
-      status: "available"
-    },
-    {
       id: "CODE-TRACNGHIEM",
       code: "CDTN",
       category: "code",
       badge: "Bản v2.0 • Trộn Đề + OAuth + SQL Server",
       title: "Full Source Code Hệ Thống Thi Trắc Nghiệm Online v2.0 + Chống Chuyển Tab",
-      summary: "Đủ Flow v2.0: Trộn câu hỏi chống quay cóp, phát hiện chuyển tab, Đăng nhập Google/FB, Biểu đồ phổ điểm Canvas, Xuất CSV điểm, Hướng dẫn trong app & SQL Server/MySQL.",
-      price: 299000,
-      comparePrice: 399000,
+      summary: "Đủ Flow v2.0: Trộn câu hỏi chống quay cóp, phát hiện chuyển tab, Giảng viên tạo đề mới, Đăng nhập Google/FB, Biểu đồ phổ điểm Canvas, Xuất CSV điểm, Hướng dẫn trong app & SQL Server/MySQL.",
+      price: 229000,
+      comparePrice: 349000,
       demoUrl: "demo-trac-nghiem/index.html",
       deliverables: [
         "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
-        "Đủ Flow: OAuth Google/FB, Trộn đề tự động, Phổ điểm Canvas, Xuất CSV & Ngân hàng đề",
+        "Đủ Flow: OAuth Google/FB, Trộn đề tự động, Tạo đề mới, Phổ điểm Canvas & Xuất CSV",
         "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, Hướng dẫn trong app & Test Case"
       ],
       status: "available"
@@ -137,13 +203,29 @@ window.VIETKIT_CONFIG = {
       badge: "Bản v2.0 • Thuế 2026 + Nghỉ Phép + SQL Server",
       title: "Full Source Code Quản Lý Nhân Sự, Chấm Công & Tính Lương 2026 v2.0",
       summary: "Chấm công & OT x1,5, Luật Thuế TNCN 2026 (5 bậc, 15,5tr/6,2tr), Duyệt đơn nghỉ phép, Xuất CSV Excel, Phiếu lương PDF + VietQR, OAuth Google/FB & SQL Server/MySQL.",
-      price: 349000,
-      comparePrice: 449000,
+      price: 249000,
+      comparePrice: 399000,
       demoUrl: "demo-nhan-su/index.html",
       deliverables: [
         "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
         "Đủ Flow: OAuth Google/FB, OTP, Duyệt nghỉ phép, Xuất CSV, Phiếu lương PDF & VietQR",
         "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, Hướng dẫn trong app & Test Case"
+      ],
+      status: "available"
+    },
+    {
+      id: "COMBO-ALL-8-CODE",
+      code: "CB8F",
+      category: "code",
+      badge: "Tiết kiệm >55% • Trọn Kho 8 Hệ Thống v2.0",
+      title: "Combo Toàn Bộ 8 Hệ Thống Full-Stack v2.0 + 8 Báo Cáo Word + Combo 6 Tool",
+      summary: "Dành cho Freelancer, Agency hoặc nhóm sinh viên: sở hữu trọn bộ 8 hệ thống Full-Stack v2.0 (Bán hàng, Gọi món QR KDS, Phòng khám, Nhà trọ, Pickleball, POS Cafe, Trắc nghiệm, Nhân sự 2026) + Combo 6 Công cụ Web.",
+      price: 890000,
+      comparePrice: 1950000,
+      deliverables: [
+        "Toàn bộ 8 Full Source Code v2.0 kèm 8 Báo cáo Word (.docx) & script SQL Server/MySQL",
+        "Tặng kèm Combo 6 Công Cụ Web VietQR (HTML/JS thuần)",
+        "Bàn giao 1 link Google Drive tổng hợp tải về vĩnh viễn"
       ],
       status: "available"
     },

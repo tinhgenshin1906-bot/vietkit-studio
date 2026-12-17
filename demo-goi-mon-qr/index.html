@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VietTable QR Pro v2.0 — Gọi Món QR Tại Bàn, Bếp KDS &amp; Thu Ngân VietQR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=20261217v4" />
+  <script>if(location.search.includes('mode=preview'))document.documentElement.classList.add('preview-clean');</script>
+  <style>.preview-clean .demo-bar{display:none!important;}.demo-bar{background:#431407;color:#ffedd5;padding:8px 16px;font-size:0.81rem;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #9a3412;}.demo-bar a{background:#ea580c;color:#fff;padding:5px 12px;border-radius:7px;font-weight:700;text-decoration:none;font-size:0.78rem;}</style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>Live Demo v2.0 — Gọi Món QR Tại Bàn &amp; Bếp KDS</strong> (Admin: <code>admin/admin123</code> | Bếp: <code>bep/123456</code> | Google/FB OAuth)</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a href="../index.html?buy=CODE-GOIMON-QR">Mua Full Source Code v2.0 (229.000đ)</a>
+      <a href="../index.html" style="background:#334155;">Về VietKit Studio</a>
+    </div>
+  </div>
+  <header class="top-bar no-print">
+    <div class="container bar-in">
+      <div class="brand">
+        <span class="b-icon">QR</span>
+        <div>
+          <strong>VietTable QR Pro v2.0</strong>
+          <small>Gọi Món QR Tại Bàn • Màn Hình Bếp KDS • Thu Ngân VietQR</small>
+        </div>
+      </div>
+      <nav class="nav-row">
+        <button class="nav-btn active" data-view="customer" type="button">📱 Khách Quét QR</button>
+        <button class="nav-btn" data-view="kds" type="button">👨‍🍳 Bếp KDS <span id="kds-badge" class="badge b-pending" style="margin-left:4px;">0</span></button>
+        <button class="nav-btn" data-view="admin" type="button">💳 Thu Ngân / Admin</button>
+        <button class="nav-btn" data-view="guide" type="button">📖 Hướng Dẫn</button>
+        <button id="btn-auth-open" class="nav-btn" style="border-color:#fbbf24; color:#fde68a;" type="button">🔑 Đăng nhập / OAuth</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- VIEW 1: KHÁCH QUÉT QR GỌI MÓN TẠI BÀN -->
+    <section id="view-customer" class="view active">
+      <div class="table-banner">
+        <div>
+          <strong style="font-size:1.05rem; color:#9a3412;">🍽️ Đang ngồi tại: <span id="cur-table-title">Bàn 01</span></strong>
+          <div class="muted">Chọn món → Gửi thẳng xuống Bếp KDS → Theo dõi trạng thái món theo thời gian thực</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <label style="font-size:0.82rem; font-weight:700;">Giả lập quét QR bàn:</label>
+          <select id="table-picker" style="padding:7px 11px; border:1px solid #fdba74; border-radius:8px; font-family:inherit; font-weight:700;"></select>
+          <button class="btn btn-secondary btn-sm" id="btn-call-staff" type="button">🔔 Gọi nhân viên</button>
+          <button class="btn btn-secondary btn-sm" id="btn-call-ice" type="button">🧊 Xin thêm đá</button>
+          <button class="btn btn-primary btn-sm" id="btn-call-bill" type="button">💳 Yêu cầu tính tiền</button>
+        </div>
+      </div>
+
+      <div class="qr-layout">
+        <div>
+          <div class="cat-bar" id="cat-bar"></div>
+          <div class="menu-grid" id="menu-grid"></div>
+        </div>
+
+        <aside style="display:grid; gap:14px;">
+          <div class="card">
+            <h3 style="margin:0 0 8px;">🛒 Giỏ Gọi Món Mới (<span id="cart-cnt">0</span>)</h3>
+            <div id="cart-list" class="muted">Bấm "+ Chọn món" ở thực đơn bên trái để thêm vào giỏ.</div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.02rem; margin:12px 0; padding-top:10px; border-top:2px solid #0f172a;">
+              <span>Tạm tính đợt này:</span><span id="cart-total" style="color:#ea580c;">0đ</span>
+            </div>
+            <div class="field"><label>Tên khách / ghi chú bàn</label><input id="cust-name" placeholder="VD: Anh Minh - Bàn B01" /></div>
+            <button id="btn-send-order" class="btn btn-primary btn-full" type="button">🚀 Gửi Món Xuống Bếp Ngay</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <h3 style="margin:0;">📋 Các Món Bàn Đã Gọi</h3>
+              <strong id="session-total" style="color:#059669;">0đ</strong>
+            </div>
+            <div id="session-items" class="muted">Bàn này chưa gọi món nào.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MÀN HÌNH BẾP KDS -->
+    <section id="view-kds" class="view">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0;">👨‍🍳 Màn Hình Bếp — Kitchen Display System (KDS)</h2>
+          <span class="muted">Nhận phiếu gọi món thời gian thực từ các bàn QR — chuyển trạng thái Chờ làm → Đang nấu → Đã ra món</span>
+        </div>
+        <button id="btn-kds-refresh" class="btn btn-secondary btn-sm" type="button">🔄 Tải lại phiếu bếp</button>
+      </div>
+      <div id="kds-calls"></div>
+      <div class="kds-cols">
+        <div class="kds-col">
+          <h3><span>⏳ Chờ Chế Biến</span><span id="cnt-pending" class="badge b-pending">0</span></h3>
+          <div id="col-pending"></div>
+        </div>
+        <div class="kds-col">
+          <h3><span>🔥 Đang Chế Biến</span><span id="cnt-cooking" class="badge b-cooking">0</span></h3>
+          <div id="col-cooking"></div>
+        </div>
+        <div class="kds-col">
+          <h3><span>✅ Đã Ra Món</span><span id="cnt-served" class="badge b-served">0</span></h3>
+          <div id="col-served"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: THU NGÂN & QUẢN TRỊ ADMIN -->
+    <section id="view-admin" class="view">
+      <div id="adm-gate" class="card" style="max-width:440px; margin:20px auto; text-align:center;">
+        <h2 style="margin-top:0;">Khu Vực Thu Ngân &amp; Quản Trị</h2>
+        <p class="muted">Đăng nhập tài khoản <code>admin / admin123</code>, <code>bep / 123456</code> hoặc dùng <strong>Google / Facebook OAuth</strong>.</p>
+        <button class="btn btn-primary" id="btn-gate-login" type="button">🔑 Mở Hộp Thoại Đăng Nhập</button>
+      </div>
+
+      <div id="adm-panel" style="display:none;">
+        <div class="kpi-row">
+          <div class="kpi"><span class="muted">Tổng doanh thu đã thu</span><strong id="k-rev">0đ</strong></div>
+          <div class="kpi" style="border-top-color:#0284c7;"><span class="muted">Thu qua VietQR</span><strong id="k-qr">0đ</strong></div>
+          <div class="kpi" style="border-top-color:#059669;"><span class="muted">Thu Tiền mặt</span><strong id="k-cash">0đ</strong></div>
+          <div class="kpi" style="border-top-color:#7c3aed;"><span class="muted">Bàn đang phục vụ</span><strong id="k-open">0 / 8</strong></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <h3 style="margin:0;">🪑 Sơ Đồ 8 Bàn &amp; In Mã QR Dán Bàn</h3>
+            <span class="muted">Bấm "In QR Bàn" để in mã dán bàn • Bấm "Thanh toán" với bàn đang phục vụ</span>
+          </div>
+          <div class="table-grid" id="adm-tables"></div>
+        </div>
+
+        <div class="adm-split">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0;">📈 Biểu Đồ Doanh Thu Theo Ngày &amp; Lịch Sử Bill</h3>
+              <button class="btn btn-primary btn-sm" id="btn-exp-csv" type="button">⬇ Xuất CSV Doanh Thu</button>
+            </div>
+            <canvas id="rev-chart" width="600" height="190" style="width:100%; height:auto; margin-bottom:12px;"></canvas>
+            <div style="overflow-x:auto;">
+              <table class="tbl">
+                <thead><tr><th>Mã Bill</th><th>Bàn</th><th>Khách</th><th>PTTT</th><th class="num">Tổng tiền</th></tr></thead>
+                <tbody id="adm-paid-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0;">🍜 Quản Lý Thực Đơn (CRUD)</h3>
+            <form id="add-menu-form" style="margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid #e2e8f0;">
+              <div class="field"><label>Tên món mới *</label><input id="nm-name" required placeholder="VD: Bạch Tuộc Nướng Sa Tế" /></div>
+              <div class="row-2">
+                <div class="field"><label>Danh mục</label><select id="nm-cat"><option value="1">Lẩu &amp; Nướng</option><option value="2">Món Chính</option><option value="3">Khai Vị</option><option value="4">Đồ Uống</option></select></div>
+                <div class="field"><label>Đơn giá (VNĐ) *</label><input id="nm-price" type="number" step="1000" value="129000" required /></div>
+              </div>
+              <div class="field"><label>Mô tả ngắn</label><input id="nm-desc" placeholder="Mô tả nguyên liệu nổi bật..." /></div>
+              <button class="btn btn-primary btn-full" type="submit">+ Thêm món vào thực đơn</button>
+            </form>
+            <div id="adm-menu-list" style="max-height:280px; overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: HƯỚNG DẪN SỬ DỤNG -->
+    <section id="view-guide" class="view">
+      <div class="card">
+        <h2 style="margin-top:0;">📖 Hướng Dẫn Sử Dụng VietTable QR Pro v2.0 (3 Vai Trò)</h2>
+        <div class="flow-grid">
+          <div class="flow-step"><strong>1. Khách Quét QR Gọi Món Tại Bàn</strong><p class="muted">Khách quét mã QR dán trên bàn (URL dạng <code>?table=B01</code>) để xem thực đơn có hình ảnh, chọn độ cay/ghi chú, gửi món thẳng xuống Bếp và theo dõi tiến độ món theo thời gian thực.</p></div>
+          <div class="flow-step"><strong>2. Màn Hình Bếp KDS (Bếp Trưởng)</strong><p class="muted">Đăng nhập <code>bep / 123456</code> hoặc <code>admin / admin123</code> để điều phối phiếu chế biến qua 3 cột: <em>Chờ chế biến → Đang nấu → Đã ra món</em> và tiếp nhận tín hiệu gọi nhân viên / xin đá.</p></div>
+          <div class="flow-step"><strong>3. Thu Ngân, In QR Bàn &amp; VietQR K80</strong><p class="muted">Vào tab <em>Thu Ngân / Admin</em> để in mã QR dán từng bàn, thanh toán Tiền mặt (tự tính tiền thối) hoặc quét <strong>VietQR Napas 247</strong>, xem biểu đồ doanh thu &amp; xuất báo cáo CSV Excel.</p></div>
+          <div class="flow-step"><strong>4. OAuth Google/FB &amp; SQL Server (SSMS)</strong><p class="muted">Hỗ trợ Đăng ký, Google &amp; Facebook OAuth 2.0 (<code>.env</code> + Sandbox), Quên MK OTP. Chạy ngay 2 lệnh với SQLite (<code>npm install &amp;&amp; npm start</code>) và kèm sẵn <code>database/schema_sqlserver.sql</code> + <code>schema_mysql.sql</code>.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL THÊM MÓN CÓ GHI CHÚ -->
+  <div id="dish-modal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="dm-title">Tùy chọn món</h3><button class="btn btn-secondary btn-sm" data-close="dish-modal" type="button">Đóng</button></div>
+      <p id="dm-price" class="price" style="margin-top:0;"></p>
+      <div class="row-2">
+        <div class="field"><label>Số lượng</label><input id="dm-qty" type="number" min="1" value="1" /></div>
+        <div class="field" id="dm-spicy-wrap"><label>Mức cay</label><select id="dm-spicy"><option>Cay vừa</option><option>Không cay</option><option>Cay nhiều</option></select></div>
+      </div>
+      <div class="field"><label>Ghi chú gửi bếp</label><input id="dm-note" placeholder="VD: Ít hành, chín kỹ, để riêng nước chấm..." /></div>
+      <button id="dm-confirm" class="btn btn-primary btn-full" type="button">+ Thêm vào giỏ gọi món</button>
+    </div>
+  </div>
+
+  <!-- MODAL IN MÃ QR DÁN BÀN -->
+  <div id="qr-table-modal" class="modal-bg">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-head no-print"><h3>In Poster Mã QR Dán Bàn</h3><button class="btn btn-secondary btn-sm" data-close="qr-table-modal" type="button">Đóng</button></div>
+      <div id="qr-poster-body"></div>
+      <button class="btn btn-primary btn-full no-print" style="margin-top:12px;" onclick="window.print()" type="button">🖨️ In / Lưu PDF Dán Bàn</button>
+    </div>
+  </div>
+
+  <!-- MODAL THANH TOÁN BILL K80 VIETQR -->
+  <div id="pay-modal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="pm-title">Thanh Toán Hóa Đơn</h3><button class="btn btn-secondary btn-sm" data-close="pay-modal" type="button">Đóng</button></div>
+      <div id="pm-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL AUTH + OAUTH + OTP -->
+  <div id="auth-modal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head"><h3>Đăng Nhập / Đăng Ký Hệ Thống</h3><button class="btn btn-secondary btn-sm" data-close="auth-modal" type="button">Đóng</button></div>
+      <div style="display:flex; gap:6px; margin-bottom:12px;" id="auth-tabs">
+        <button class="btn btn-primary btn-sm" data-atab="login" type="button">Đăng nhập</button>
+        <button class="btn btn-secondary btn-sm" data-atab="register" type="button">Đăng ký</button>
+        <button class="btn btn-secondary btn-sm" data-atab="forgot" type="button">Quên MK (OTP)</button>
+      </div>
+      <div id="atab-login" class="apane">
+        <div class="oauth-grid">
+          <button class="oauth-btn" id="oa-g" type="button"><strong style="color:#ea4335;">G</strong> Google</button>
+          <button class="oauth-btn oauth-fb" id="oa-fb" type="button"><strong>f</strong> Facebook</button>
+        </div>
+        <form id="login-form">
+          <div class="field"><label>Tài khoản / Email</label><input id="lg-u" value="admin" required /></div>
+          <div class="field"><label>Mật khẩu</label><input id="lg-p" type="password" value="admin123" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Đăng nhập</button>
+        </form>
+        <p class="muted" style="margin-bottom:0; font-size:0.78rem;">Mẫu: <code>admin/admin123</code> (Quản lý) • <code>bep/123456</code> (Bếp KDS)</p>
+      </div>
+      <div id="atab-register" class="apane" style="display:none;">
+        <form id="reg-form">
+          <div class="field"><label>Họ tên *</label><input id="rg-name" required /></div>
+          <div class="field"><label>Email *</label><input id="rg-email" type="email" required /></div>
+          <div class="field"><label>Mật khẩu (>=6 ký tự) *</label><input id="rg-pw" type="password" minlength="6" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Tạo tài khoản</button>
+        </form>
+      </div>
+      <div id="atab-forgot" class="apane" style="display:none;">
+        <form id="fg-req">
+          <div class="field"><label>Email tài khoản *</label><input id="fg-email" type="email" value="admin@viettable.vn" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Gửi mã OTP 6 số</button>
+        </form>
+        <div id="fg-step2" style="display:none; margin-top:10px;">
+          <div id="fg-otp-box" style="background:#fef3c7; padding:8px; border-radius:8px; font-size:0.82rem; margin-bottom:8px;"></div>
+          <form id="fg-rst">
+            <div class="row-2">
+              <div class="field"><label>Mã OTP *</label><input id="fg-otp" required /></div>
+              <div class="field"><label>Mật khẩu mới *</label><input id="fg-npw" type="password" minlength="6" required /></div>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">Đặt lại mật khẩu</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print"></div>
+  <script src="demo-api.js?v=20261217v4"></script><script src="app.js?v=20261217v4"></script>
+</body>
+</html>

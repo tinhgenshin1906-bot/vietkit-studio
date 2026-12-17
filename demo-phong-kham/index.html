@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VietCare Clinic Pro v2.0 — Quản Lý Phòng Khám Nha Khoa, Đặt Lịch &amp; Bệnh Án VietQR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=20261217v4" />
+  <script>if(location.search.includes('mode=preview'))document.documentElement.classList.add('preview-clean');</script>
+  <style>.preview-clean .demo-bar{display:none!important;}.demo-bar{background:#082f49;color:#e0f2fe;padding:8px 16px;font-size:0.81rem;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #0369a1;}.demo-bar a{background:#0d9488;color:#fff;padding:5px 12px;border-radius:7px;font-weight:700;text-decoration:none;font-size:0.78rem;}</style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>Live Demo v2.0 — Quản Lý Phòng Khám Nha Khoa &amp; Bệnh Án</strong> (Admin: <code>admin/admin123</code> | Bác sĩ: <code>bacsi/123456</code> | Google/FB OAuth)</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a href="../index.html?buy=CODE-PHONGKHAM">Mua Full Source Code v2.0 (229.000đ)</a>
+      <a href="../index.html" style="background:#334155;">Về VietKit Studio</a>
+    </div>
+  </div>
+  <header class="top-bar no-print">
+    <div class="container bar-in">
+      <div class="brand">
+        <span class="b-icon">+</span>
+        <div>
+          <strong>VietCare Clinic &amp; Dental Pro v2.0</strong>
+          <small>Đặt Lịch Khám • Hồ Sơ Bệnh Án &amp; Đơn Thuốc PDF • Viện Phí VietQR</small>
+        </div>
+      </div>
+      <nav class="nav-row">
+        <button class="nav-btn active" data-view="booking" type="button">📅 Đặt Lịch Khám</button>
+        <button class="nav-btn" data-view="lookup" type="button">🔍 Tra Cứu Bệnh Án</button>
+        <button class="nav-btn" data-view="admin" type="button">🩺 Bác Sĩ &amp; Lễ Tân</button>
+        <button class="nav-btn" data-view="guide" type="button">📖 Hướng Dẫn</button>
+        <button id="btn-auth-open" class="nav-btn" style="border-color:#fde68a; color:#fef08a;" type="button">🔑 Đăng nhập / OAuth</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- VIEW 1: ĐẶT LỊCH KHÁM BỆNH NHÂN -->
+    <section id="view-booking" class="view active">
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <h3 style="margin-top:0;">👨‍⚕️ 1. Chọn Bác Sĩ Chuyên Khoa</h3>
+            <div class="doc-grid" id="doc-grid"></div>
+            <h3 style="margin:6px 0 8px;">💎 Bảng Giá Dịch Vụ Nha Khoa / Khám Bệnh</h3>
+            <div style="overflow-x:auto;">
+              <table class="tbl">
+                <thead><tr><th>Mã</th><th>Tên dịch vụ</th><th>Nhóm</th><th class="num">Đơn giá</th></tr></thead>
+                <tbody id="svc-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">📋 2. Thông Tin Đặt Lịch Khám (Chống Trùng Giờ 409)</h3>
+          <form id="book-form">
+            <div class="field"><label>Bác sĩ đã chọn</label><input id="bk-doc-name" readonly style="background:#f1f5f9; font-weight:700;" /></div>
+            <div class="field"><label>Chọn dịch vụ khám *</label><select id="bk-svc" required></select></div>
+            <div class="field"><label>Ngày khám *</label><input id="bk-date" type="date" required /></div>
+            <div class="field">
+              <label>Chọn khung giờ trống (xám = đã có bệnh nhân đặt) *</label>
+              <div class="slot-grid" id="slot-grid"></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label>Họ tên bệnh nhân *</label><input id="bk-name" required placeholder="Nguyễn Văn An" /></div>
+              <div class="field"><label>Số điện thoại *</label><input id="bk-phone" required placeholder="0909123456" /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label>Năm sinh</label><input id="bk-year" type="number" value="1996" /></div>
+              <div class="field"><label>Triệu chứng / Yêu cầu</label><input id="bk-sym" placeholder="Ê buốt răng, cạo vôi..." /></div>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">✓ Xác Nhận Đặt Lịch Khám</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TRA CỨU LỊCH HẸN & HỒ SƠ BỆNH ÁN -->
+    <section id="view-lookup" class="view">
+      <div class="card" style="max-width:860px; margin:0 auto;">
+        <h2 style="margin-top:0;">🔍 Tra Cứu Lịch Hẹn, Hồ Sơ Bệnh Án &amp; Đơn Thuốc</h2>
+        <p class="muted">Nhập Số điện thoại (VD: <code>0909888777</code>) hoặc Mã lịch hẹn (<code>VC-2612-001</code>) để xem bệnh án, in Đơn thuốc PDF hoặc hủy lịch chờ.</p>
+        <form id="lk-form" style="display:flex; gap:8px; margin-bottom:16px;">
+          <input id="lk-q" value="0909888777" placeholder="Nhập SĐT hoặc Mã lịch hẹn..." style="flex:1; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-family:inherit;" />
+          <button class="btn btn-primary" type="submit">Tra cứu</button>
+        </form>
+        <div id="lk-results"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BÁC SĨ KHÁM BỆNH & LỄ TÂN QUẢN TRỊ -->
+    <section id="view-admin" class="view">
+      <div id="adm-gate" class="card" style="max-width:440px; margin:20px auto; text-align:center;">
+        <h2 style="margin-top:0;">Cổng Bác Sĩ &amp; Lễ Tân Phòng Khám</h2>
+        <p class="muted">Đăng nhập <code>admin / admin123</code> (Quản trị), <code>bacsi / 123456</code> (Bác sĩ) hoặc <strong>Google / Facebook OAuth</strong>.</p>
+        <button class="btn btn-primary" id="btn-gate-login" type="button">🔑 Mở Hộp Thoại Đăng Nhập</button>
+      </div>
+
+      <div id="adm-panel" style="display:none;">
+        <div class="kpi-row">
+          <div class="kpi"><span class="muted">Tổng lịch hẹn</span><strong id="k-tot">0</strong></div>
+          <div class="kpi" style="border-top-color:#f59e0b;"><span class="muted">Bệnh nhân chờ khám</span><strong id="k-wait">0</strong></div>
+          <div class="kpi" style="border-top-color:#0d9488;"><span class="muted">Doanh thu viện phí</span><strong id="k-rev">0đ</strong></div>
+          <div class="kpi" style="border-top-color:#dc2626;"><span class="muted">Hóa đơn chờ thu</span><strong id="k-unp">0</strong></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 style="margin:0;">🩺 Danh Sách Lịch Hẹn — Tiếp Nhận &amp; Khám Kê Đơn</h3>
+            <button class="btn btn-primary btn-sm" id="btn-exp-csv" type="button">⬇ Xuất CSV Bệnh Nhân</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead><tr><th>Mã</th><th>Bệnh nhân</th><th>Bác sĩ &amp; Dịch vụ</th><th>Ngày / Giờ</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+              <tbody id="adm-appts"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0;">💳 Hóa Đơn Viện Phí (Thu VietQR / Tiền Mặt) &amp; Biểu Đồ</h3>
+            <canvas id="rev-chart" width="560" height="175" style="width:100%; height:auto; margin-bottom:12px;"></canvas>
+            <div style="overflow-x:auto;">
+              <table class="tbl">
+                <thead><tr><th>Mã HĐ</th><th>Bệnh nhân</th><th class="num">Dịch vụ + Thuốc</th><th>Trạng thái</th><th>Thu tiền</th></tr></thead>
+                <tbody id="adm-invs"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0;">➕ Thêm Dịch Vụ Khám / Nha Khoa Mới</h3>
+            <form id="add-svc-form">
+              <div class="row-2">
+                <div class="field"><label>Mã DV *</label><input id="ns-code" required placeholder="DV07" /></div>
+                <div class="field"><label>Nhóm</label><select id="ns-cat"><option>Nha khoa cơ bản</option><option>Điều trị</option><option>Thẩm mỹ</option><option>Tiểu phẫu</option></select></div>
+              </div>
+              <div class="field"><label>Tên dịch vụ *</label><input id="ns-name" required placeholder="Bọc răng sứ Zirconia Đức" /></div>
+              <div class="row-2">
+                <div class="field"><label>Đơn giá (VNĐ) *</label><input id="ns-price" type="number" step="50000" value="3500000" required /></div>
+                <div class="field"><label>Thời lượng (phút)</label><input id="ns-dur" type="number" value="45" /></div>
+              </div>
+              <button class="btn btn-teal btn-full" type="submit">+ Lưu dịch vụ vào bảng giá</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: HƯỚNG DẪN -->
+    <section id="view-guide" class="view">
+      <div class="card">
+        <h2 style="margin-top:0;">📖 Hướng Dẫn Sử Dụng VietCare Clinic Pro v2.0</h2>
+        <div class="flow-grid">
+          <div class="flow-step"><strong>1. Bệnh Nhân Đặt Lịch &amp; Tra Cứu Bệnh Án</strong><p class="muted">Chọn Bác sĩ + Dịch vụ + Khung giờ trống (Backend chặn trùng lịch bác sĩ bằng <code>HTTP 409</code>). Nhập SĐT ở mục <em>Tra Cứu Bệnh Án</em> để xem kết quả chẩn đoán &amp; in Đơn thuốc PDF.</p></div>
+          <div class="flow-step"><strong>2. Bác Sĩ Khám &amp; Kê Đơn Thuốc Điện Tử</strong><p class="muted">Đăng nhập <code>bacsi / 123456</code> hoặc <code>admin / admin123</code> → bấm <em>Khám &amp; Kê đơn</em> trên lịch hẹn để ghi chẩn đoán, đơn thuốc, tiền thuốc → tự động đẩy hóa đơn sang Quầy lễ tân.</p></div>
+          <div class="flow-step"><strong>3. Lễ Tân Thu Viện Phí VietQR &amp; Xuất CSV</strong><p class="muted">Xác nhận lịch hẹn, thu viện phí qua <strong>VietQR Napas 247</strong> (điền sẵn số tiền) hoặc tiền mặt, xem biểu đồ doanh thu Canvas và xuất báo cáo CSV Excel.</p></div>
+          <div class="flow-step"><strong>4. OAuth Google/FB &amp; SQL Server (SSMS)</strong><p class="muted">Hỗ trợ đầy đủ Đăng ký, Google/Facebook OAuth 2.0, Quên MK OTP. Chạy 2 lệnh với SQLite (<code>npm install &amp;&amp; npm start</code>) + kèm sẵn <code>database/schema_sqlserver.sql</code> và <code>schema_mysql.sql</code>.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL BÁC SĨ KHÁM & KÊ ĐƠN -->
+  <div id="exam-modal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="ex-title">Khám Bệnh &amp; Kê Đơn Thuốc</h3><button class="btn btn-secondary btn-sm" data-close="exam-modal" type="button">Đóng</button></div>
+      <form id="exam-form">
+        <input type="hidden" id="ex-appt-id" />
+        <div class="field"><label>Chẩn đoán lâm sàng *</label><input id="ex-diag" required placeholder="VD: Sâu răng hàm số 6 độ 2" /></div>
+        <div class="field"><label>Quá trình xử lý / Thủ thuật</label><input id="ex-treat" placeholder="Đã làm sạch mô sâu và trám Composite thẩm mỹ..." /></div>
+        <div class="field"><label>Đơn thuốc &amp; Hướng dẫn sử dụng *</label><textarea id="ex-rx" rows="4" required placeholder="1. Paracetamol 500mg — 10 viên (Uống khi đau)&#10;2. Nước súc miệng sát khuẩn — Súc 2 lần/ngày"></textarea></div>
+        <div class="row-2">
+          <div class="field"><label>Phí dịch vụ (VNĐ)</label><input id="ex-sfee" type="number" step="10000" /></div>
+          <div class="field"><label>Tiền thuốc (VNĐ)</label><input id="ex-mfee" type="number" step="10000" value="120000" /></div>
+        </div>
+        <div class="field"><label>Hẹn tái khám</label><input id="ex-follow" value="Tái khám kiểm tra sau 1 tuần" /></div>
+        <button class="btn btn-teal btn-full" type="submit">✓ Lưu Bệnh Án &amp; Chuyển Hóa Đơn Ra Lễ Tân</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL XEM & IN ĐƠN THUỐC PDF -->
+  <div id="rx-modal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head no-print"><h3>Phiếu Khám Bệnh &amp; Đơn Thuốc</h3><button class="btn btn-secondary btn-sm" data-close="rx-modal" type="button">Đóng</button></div>
+      <div id="rx-body"></div>
+      <button class="btn btn-primary btn-full no-print" style="margin-top:12px;" onclick="window.print()" type="button">🖨️ In / Lưu PDF Đơn Thuốc</button>
+    </div>
+  </div>
+
+  <!-- MODAL THU VIỆN PHÍ VIETQR -->
+  <div id="pay-modal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="pm-title">Thu Viện Phí</h3><button class="btn btn-secondary btn-sm" data-close="pay-modal" type="button">Đóng</button></div>
+      <div id="pm-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL AUTH -->
+  <div id="auth-modal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head"><h3>Đăng Nhập / Đăng Ký Phòng Khám</h3><button class="btn btn-secondary btn-sm" data-close="auth-modal" type="button">Đóng</button></div>
+      <div style="display:flex; gap:6px; margin-bottom:12px;">
+        <button class="btn btn-primary btn-sm" data-atab="login" type="button">Đăng nhập</button>
+        <button class="btn btn-secondary btn-sm" data-atab="register" type="button">Đăng ký</button>
+        <button class="btn btn-secondary btn-sm" data-atab="forgot" type="button">Quên MK (OTP)</button>
+      </div>
+      <div id="atab-login" class="apane">
+        <div class="oauth-grid">
+          <button class="oauth-btn" id="oa-g" type="button"><strong style="color:#ea4335;">G</strong> Google</button>
+          <button class="oauth-btn oauth-fb" id="oa-fb" type="button"><strong>f</strong> Facebook</button>
+        </div>
+        <form id="login-form">
+          <div class="field"><label>Tài khoản / Email</label><input id="lg-u" value="admin" required /></div>
+          <div class="field"><label>Mật khẩu</label><input id="lg-p" type="password" value="admin123" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Đăng nhập</button>
+        </form>
+        <p class="muted" style="margin-bottom:0; font-size:0.78rem;">Mẫu: <code>admin/admin123</code> (Quản trị) • <code>bacsi/123456</code> (Bác sĩ)</p>
+      </div>
+      <div id="atab-register" class="apane" style="display:none;">
+        <form id="reg-form">
+          <div class="field"><label>Họ tên *</label><input id="rg-name" required /></div>
+          <div class="row-2">
+            <div class="field"><label>Email *</label><input id="rg-email" type="email" required /></div>
+            <div class="field"><label>SĐT</label><input id="rg-phone" /></div>
+          </div>
+          <div class="field"><label>Mật khẩu (>=6 ký tự) *</label><input id="rg-pw" type="password" minlength="6" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Tạo tài khoản</button>
+        </form>
+      </div>
+      <div id="atab-forgot" class="apane" style="display:none;">
+        <form id="fg-req">
+          <div class="field"><label>Email tài khoản *</label><input id="fg-email" type="email" value="admin@vietcare.vn" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Gửi mã OTP 6 số</button>
+        </form>
+        <div id="fg-step2" style="display:none; margin-top:10px;">
+          <div id="fg-otp-box" style="background:#fef3c7; padding:8px; border-radius:8px; font-size:0.82rem; margin-bottom:8px;"></div>
+          <form id="fg-rst">
+            <div class="row-2">
+              <div class="field"><label>Mã OTP *</label><input id="fg-otp" required /></div>
+              <div class="field"><label>Mật khẩu mới *</label><input id="fg-npw" type="password" minlength="6" required /></div>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">Đặt lại mật khẩu</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print"></div>
+  <script src="demo-api.js?v=20261217v4"></script><script src="app.js?v=20261217v4"></script>
+</body>
+</html>
