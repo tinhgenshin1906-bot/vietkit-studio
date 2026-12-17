@@ -1,6 +1,6 @@
 // In-browser Interactive Live Demo backend (mirrors exact REST API of Node.js + Express + SQLite version)
 (function () {
-  const DEMO_KEY = "vietkit_demo_nhatro_db_v1";
+  const DEMO_KEY = "vietkit_demo_nhatro_db_v2";
 
   function initialDb() {
     const rooms = [
