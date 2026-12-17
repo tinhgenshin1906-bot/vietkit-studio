@@ -3,168 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Demo — Website Đặt Lịch Sân Pickleball &amp; Cầu Lông + VietQR | VietKit Studio</title>
+  <title>VietSport Arena v2.0 — Đặt Lịch Sân Pickleball &amp; Cầu Lông + VietQR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261217v2" />
   <style>
-    .demo-bar {
-      background: #064e3b;
-      color: #f8fafc;
-      padding: 8px 16px;
-      font-size: 0.83rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .demo-bar a {
-      background: #10b981;
-      color: #fff;
-      padding: 5px 12px;
-      border-radius: 7px;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 0.8rem;
-    }
+    .demo-bar { background: #022c22; color: #a7f3d0; padding: 8px 16px; font-size: 0.81rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #065f46; }
+    .demo-bar a { background: #10b981; color: #022c22; padding: 5px 12px; border-radius: 7px; font-weight: 800; text-decoration: none; font-size: 0.78rem; }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span><strong>LIVE DEMO:</strong> Website Đặt Lịch Sân Pickleball &amp; Cầu Lông (Node.js + SQLite + VietQR) — Admin: <code>admin / admin123</code></span>
+    <span><strong>LIVE DEMO v2.0:</strong> VietSport Arena Pickleball &amp; Cầu Lông (Pro Shop vợt/nước • Gói tháng -10% • Chống trùng 409 • OAuth Google/FB • Biểu đồ Chủ sân • SQL Server/MySQL)</span>
     <div style="display:flex; gap:8px;">
-      <a href="../index.html?buy=CODE-PICKLEBALL">Mua Full Source Code (349.000đ)</a>
-      <a href="../index.html" style="background:#0f172a;">Về VietKit Studio</a>
+      <a href="../index.html?buy=CODE-PICKLEBALL">Mua Full Source Code v2.0 (349.000đ)</a>
+      <a href="../index.html" style="background:#0f172a; color:#fff;">Về VietKit Studio</a>
     </div>
   </div>
-
   <header class="top-header">
     <div class="container header-bar">
       <div class="brand">
         <span class="brand-badge">VS</span>
         <div>
-          <strong id="club-name">VietSport Arena</strong>
-          <small id="club-address">Đặt lịch sân Pickleball &amp; Cầu lông trực tuyến</small>
+          <strong>VietSport Arena v2.0</strong>
+          <small>Đặt sân Pickleball &amp; Cầu Lông • Thuê vợt/nước • Cố định tháng • VietQR</small>
         </div>
       </div>
-      <div class="nav-tabs">
-        <button class="nav-btn active" data-view="booking" type="button">Đặt sân online</button>
-        <button class="nav-btn" data-view="lookup" type="button">Tra cứu lịch đặt</button>
-        <button class="nav-btn" data-view="admin" type="button">Quản trị chủ sân</button>
+      <div class="nav-row">
+        <button class="nav-btn active" data-view="book" type="button">Đặt sân online</button>
+        <button class="nav-btn" data-view="lookup" type="button">Tra cứu / Lịch của tôi</button>
+        <button class="nav-btn nav-guide" data-view="guide" type="button">Hướng dẫn sử dụng</button>
+        <button class="nav-btn" data-view="admin" type="button">Quản trị Chủ sân</button>
+        <button class="nav-btn" id="btn-open-auth" type="button">Đăng nhập / OAuth</button>
       </div>
     </div>
   </header>
 
-  <main class="container page-main">
-    <section id="view-booking" class="view-panel active">
-      <div class="booking-controls card">
-        <div class="ctrl-group">
-          <label for="play-date">Chọn ngày chơi</label>
-          <input id="play-date" type="date" />
+  <main class="container">
+    <!-- VIEW 1: ĐẶT SÂN + MA TRẬN + PRO SHOP PHỤ THU -->
+    <section id="view-book" class="view active">
+      <div class="hero">
+        <div>
+          <h1>Đặt Lịch Sân Pickleball &amp; Cầu Lông Trực Tuyến (06:00 – 22:00)</h1>
+          <p>Chống trùng lịch tự động (HTTP 409) • Giờ vàng 17h–21h • Thuê vợt/bóng/nước đi kèm • Gói cố định tháng giảm 10% • Cọc VietQR 50%.</p>
         </div>
-        <div class="ctrl-group">
-          <label for="sport-filter">Bộ môn</label>
-          <select id="sport-filter">
-            <option value="">Tất cả sân (Pickleball &amp; Cầu lông)</option>
-            <option value="pickleball">Sân Pickleball</option>
-            <option value="badminton">Sân Cầu lông</option>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input id="play-date" type="date" style="padding:8px 11px; border-radius:8px; border:none; font-family:inherit; font-weight:700;" />
+          <select id="sport-filter" style="padding:8px 11px; border-radius:8px; border:none; font-family:inherit; font-weight:700;">
+            <option value="">Tất cả bộ môn</option>
+            <option value="Pickleball">Pickleball</option>
+            <option value="Cầu lông">Cầu lông</option>
           </select>
         </div>
-        <div class="legend-bar">
-          <span><i class="lg-box lg-free"></i>Giờ thường</span>
-          <span><i class="lg-box lg-peak"></i>Giờ vàng (17h–21h)</span>
-          <span><i class="lg-box lg-selected"></i>Đang chọn</span>
-          <span><i class="lg-box lg-booked"></i>Đã có người đặt</span>
-        </div>
       </div>
 
-      <div class="booking-layout">
+      <div class="book-grid">
         <div class="card matrix-card">
-          <div class="card-top">
-            <div>
-              <h2>Bảng lịch trống theo khung giờ</h2>
-              <p class="muted">Bấm vào các ô trống để chọn nhiều khung giờ hoặc nhiều sân cùng lúc.</p>
-            </div>
-            <span id="peak-badge" class="pill-peak">Giờ vàng: 17:00 – 21:00</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 style="margin:0;">Ma Trận Lịch Trống Theo Khung Giờ</h3>
+            <div class="muted" style="font-size:0.77rem;">⬜ Giờ thường • 🟨 Giờ vàng (17h–21h) • 🟩 Đang chọn • ⬜<s>Đã đặt</s></div>
           </div>
-          <div class="matrix-scroll">
-            <table id="slot-matrix" class="slot-matrix"></table>
-          </div>
+          <div class="matrix-scroll"><table class="matrix-tbl" id="matrix-tbl"></table></div>
         </div>
 
-        <aside class="card cart-card">
-          <h2>Giỏ đặt sân của bạn</h2>
-          <div id="cart-items" class="cart-list">
-            <p class="muted">Chưa chọn khung giờ nào. Hãy bấm vào các ô trống trên bảng lịch bên trái.</p>
+        <div class="card">
+          <h3 style="margin-top:0;">Thông Tin Đặt Sân &amp; Thuê Phụ Kiện</h3>
+          <div id="sel-slots-box" style="background:#f8fafc; border:1px solid var(--border); border-radius:9px; padding:10px; font-size:0.83rem; margin-bottom:10px;">Chưa chọn khung giờ nào — bấm vào ô trống trên lịch.</div>
+
+          <div class="field">
+            <label>Hình thức đặt sân</label>
+            <select id="bk-type">
+              <option value="single">Đặt vãng lai theo ngày (1 buổi)</option>
+              <option value="monthly">Gói cố định tháng — 4 buổi/tháng (Giảm 10%!)</option>
+            </select>
           </div>
-          <div class="cart-summary">
-            <div class="sum-row"><span>Tổng tiền sân:</span><strong id="cart-total">0đ</strong></div>
-            <div class="sum-row sum-deposit"><span>Tiền cọc giữ sân (<span id="deposit-pct">50</span>%):</span><strong id="cart-deposit">0đ</strong></div>
-          </div>
+
+          <strong style="font-size:0.8rem; display:block; margin-bottom:4px;">Pro Shop — Thuê vợt / bóng / nước tại sân:</strong>
+          <div id="addons-list" style="margin-bottom:10px;"></div>
 
           <form id="booking-form">
-            <div class="field"><label>Họ tên người đặt *</label><input id="cust-name" required placeholder="VD: Nguyễn Văn Nam" /></div>
-            <div class="field"><label>Số điện thoại *</label><input id="cust-phone" required placeholder="VD: 0912345678" /></div>
-            <div class="field"><label>Ghi chú (thuê vợt, cầu...)</label><input id="cust-note" placeholder="Không bắt buộc" /></div>
-            <button id="submit-booking-btn" class="btn btn-primary btn-full" type="submit" disabled>Xác nhận đặt sân &amp; Lấy mã VietQR</button>
-          </form>
-        </aside>
-      </div>
-    </section>
-
-    <section id="view-lookup" class="view-panel">
-      <div class="card" style="max-width:760px; margin:0 auto;">
-        <h2>Tra cứu đơn đặt sân</h2>
-        <p class="muted">Nhập số điện thoại hoặc mã đặt sân (VD: <code>0911223344</code> hoặc <code>VS-202612-101</code>).</p>
-        <form id="lookup-form" style="display:flex; gap:10px; margin:14px 0 18px;">
-          <input id="lookup-q" class="input" type="search" required placeholder="Nhập SĐT hoặc mã đơn..." />
-          <button class="btn btn-primary" type="submit">Tra cứu</button>
-        </form>
-        <div id="lookup-results"></div>
-      </div>
-    </section>
-
-    <section id="view-admin" class="view-panel">
-      <div id="admin-login-box" class="card" style="max-width:420px; margin:24px auto;">
-        <h2>Đăng nhập Chủ sân</h2>
-        <p class="muted">Tài khoản demo: <code>admin</code> / <code>admin123</code></p>
-        <form id="admin-login-form">
-          <div class="field"><label>Tên đăng nhập</label><input id="adm-user" value="admin" required /></div>
-          <div class="field"><label>Mật khẩu</label><input id="adm-pass" type="password" value="admin123" required /></div>
-          <button class="btn btn-primary btn-full" type="submit">Đăng nhập quản trị</button>
-        </form>
-      </div>
-
-      <div id="admin-panel" style="display:none;">
-        <div class="kpi-row">
-          <div class="kpi"><span class="muted">Tổng đơn đặt</span><strong id="adm-kpi-total">0</strong></div>
-          <div class="kpi kpi-amber"><span class="muted">Chờ xác nhận cọc</span><strong id="adm-kpi-pending">0</strong></div>
-          <div class="kpi kpi-green"><span class="muted">Doanh thu ghi nhận</span><strong id="adm-kpi-rev">0đ</strong></div>
-          <div class="kpi"><span class="muted">Đã thu thực tế</span><strong id="adm-kpi-paid">0đ</strong></div>
-        </div>
-        <div class="card">
-          <div class="card-top">
-            <h2>Danh sách đơn đặt sân</h2>
-            <div style="display:flex; gap:8px;">
-              <button id="adm-refresh-btn" class="btn btn-secondary btn-sm" type="button">Làm mới</button>
-              <button id="adm-logout-btn" class="btn btn-danger btn-sm" type="button">Đăng xuất</button>
+            <div class="row-2">
+              <div class="field"><label>Họ tên khách *</label><input id="bk-name" value="Nguyễn Văn An" required /></div>
+              <div class="field"><label>Số điện thoại *</label><input id="bk-phone" value="0912345678" required /></div>
             </div>
+            <div class="field"><label>Ghi chú CLB / Yêu cầu</label><input id="bk-note" placeholder="VD: Cần mượn thêm lưới tập..." /></div>
+            <div id="bk-summary" style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:10px; margin-bottom:10px; font-size:0.84rem;"></div>
+            <button class="btn btn-primary btn-full" type="submit">Xác Nhận Đặt Sân &amp; Tạo VietQR Cọc 50%</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TRA CỨU / LỊCH CỦA TÔI -->
+    <section id="view-lookup" class="view">
+      <div class="card" style="max-width:800px; margin:0 auto;">
+        <h2 style="margin-top:0;">Tra Cứu Lịch Đặt Sân &amp; Hủy Sân Tự Nhả Lịch</h2>
+        <p class="muted">Nhập SĐT (VD: <code>0912345678</code>) hoặc Mã đơn (VD: <code>VS-1001</code>) — hoặc đăng nhập để xem toàn bộ lịch của bạn.</p>
+        <form id="lookup-form" style="display:flex; gap:8px; margin:12px 0;">
+          <input id="lk-q" class="field" style="flex:1; margin:0; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px;" value="0912345678" required />
+          <button class="btn btn-primary" type="submit">Tra cứu ngay</button>
+        </form>
+        <div id="lk-res"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HƯỚNG DẪN SỬ DỤNG -->
+    <section id="view-guide" class="view">
+      <div class="card">
+        <h2 style="margin-top:0;">Hướng Dẫn Sử Dụng VietSport Arena v2.0</h2>
+        <div class="flow-grid">
+          <div class="flow-step"><strong>1. Chọn sân, Giờ vàng &amp; Pro Shop</strong><p class="muted">Bấm chọn nhiều sân/khung giờ trên ma trận (giờ vàng 17h–21h tự áp giá cao điểm). Chọn gói <strong>Cố định tháng (-10%)</strong> và thuê thêm vợt/bóng/nước ngay trên form.</p></div>
+          <div class="flow-step"><strong>2. Đăng ký / OAuth Google &amp; Facebook</strong><p class="muted">Bấm nút <em>Đăng nhập / OAuth</em> góc phải để đăng ký, đăng nhập Google/Facebook (OAuth Sandbox + hỗ trợ `.env` thật) hoặc lấy mã OTP quên mật khẩu.</p></div>
+          <div class="flow-step"><strong>3. Cọc VietQR 50% &amp; Hủy nhả lịch</strong><p class="muted">Mỗi đơn tạo mã VietQR điền sẵn tiền cọc 50%. Đơn chờ cọc có thể hủy ngay để tự động nhả khung giờ cho khách khác.</p></div>
+          <div class="flow-step"><strong>4. Quản trị Chủ sân &amp; SQL Server</strong><p class="muted">Đăng nhập Admin (<code>admin/admin123</code>) xem Biểu đồ lấp đầy khung giờ (Canvas), duyệt cọc/thu đủ, thêm sân mới, Xuất CSV &amp; chạy <code>schema_sqlserver.sql</code> trên SSMS.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN CHỦ SÂN -->
+    <section id="view-admin" class="view">
+      <div id="adm-login" class="card" style="max-width:420px; margin:20px auto;">
+        <h2 style="margin-top:0;">Đăng Nhập Quản Trị Chủ Sân</h2>
+        <p class="muted">Tài khoản mặc định: <code>admin</code> / <code>admin123</code></p>
+        <form id="adm-login-form">
+          <div class="field"><label>Tài khoản</label><input id="al-user" value="admin" required /></div>
+          <div class="field"><label>Mật khẩu</label><input id="al-pass" type="password" value="admin123" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Đăng nhập Chủ sân</button>
+        </form>
+      </div>
+
+      <div id="adm-panel" style="display:none;">
+        <div class="kpi-row">
+          <div class="kpi"><span class="muted">Tổng doanh thu (không gồm hủy)</span><strong id="ak-rev">0đ</strong></div>
+          <div class="kpi" style="border-top-color:#f59e0b;"><span class="muted">Đơn chờ duyệt cọc</span><strong id="ak-pend">0</strong></div>
+          <div class="kpi" style="border-top-color:#0284c7;"><span class="muted">Tổng số đơn đặt sân</span><strong id="ak-tot">0</strong></div>
+          <div class="kpi" style="border-top-color:#7c3aed;"><span class="muted">Gói cố định tháng</span><strong id="ak-mon">0</strong></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.35fr 0.65fr; gap:16px; margin-bottom:16px;">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <h3 style="margin:0;">Biểu Đồ Lượt Đặt Theo Khung Giờ (06h – 21h)</h3>
+              <button class="btn btn-primary btn-sm" id="btn-exp-csv" type="button">⬇ Xuất CSV Doanh Thu</button>
+            </div>
+            <canvas id="hour-chart" width="660" height="220" style="width:100%; height:auto;"></canvas>
           </div>
-          <div class="matrix-scroll">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Mã đơn / Ngày</th>
-                  <th>Khách hàng</th>
-                  <th>Sân &amp; Khung giờ</th>
-                  <th>Tổng tiền / Đã thu</th>
-                  <th>Trạng thái</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="adm-bookings-tbody"></tbody>
+          <div class="card">
+            <h3 style="margin-top:0;">Thêm Sân Mới Vào Cụm Sân</h3>
+            <form id="add-court-form">
+              <div class="row-2">
+                <div class="field"><label>Mã sân *</label><input id="nc-code" placeholder="PB-04" required /></div>
+                <div class="field"><label>Bộ môn</label><select id="nc-sport"><option>Pickleball</option><option>Cầu lông</option></select></div>
+              </div>
+              <div class="field"><label>Tên sân *</label><input id="nc-name" placeholder="Sân Pickleball 04 VIP" required /></div>
+              <div class="row-2">
+                <div class="field"><label>Giá thường</label><input id="nc-norm" type="number" value="140000" /></div>
+                <div class="field"><label>Giá giờ vàng</label><input id="nc-peak" type="number" value="220000" /></div>
+              </div>
+              <button class="btn btn-primary btn-full" type="submit">+ Thêm sân mới</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">Danh Sách Đơn Đặt Sân &amp; Duyệt Cọc</h3>
+            <button class="btn btn-secondary btn-sm" id="adm-logout" type="button">Đăng xuất</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Ngày &amp; Khung giờ</th><th>Phụ kiện / Gói</th><th class="num">Tổng / Cọc</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+              <tbody id="adm-bks"></tbody>
             </table>
           </div>
         </div>
@@ -172,16 +182,66 @@
     </section>
   </main>
 
-  <div id="qr-modal" class="modal-backdrop">
+  <!-- MODAL AUTH + OAUTH GOOGLE/FB + OTP -->
+  <div id="auth-modal" class="modal-bg">
     <div class="modal-box">
-      <button id="qr-modal-close" class="modal-close" type="button">×</button>
-      <div id="qr-modal-content"></div>
+      <div class="modal-head"><h3>Đăng Nhập / Đăng Ký Thành Viên Sân</h3><button class="btn btn-secondary btn-sm" data-close="auth-modal" type="button">Đóng</button></div>
+      <div style="display:flex; gap:6px; margin-bottom:12px;" id="auth-tabs">
+        <button class="btn btn-primary btn-sm" data-atab="login" type="button">Đăng nhập</button>
+        <button class="btn btn-secondary btn-sm" data-atab="register" type="button">Đăng ký</button>
+        <button class="btn btn-secondary btn-sm" data-atab="forgot" type="button">Quên MK (OTP)</button>
+      </div>
+      <div id="atab-login" class="apane">
+        <div class="oauth-grid">
+          <button class="oauth-btn" id="vs-oa-g" type="button"><strong style="color:#ea4335;">G</strong> Google</button>
+          <button class="oauth-btn oauth-fb" id="vs-oa-fb" type="button"><strong>f</strong> Facebook</button>
+        </div>
+        <form id="vs-login-form">
+          <div class="field"><label>Email / Tài khoản</label><input id="vl-id" value="khach@vietsport.vn" required /></div>
+          <div class="field"><label>Mật khẩu</label><input id="vl-pw" type="password" value="123456" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Đăng nhập</button>
+        </form>
+      </div>
+      <div id="atab-register" class="apane" style="display:none;">
+        <form id="vs-reg-form">
+          <div class="field"><label>Họ tên *</label><input id="vr-name" required /></div>
+          <div class="row-2">
+            <div class="field"><label>Email *</label><input id="vr-email" type="email" required /></div>
+            <div class="field"><label>SĐT</label><input id="vr-phone" /></div>
+          </div>
+          <div class="field"><label>Mật khẩu (>=6 ký tự) *</label><input id="vr-pw" type="password" minlength="6" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Tạo tài khoản</button>
+        </form>
+      </div>
+      <div id="atab-forgot" class="apane" style="display:none;">
+        <form id="vs-fg-req">
+          <div class="field"><label>Email tài khoản *</label><input id="vf-email" type="email" value="khach@vietsport.vn" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Gửi mã OTP 6 số</button>
+        </form>
+        <div id="vf-step2" style="display:none; margin-top:10px;">
+          <div id="vf-otp-box" style="background:#fef3c7; padding:8px; border-radius:8px; font-size:0.82rem; margin-bottom:8px;"></div>
+          <form id="vs-fg-rst">
+            <div class="row-2">
+              <div class="field"><label>Mã OTP *</label><input id="vf-otp" required /></div>
+              <div class="field"><label>Mật khẩu mới *</label><input id="vf-newpw" type="password" minlength="6" required /></div>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">Đặt lại mật khẩu</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VIETQR BOOKING SUCCESS -->
+  <div id="qr-modal" class="modal-bg">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-head"><h3>Đặt Sân Thành Công — Cọc VietQR 50%</h3><button class="btn btn-secondary btn-sm" data-close="qr-modal" type="button">Đóng</button></div>
+      <div id="qr-modal-body"></div>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
-
-  <script src="demo-api.js"></script>
-  <script src="app.js"></script>
+  <script src="demo-api.js?v=20261217v2"></script>
+  <script src="app.js?v=20261217v2"></script>
 </body>
 </html>

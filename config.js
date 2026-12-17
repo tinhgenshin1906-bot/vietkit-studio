@@ -58,7 +58,7 @@ window.VIETKIT_CONFIG = {
       deliverables: [
         "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
         "Đủ Flow: OAuth Google/FB, OTP, In Hợp đồng PDF, Cổng Khách QR, Chi phí & Xuất CSV",
-        "Báo cáo đồ án Word (.docx), ERD, Hướng dẫn trong app & hỗ trợ cài qua Email"
+        "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, ERD, Test Case & Hướng dẫn trong app"
       ],
       status: "available"
     },
@@ -66,16 +66,16 @@ window.VIETKIT_CONFIG = {
       id: "CODE-PICKLEBALL",
       code: "CDPB",
       category: "code",
-      badge: "Đang mở bán • Có Live Demo",
-      title: "Full Source Code Website Đặt Lịch Sân Cầu Lông & Pickleball",
-      summary: "Ma trận lịch trống thời gian thực 05h–22h, tự động tính giá giờ vàng (17h–21h), chống trùng lịch ở Backend, đặt cọc VietQR 50% & trang Admin duyệt cọc/doanh thu.",
+      badge: "Bản v2.0 • Pro Shop + Cố Định Tháng + SQL Server",
+      title: "Full Source Code Website Đặt Lịch Sân Pickleball & Cầu Lông v2.0",
+      summary: "Ma trận lịch trống 06h–22h, giá giờ vàng, chống trùng lịch 409, Thuê vợt/bóng/nước Pro Shop, Gói cố định tháng (-10%), OAuth Google/FB, Biểu đồ khung giờ & VietQR 50%.",
       price: 349000,
       comparePrice: 449000,
       demoUrl: "demo-dat-san/index.html",
       deliverables: [
-        "Full Source Code Node.js + Express + SQLite chạy ngay bằng 2 lệnh",
-        "Chống đặt trùng khung giờ, tra cứu đơn bằng SĐT & Admin quản trị đầy đủ",
-        "Kèm Báo cáo đồ án Word (.docx), script MySQL & hỗ trợ cài qua Email"
+        "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
+        "Đủ Flow: OAuth Google/FB, OTP, Pro Shop phụ thu, Gói tháng, Hủy nhả lịch, Biểu đồ & CSV",
+        "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, Hướng dẫn trong app & Test Case"
       ],
       status: "available"
     },
@@ -117,16 +117,16 @@ window.VIETKIT_CONFIG = {
       id: "CODE-TRACNGHIEM",
       code: "CDTN",
       category: "code",
-      badge: "Mới ra mắt • Có Live Demo",
-      title: "Full Source Code Hệ Thống Thi Trắc Nghiệm Online + Chống Chuyển Tab",
-      summary: "Phòng thi đếm ngược tự nộp bài, bản đồ câu hỏi, phát hiện gian lận chuyển tab thời gian thực, chấm điểm kèm lời giải chi tiết & trang Giảng viên quản lý ngân hàng câu hỏi.",
+      badge: "Bản v2.0 • Trộn Đề + OAuth + SQL Server",
+      title: "Full Source Code Hệ Thống Thi Trắc Nghiệm Online v2.0 + Chống Chuyển Tab",
+      summary: "Đủ Flow v2.0: Trộn câu hỏi chống quay cóp, phát hiện chuyển tab, Đăng nhập Google/FB, Biểu đồ phổ điểm Canvas, Xuất CSV điểm, Hướng dẫn trong app & SQL Server/MySQL.",
       price: 299000,
       comparePrice: 399000,
       demoUrl: "demo-trac-nghiem/index.html",
       deliverables: [
-        "Full Source Code Node.js + Express + SQLite chạy ngay 2 lệnh (0 lỗi node-gyp)",
-        "Giám sát chuyển tab, chấm điểm tự động kèm giải thích & bảng điểm Giảng viên",
-        "Kèm Báo cáo đồ án Word (.docx), script MySQL & hỗ trợ cài qua Email"
+        "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
+        "Đủ Flow: OAuth Google/FB, Trộn đề tự động, Phổ điểm Canvas, Xuất CSV & Ngân hàng đề",
+        "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, Hướng dẫn trong app & Test Case"
       ],
       status: "available"
     },
@@ -134,16 +134,16 @@ window.VIETKIT_CONFIG = {
       id: "CODE-HRM-LUONG",
       code: "CDHR",
       category: "code",
-      badge: "Mới ra mắt • Chuẩn Thuế 2026",
-      title: "Full Source Code Quản Lý Nhân Sự, Chấm Công & Tính Lương 2026",
-      summary: "Quản lý hồ sơ phòng ban, chấm công & OT x1,5, tự động tính BHXH 10,5% + Luật Thuế TNCN 2026 mới (15,5tr / 6,2tr / 5 bậc) & xuất Phiếu lương in PDF kèm VietQR.",
+      badge: "Bản v2.0 • Thuế 2026 + Nghỉ Phép + SQL Server",
+      title: "Full Source Code Quản Lý Nhân Sự, Chấm Công & Tính Lương 2026 v2.0",
+      summary: "Chấm công & OT x1,5, Luật Thuế TNCN 2026 (5 bậc, 15,5tr/6,2tr), Duyệt đơn nghỉ phép, Xuất CSV Excel, Phiếu lương PDF + VietQR, OAuth Google/FB & SQL Server/MySQL.",
       price: 349000,
       comparePrice: 449000,
       demoUrl: "demo-nhan-su/index.html",
       deliverables: [
-        "Full Source Code Node.js + Express + SQLite chạy ngay 2 lệnh (0 lỗi node-gyp)",
-        "Tích hợp Luật Thuế TNCN 2026 (5 bậc), Phiếu lương in PDF & mã VietQR chi lương",
-        "Kèm Báo cáo đồ án Word (.docx), script MySQL & hỗ trợ cài qua Email"
+        "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
+        "Đủ Flow: OAuth Google/FB, OTP, Duyệt nghỉ phép, Xuất CSV, Phiếu lương PDF & VietQR",
+        "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, Hướng dẫn trong app & Test Case"
       ],
       status: "available"
     },

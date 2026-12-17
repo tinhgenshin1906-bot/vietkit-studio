@@ -1,6 +1,6 @@
 // Live Demo in-browser API cho EduExam Pro (GitHub Pages)
 (function () {
-  const STORAGE_KEY = "vk_demo_exam_state_v1";
+  const STORAGE_KEY = "vk_demo_exam_state_v2";
 
   function createSeed() {
     return {
@@ -52,6 +52,9 @@
     const body = options.body ? JSON.parse(options.body) : {};
     const state = loadState();
 
+    if (url === "/api/auth/oauth/demo" && method === "POST") {
+      return { token: "demo-stu-tok", user: { id: body.provider === "google" ? 21 : 22, full_name: body.full_name, email: body.email, auth_provider: body.provider } };
+    }
     if (url === "/api/exams" && method === "GET") {
       return state.exams.map((e) => ({
         ...e,

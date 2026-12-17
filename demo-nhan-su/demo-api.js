@@ -1,6 +1,6 @@
 // Live Demo in-browser API cho HRPro 2026 (GitHub Pages)
 (function () {
-  const STORAGE_KEY = "vk_demo_hrm2026_v1";
+  const STORAGE_KEY = "vk_demo_hrm2026_v2";
   const PERSONAL_DEDUCTION = 15500000;
   const DEPENDENT_DEDUCTION = 6200000;
   const INS_RATE = 0.105;
@@ -57,7 +57,12 @@
       const emp = employees.find((x) => x.id === eid);
       return { id: idx + 1, payroll_month: month, employee_id: eid, standard_days: std, worked_days: wrk, ot_hours: ot, bonus: bn, ...calcPayroll({ ...emp, standard_days: std, worked_days: wrk, ot_hours: ot, bonus: bn }), paid_status: paid };
     });
-    return { nextEmpId: 9, nextPayId: 9, departments, employees, payroll };
+    const leaves = [
+      { id: 1, employee_id: 3, leave_type: "Nghỉ phép năm", from_date: "2026-12-18", to_date: "2026-12-19", days_count: 2, reason: "Về quê giải quyết việc gia đình", status: "pending" },
+      { id: 2, employee_id: 5, leave_type: "Nghỉ ốm (có giấy BV)", from_date: "2026-12-12", to_date: "2026-12-12", days_count: 1, reason: "Khám sức khỏe định kỳ", status: "approved" },
+      { id: 3, employee_id: 7, leave_type: "Làm việc từ xa (WFH)", from_date: "2026-12-21", to_date: "2026-12-21", days_count: 1, reason: "Hỗ trợ phỏng vấn ứng viên online", status: "pending" }
+    ];
+    return { nextEmpId: 9, nextPayId: 9, nextLvId: 4, departments, employees, payroll, leaves };
   }
 
   function load() {
@@ -73,8 +78,19 @@
     const body = options.body ? JSON.parse(options.body) : {};
     const st = load();
 
-    if (url === "/api/auth/login" && method === "POST") {
-      return { token: "demo-hr-token", user: { username: body.username || "admin", full_name: "Quản Trị Nhân Sự (Demo)" } };
+    if (url === "/api/auth/login" || url === "/api/auth/register" || url === "/api/auth/oauth/demo") {
+      return { token: "demo-hr-token", user: { username: body.username || "admin", full_name: body.full_name || "Quản Trị Nhân Sự (Demo)" } };
+    }
+    if (url === "/api/auth/forgot-password") return { demo_otp: "682419" };
+    if (url === "/api/auth/reset-password") return { ok: true };
+    if (url === "/api/leaves" && method === "POST") {
+      st.leaves = st.leaves || [];
+      st.leaves.unshift({ id: st.nextLvId++, employee_id: Number(body.employee_id), leave_type: body.leave_type, from_date: body.from_date, to_date: body.to_date, days_count: Number(body.days_count) || 1, reason: body.reason, status: "pending" });
+      save(st); return { ok: true };
+    }
+    const lvM = url.match(/^\/api\/leaves\/(\d+)\/status$/);
+    if (lvM && method === "PATCH") {
+      const l = (st.leaves || []).find((x) => x.id === Number(lvM[1])); if (l) l.status = body.status; save(st); return { ok: true };
     }
 
     if (url.startsWith("/api/bootstrap") && method === "GET") {
@@ -91,6 +107,10 @@
           const e = employees.find((x) => x.id === p.employee_id) || {};
           return { ...p, emp_code: e.emp_code, full_name: e.full_name, position: e.position, base_salary: e.base_salary, allowance: e.allowance, dependents: e.dependents, bank_code: e.bank_code, bank_account: e.bank_account, dept_name: e.dept_name };
         });
+      const leaves = (st.leaves || []).map((l) => {
+        const e = employees.find((x) => x.id === l.employee_id) || {};
+        return { ...l, emp_code: e.emp_code || "", full_name: e.full_name || "", dept_name: e.dept_name || "" };
+      });
       const kpi = {
         active_employees: employees.filter((e) => e.status === "active").length,
         total_employees: employees.length,
@@ -98,9 +118,10 @@
         total_pit: payroll.reduce((a, b) => a + b.pit_tax, 0),
         total_net: payroll.reduce((a, b) => a + b.net_salary, 0),
         paid_count: payroll.filter((r) => r.paid_status === "paid").length,
-        total_records: payroll.length
+        total_records: payroll.length,
+        pending_leaves: leaves.filter((l) => l.status === "pending").length
       };
-      return { month, kpi, departments, employees, payroll };
+      return { month, kpi, departments, employees, payroll, leaves };
     }
 
     if (url === "/api/employees" && method === "POST") {

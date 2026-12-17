@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Demo — Quản Lý Nhân Sự, Chấm Công &amp; Tính Lương Thuế TNCN 2026 | VietKit Studio</title>
+  <title>HRPro 2026 — Quản Lý Nhân Sự, Chấm Công &amp; Tính Lương Thuế TNCN 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261217v2" />
   <style>
-    .demo-bar { background: #134e4a; color: #ccfbf1; padding: 8px 16px; font-size: 0.83rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .demo-bar a { background: #0d9488; color: #fff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.8rem; }
+    .demo-bar { background: #134e4a; color: #ccfbf1; padding: 8px 16px; font-size: 0.81rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #0f766e; }
+    .demo-bar a { background: #0d9488; color: #fff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.78rem; }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span><strong>LIVE DEMO:</strong> Quản Lý Nhân Sự, Chấm Công &amp; Tính Lương 2026 HRPro (Node.js + SQLite + Thuế 5 bậc + VietQR) — Vào thẳng Dashboard!</span>
+    <span><strong>LIVE DEMO v2.0:</strong> HRPro 2026 (Thuế TNCN 2026 5 bậc • Đơn nghỉ phép • Phiếu lương VietQR • Xuất CSV • OAuth Google/FB • SQL Server/MySQL/SQLite)</span>
     <div style="display:flex; gap:8px;">
-      <a href="../index.html?buy=CODE-HRM-LUONG">Mua Full Source Code (349.000đ)</a>
+      <a href="../index.html?buy=CODE-HRM-LUONG">Mua Full Source Code v2.0 (349.000đ)</a>
       <a href="../index.html" style="background:#334155;">Về VietKit Studio</a>
     </div>
   </div>
-
   <header class="top-bar">
     <div class="container bar-in">
       <div class="brand">
@@ -33,21 +32,56 @@
       </div>
       <div class="nav-row" id="app-nav" style="display:none;">
         <button class="nav-btn active" data-view="payroll" type="button">Bảng Lương &amp; Chấm Công</button>
+        <button class="nav-btn" data-view="leaves" type="button">Đơn Nghỉ Phép (<span id="lv-pend-cnt">0</span>)</button>
         <button class="nav-btn" data-view="employees" type="button">Hồ Sơ Nhân Viên</button>
+        <button class="nav-btn" data-view="guide" type="button" style="border-color:#14b8a6; color:#5eead4;">Hướng dẫn sử dụng</button>
         <button class="nav-btn" id="logout-btn" type="button">Đăng xuất</button>
       </div>
     </div>
   </header>
 
   <main class="container main-wrap">
-    <section id="login-box" class="card" style="max-width:420px; margin:34px auto;">
-      <h2 style="margin-top:0;">Đăng nhập Hệ thống Nhân sự</h2>
-      <p class="muted">Tài khoản mặc định: <code>admin / admin123</code> hoặc <code>ketoan / 123456</code></p>
-      <form id="login-form">
-        <div class="field"><label>Tài khoản</label><input id="l-user" value="admin" required /></div>
-        <div class="field"><label>Mật khẩu</label><input id="l-pass" type="password" value="admin123" required /></div>
-        <button class="btn btn-primary btn-full" type="submit">Đăng nhập</button>
-      </form>
+    <section id="login-box" class="card" style="max-width:440px; margin:28px auto;">
+      <h2 style="margin-top:0;">Đăng Nhập Hệ Thống HRPro 2026 v2.0</h2>
+      <div style="display:flex; gap:6px; margin-bottom:12px;" id="hr-auth-tabs">
+        <button class="btn btn-primary btn-sm" data-hrauth="login" type="button">Đăng nhập</button>
+        <button class="btn btn-secondary btn-sm" data-hrauth="register" type="button">Đăng ký HR</button>
+        <button class="btn btn-secondary btn-sm" data-hrauth="forgot" type="button">Quên MK (OTP)</button>
+      </div>
+      <div id="hrauth-login" class="hrapane">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+          <button class="btn btn-secondary btn-sm" id="hr-oa-g" type="button"><strong style="color:#ea4335;">G</strong> Google</button>
+          <button class="btn btn-sm" id="hr-oa-fb" style="background:#1877f2; color:#fff;" type="button"><strong>f</strong> Facebook</button>
+        </div>
+        <p class="muted" style="margin:0 0 8px;">Mặc định: <code>admin / admin123</code> hoặc <code>ketoan / 123456</code></p>
+        <form id="login-form">
+          <div class="field"><label>Tài khoản / Email</label><input id="l-user" value="admin" required /></div>
+          <div class="field"><label>Mật khẩu</label><input id="l-pass" type="password" value="admin123" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Đăng nhập</button>
+        </form>
+      </div>
+      <div id="hrauth-register" class="hrapane" style="display:none;">
+        <form id="hr-reg-form">
+          <div class="field"><label>Họ tên HR *</label><input id="hrr-name" required /></div>
+          <div class="field"><label>Email công ty *</label><input id="hrr-email" type="email" required /></div>
+          <div class="field"><label>Mật khẩu (>=6 ký tự) *</label><input id="hrr-pw" type="password" minlength="6" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Tạo tài khoản HR</button>
+        </form>
+      </div>
+      <div id="hrauth-forgot" class="hrapane" style="display:none;">
+        <form id="hr-fg-req">
+          <div class="field"><label>Email tài khoản *</label><input id="hrf-email" type="email" value="admin@hrpro2026.vn" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Gửi mã OTP 6 số</button>
+        </form>
+        <div id="hrf-step2" style="display:none; margin-top:10px;">
+          <div id="hrf-otp-box" style="background:#fef3c7; padding:8px; border-radius:8px; font-size:0.8rem; margin-bottom:8px;"></div>
+          <form id="hr-fg-rst">
+            <div class="field"><label>Mã OTP *</label><input id="hrf-otp" required /></div>
+            <div class="field"><label>Mật khẩu mới *</label><input id="hrf-newpw" type="password" minlength="6" required /></div>
+            <button class="btn btn-primary btn-full" type="submit">Đặt lại mật khẩu</button>
+          </form>
+        </div>
+      </div>
     </section>
 
     <div id="app-shell" style="display:none;">
@@ -58,6 +92,7 @@
         <div class="kpi kpi-indigo"><span class="muted">Tiến độ chi lương tháng</span><strong id="k-paid">0 / 0</strong></div>
       </div>
 
+      <!-- VIEW 1: BẢNG LƯƠNG & CHẤM CÔNG -->
       <section id="view-payroll" class="view active">
         <div class="grid-2">
           <div class="card">
@@ -66,7 +101,10 @@
                 <h3 style="margin:0;">Bảng Lương Tự Động — Luật Thuế TNCN 2026</h3>
                 <span class="muted">Giảm trừ bản thân 15,5tr • Người phụ thuộc 6,2tr • BHXH/YT/TN 10,5%</span>
               </div>
-              <input id="month-pick" type="month" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit; font-weight:600;" />
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn btn-secondary btn-sm" id="btn-export-hr-csv" type="button">⬇ Xuất CSV Bảng Lương</button>
+                <input id="month-pick" type="month" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit; font-weight:600;" />
+              </div>
             </div>
             <div style="overflow-x:auto;">
               <table class="tbl">
@@ -97,6 +135,49 @@
         </div>
       </section>
 
+      <!-- VIEW 2: ĐƠN XIN NGHỈ PHÉP & DUYỆT PHÉP -->
+      <section id="view-leaves" class="view">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0;">Danh Sách Đơn Xin Nghỉ Phép &amp; WFH</h3>
+            <div style="overflow-x:auto;">
+              <table class="tbl">
+                <thead><tr><th>Nhân viên</th><th>Loại nghỉ</th><th>Thời gian</th><th>Lý do</th><th>Trạng thái</th><th>Duyệt</th></tr></thead>
+                <tbody id="leaves-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Tạo Đơn Xin Nghỉ Phép Mới</h3>
+            <form id="leave-form">
+              <div class="field"><label>Nhân viên *</label><select id="lv-emp" required></select></div>
+              <div class="field"><label>Loại nghỉ phép</label><select id="lv-type"><option>Nghỉ phép năm</option><option>Nghỉ ốm (có giấy BV)</option><option>Làm việc từ xa (WFH)</option><option>Nghỉ việc riêng không lương</option></select></div>
+              <div class="row-2">
+                <div class="field"><label>Từ ngày *</label><input id="lv-from" type="date" value="2026-12-22" required /></div>
+                <div class="field"><label>Đến ngày *</label><input id="lv-to" type="date" value="2026-12-23" required /></div>
+              </div>
+              <div class="field"><label>Số ngày nghỉ</label><input id="lv-days" type="number" step="0.5" value="2" required /></div>
+              <div class="field"><label>Lý do nghỉ *</label><input id="lv-reason" placeholder="Nhập lý do chi tiết..." required /></div>
+              <button class="btn btn-primary btn-full" type="submit">+ Gửi Đơn Xin Nghỉ Phép</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: HƯỚNG DẪN SỬ DỤNG -->
+      <section id="view-guide" class="view">
+        <div class="card">
+          <h2 style="margin-top:0;">Hướng Dẫn Sử Dụng HRPro 2026 v2.0</h2>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-top:12px;">
+            <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>1. Đăng nhập, Đăng ký &amp; OAuth</strong><p class="muted">Hỗ trợ tài khoản HR/Kế toán, đăng ký mới, <strong>Google / Facebook OAuth 2.0</strong> và đặt lại mật khẩu OTP 6 số (bấm Đăng xuất để thử màn hình Auth).</p></div>
+            <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>2. Chấm công &amp; Luật Thuế TNCN 2026</strong><p class="muted">Cập nhật ngày công, tăng ca OT x1,5, thưởng KPI → hệ thống tự áp giảm trừ bản thân <strong>15,5 triệu</strong>, NPT <strong>6,2 triệu</strong>, BH 10,5% &amp; biểu thuế 5 bậc mới.</p></div>
+            <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>3. Phiếu lương VietQR, Nghỉ phép &amp; CSV</strong><p class="muted">In/lưu PDF Phiếu lương kèm mã VietQR chi lương, phê duyệt Đơn xin nghỉ phép và <strong>Xuất CSV Bảng Lương</strong> mở trực tiếp bằng Excel.</p></div>
+            <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>4. Tương thích Microsoft SQL Server</strong><p class="muted">Chạy ngay bằng SQLite (2 lệnh), kèm sẵn file <code>database/schema_sqlserver.sql</code> (SSMS 2019/2022), <code>schema_mysql.sql</code> và <code>.env.example</code>.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: HỒ SƠ NHÂN VIÊN -->
       <section id="view-employees" class="view">
         <div class="grid-2">
           <div class="card">
@@ -140,6 +221,7 @@
     </div>
   </main>
 
+  <!-- MODAL PHIẾU LƯƠNG + VIETQR -->
   <div id="slip-modal" class="modal-bg">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -155,7 +237,7 @@
   </div>
 
   <div id="toast" class="toast"></div>
-  <script src="demo-api.js"></script>
-  <script src="app.js"></script>
+  <script src="demo-api.js?v=20261217v2"></script>
+  <script src="app.js?v=20261217v2"></script>
 </body>
 </html>

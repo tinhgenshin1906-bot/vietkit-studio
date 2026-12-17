@@ -46,6 +46,8 @@
       $("k-paid").textContent = `${data.kpi.paid_count} / ${data.kpi.total_records} NV`;
 
       $("p-emp").innerHTML = data.employees.map((e) => `<option value="${e.id}">${esc(e.emp_code)} — ${esc(e.full_name)} (${vnd(e.base_salary)})</option>`).join("");
+      if ($("lv-emp")) $("lv-emp").innerHTML = data.employees.map((e) => `<option value="${e.id}">${esc(e.emp_code)} — ${esc(e.full_name)}</option>`).join("");
+      if ($("lv-pend-cnt")) $("lv-pend-cnt").textContent = data.kpi.pending_leaves || 0;
       $("e-dept").innerHTML = data.departments.map((d) => `<option value="${d.id}">${esc(d.name)}</option>`).join("");
       const curF = $("dept-filter").value;
       $("dept-filter").innerHTML = `<option value="">Tất cả phòng ban (${data.employees.length})</option>` + data.departments.map((d) => `<option value="${d.id}">${esc(d.name)} (${d.emp_count})</option>`).join("");
@@ -53,6 +55,7 @@
 
       renderPayroll();
       renderEmployees();
+      renderLeaves();
     } catch {
       token = "";
       localStorage.removeItem(TOK_KEY);
@@ -88,6 +91,23 @@
 
     $("payroll-body").querySelectorAll("[data-slip]").forEach((b) => b.addEventListener("click", () => openSlip(Number(b.dataset.slip))));
     $("payroll-body").querySelectorAll("[data-pay]").forEach((b) => b.addEventListener("click", () => togglePay(Number(b.dataset.pay))));
+  }
+
+  function renderLeaves() {
+    if (!$("leaves-body")) return;
+    const stB = { pending: '<span class="badge b-warn">Chờ duyệt</span>', approved: '<span class="badge b-ok">Đã duyệt</span>', rejected: '<span class="badge b-gray">Từ chối</span>' };
+    $("leaves-body").innerHTML = (state.leaves || []).map((l) => `<tr>
+      <td><strong>${esc(l.full_name)}</strong><br/><small class="muted">${esc(l.emp_code)} • ${esc(l.dept_name)}</small></td>
+      <td>${esc(l.leave_type)}</td>
+      <td>${esc(l.from_date)} → ${esc(l.to_date)}<br/><small class="muted">${l.days_count} ngày</small></td>
+      <td>${esc(l.reason)}</td>
+      <td>${stB[l.status] || l.status}</td>
+      <td style="white-space:nowrap;">
+        ${l.status === "pending" ? `<button class="btn btn-primary btn-sm" data-lv-ok="${l.id}" type="button">Duyệt</button> <button class="btn btn-secondary btn-sm" data-lv-no="${l.id}" type="button">Từ chối</button>` : "—"}
+      </td>
+    </tr>`).join("");
+    $("leaves-body").querySelectorAll("[data-lv-ok]").forEach((b) => b.addEventListener("click", async () => { await api(`/api/leaves/${b.dataset.lvOk}/status`, { method: "PATCH", body: JSON.stringify({ status: "approved" }) }); toast("Đã phê duyệt đơn nghỉ phép!"); loadAll(); }));
+    $("leaves-body").querySelectorAll("[data-lv-no]").forEach((b) => b.addEventListener("click", async () => { await api(`/api/leaves/${b.dataset.lvNo}/status`, { method: "PATCH", body: JSON.stringify({ status: "rejected" }) }); toast("Đã từ chối đơn nghỉ phép."); loadAll(); }));
   }
 
   function renderEmployees() {
@@ -224,6 +244,39 @@
       document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${b.dataset.view}`));
       document.querySelectorAll(".nav-btn[data-view]").forEach((x) => x.classList.toggle("active", x === b));
     });
+  });
+
+  $("hr-auth-tabs")?.querySelectorAll("[data-hrauth]").forEach((b) =>
+    b.addEventListener("click", () => document.querySelectorAll(".hrapane").forEach((p) => (p.style.display = p.id === `hrauth-${b.dataset.hrauth}` ? "block" : "none")))
+  );
+  async function hrOAuth(provider) {
+    const r = await api("/api/auth/oauth/demo", { method: "POST", body: JSON.stringify({ provider, email: provider === "google" ? "hr.google@company.vn" : "hr.fb@company.vn", full_name: provider === "google" ? "Quản Trị HR (Google)" : "Kế Toán (Facebook)" }) });
+    token = r.token; localStorage.setItem(TOK_KEY, token); toast(`Đăng nhập ${provider.toUpperCase()} thành công!`); loadAll();
+  }
+  $("hr-oa-g")?.addEventListener("click", () => hrOAuth("google"));
+  $("hr-oa-fb")?.addEventListener("click", () => hrOAuth("facebook"));
+  $("hr-reg-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try { const r = await api("/api/auth/register", { method: "POST", body: JSON.stringify({ full_name: $("hrr-name").value, email: $("hrr-email").value, password: $("hrr-pw").value }) }); token = r.token; localStorage.setItem(TOK_KEY, token); toast("Đăng ký HR thành công!"); loadAll(); } catch (err) { toast(err.message); }
+  });
+  $("hr-fg-req")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try { const r = await api("/api/auth/forgot-password", { method: "POST", body: JSON.stringify({ email: $("hrf-email").value }) }); $("hrf-step2").style.display = "block"; $("hrf-otp-box").innerHTML = `Mã OTP Demo: <strong>${esc(r.demo_otp)}</strong>`; $("hrf-otp").value = r.demo_otp; } catch (err) { toast(err.message); }
+  });
+  $("hr-fg-rst")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try { await api("/api/auth/reset-password", { method: "POST", body: JSON.stringify({ email: $("hrf-email").value, otp: $("hrf-otp").value, new_password: $("hrf-newpw").value }) }); toast("Đặt lại mật khẩu thành công!"); $("hrf-step2").style.display = "none"; $("hr-auth-tabs").querySelector('[data-hrauth="login"]').click(); } catch (err) { toast(err.message); }
+  });
+  $("leave-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    await api("/api/leaves", { method: "POST", body: JSON.stringify({ employee_id: Number($("lv-emp").value), leave_type: $("lv-type").value, from_date: $("lv-from").value, to_date: $("lv-to").value, days_count: Number($("lv-days").value), reason: $("lv-reason").value }) });
+    $("leave-form").reset(); toast("Đã gửi đơn xin nghỉ phép!"); loadAll();
+  });
+  $("btn-export-hr-csv")?.addEventListener("click", () => {
+    const rows = [["MaNV", "HoTen", "PhongBan", "NgayCong", "OT", "Gross", "BH_10.5%", "Thue_TNCN_2026", "ThucLinh_Net", "TrangThai"]];
+    (state.payroll || []).forEach((r) => rows.push([r.emp_code, r.full_name, r.dept_name, r.worked_days, r.ot_hours, r.gross_income, r.insurance_amt, r.pit_tax, r.net_salary, r.paid_status]));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + rows.map((r) => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" })); a.download = `BangLuong_2026_${state.month}.csv`; a.click();
+    toast("Đã xuất file CSV Bảng Lương 2026 (Excel)!");
   });
 
   if (token) loadAll();

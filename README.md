@@ -1,12 +1,12 @@
-# VietKit Studio — Bộ Công Cụ Web Miễn Phí & Mã Nguồn Thực Chiến
+# VietKit Studio — Bộ Công Cụ Web Miễn Phí & Kho Mã Nguồn Full-Stack v2.0
 
-Bộ công cụ trực tuyến miễn phí tích hợp chuẩn **VietQR / Napas 247**, mẫu bảng tính tự động và kho mã nguồn Full-Stack dành cho cá nhân, sinh viên CNTT và hộ kinh doanh tại Việt Nam.
+Bộ công cụ trực tuyến miễn phí tích hợp chuẩn **VietQR / Napas 247**, mẫu bảng tính tự động và kho **6 hệ thống mã nguồn Full-Stack v2.0** dành cho cá nhân, sinh viên CNTT và hộ kinh doanh tại Việt Nam.
 
 - **Trang chủ:** https://tinhgenshin1906-bot.github.io/vietkit-studio/
 
 ---
 
-## 1. Bộ 4 Công Cụ Web Miễn Phí (Không cần đăng nhập)
+## 1. Bộ Công Cụ Web Miễn Phí (Không cần đăng nhập)
 
 | Công cụ | Tính năng nổi bật | Link dùng ngay |
 | :--- | :--- | :--- |
@@ -17,16 +17,16 @@ Bộ công cụ trực tuyến miễn phí tích hợp chuẩn **VietQR / Napas 
 
 ---
 
-## 2. Bộ 6 Live Demo Hệ Thống Full-Stack (Node.js + Express + SQLite/MySQL + VietQR)
+## 2. Bộ 6 Live Demo Hệ Thống Full-Stack v2.0 (OAuth Google/FB + SQL Server/MySQL/SQLite)
 
-Tất cả hệ thống Full-Stack đều cài chạy bằng 2 lệnh (`npm install` → `npm start`), không lỗi `node-gyp`, kèm sẵn **Script MySQL (`schema_mysql.sql`)** và **Báo cáo đồ án Word (`.docx`)**:
+Toàn bộ 6 hệ thống Full-Stack đều đạt chuẩn **v2.0**: Đăng ký/Đăng nhập + **Google & Facebook OAuth 2.0** + **Quên MK OTP**, **Hướng dẫn sử dụng tích hợp trong app**, Biểu đồ Canvas + Xuất CSV Excel, cài chạy ngay bằng 2 lệnh (`npm install` → `npm start`, 0 lỗi `node-gyp`), kèm sẵn **Script Microsoft SQL Server (`schema_sqlserver.sql`)**, **MySQL (`schema_mysql.sql`)**, `.env.example` và **Báo cáo đồ án Word v2.0 (`.docx`) kèm ảnh thực tế & Test Case**:
 
-1. **Hệ Thống Quản Lý Nhà Trọ Pro + Hóa Đơn VietQR** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-phong-tro/) *(Admin: `admin / admin123`)*
-2. **Website Đặt Lịch Sân Pickleball & Cầu Lông + Giờ Vàng VietQR** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-dat-san/) *(Admin: `admin / admin123`)*
-3. **Phần Mềm POS Quán Cafe & Trà Sữa 3 Cột + Bill K80 VietQR** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-pos-cafe/) *(Admin: `admin / admin123`)*
-4. **Website Bán Hàng Công Nghệ E-Commerce + Voucher & VietQR** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-ban-hang/) *(Admin: `admin / admin123`)*
-5. **Hệ Thống Thi Trắc Nghiệm Online + Chống Chuyển Tab** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-trac-nghiem/) *(Giảng viên: `admin / admin123`)*
-6. **Hệ Thống Quản Lý Nhân Sự, Chấm Công & Tính Lương 2026 (Thuế 5 bậc + VietQR)** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-nhan-su/) *(Admin: `admin / admin123`)*
+1. **Quản Lý Nhà Trọ Pro v2.0 + Sổ Thu Chi & VietQR** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-phong-tro/) *(Admin: `admin / admin123`)*
+2. **VietSport Arena v2.0 — Đặt Sân Pickleball & Cầu Lông (Đặt Tháng -10%, Pro Shop & VietQR)** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-dat-san/) *(Admin: `admin / admin123`)*
+3. **VietBrew POS Cafe & Trà Sữa Pro v2.0 (Size/Topping, Mở–Chốt Ca, Gộp Bàn & Bill K80)** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-pos-cafe/) *(Admin: `admin / admin123`)*
+4. **TechShop E-Commerce Pro v2.0 (Biến Thể, Đánh Giá Sao, Wishlist, Voucher & Admin CRUD)** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-ban-hang/) *(Admin: `admin / admin123`)*
+5. **EduExam Pro v2.0 — Thi Trắc Nghiệm Online (Đảo Đề, Chống Chuyển Tab & Phổ Điểm)** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-trac-nghiem/) *(Giảng viên: `admin / admin123`)*
+6. **HRPro 2026 v2.0 — Nhân Sự, Nghỉ Phép, Chấm Công & Tính Lương Thuế TNCN 2026** — [Xem Live Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/demo-nhan-su/) *(Admin HR: `admin / admin123`)*
 
 ---
 

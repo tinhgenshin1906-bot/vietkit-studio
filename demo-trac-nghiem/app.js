@@ -65,7 +65,13 @@
     if (!name) return toast("Vui lòng nhập họ tên thí sinh trước khi thi.");
     const data = await api(`/api/exams/${examId}/questions`);
     activeExam = data.exam;
-    activeQuestions = data.questions;
+    activeQuestions = data.questions.slice();
+    if ($("chk-shuffle") && $("chk-shuffle").checked) {
+      for (let i = activeQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
+      }
+    }
     answers = {};
     tabWarnings = 0;
     totalSec = activeExam.duration_minutes * 60;
@@ -189,6 +195,20 @@
       $("k-flag").textContent = data.stats.flagged_count || 0;
 
       $("nq-exam").innerHTML = data.exams.map((e) => `<option value="${e.id}">${esc(e.exam_code)} — ${esc(e.title)}</option>`).join("");
+      window._lastExamSubs = data.submissions || [];
+      const cvs = $("score-chart");
+      if (cvs) {
+        const ctx = cvs.getContext("2d"); const W = cvs.width, H = cvs.height; ctx.clearRect(0, 0, W, H);
+        const bins = [["<5đ (Chưa đạt)", 0, "#ef4444"], ["5–6.9đ (TB)", 0, "#f59e0b"], ["7–8.4đ (Khá)", 0, "#0284c7"], ["8.5–10đ (Giỏi)", 0, "#16a34a"]];
+        window._lastExamSubs.forEach((s) => { const sc = Number(s.score); if (sc < 5) bins[0][1]++; else if (sc < 7) bins[1][1]++; else if (sc < 8.5) bins[2][1]++; else bins[3][1]++; });
+        const mx = Math.max(2, ...bins.map((b) => b[1]));
+        bins.forEach(([lb, cnt, col], i) => {
+          const x = 35 + i * 125, h = (cnt / mx) * (H - 52), y = H - 28 - h;
+          ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(x, y, 76, Math.max(4, h), [6, 6, 0, 0]); ctx.fill();
+          ctx.fillStyle = "#334155"; ctx.font = "11px Be Vietnam Pro, sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(lb, x + 38, H - 10); ctx.fillText(`${cnt} bài`, x + 38, y - 5);
+        });
+      }
       $("adm-subs").innerHTML = data.submissions
         .map(
           (s) => `<tr><td><strong>${esc(s.student_name)}</strong><br/><small class="muted">${esc(s.student_code)}</small></td><td>${esc(s.exam_code)}</td><td>${s.correct_count}/${s.total_questions}</td><td><strong>${s.score}</strong></td><td>${s.tab_warnings > 0 ? `<b style="color:#dc2626">${s.tab_warnings} lần</b>` : "0"}</td><td>${s.passed ? '<span class="badge b-pass">Đạt</span>' : '<span class="badge b-fail">Chưa đạt</span>'}</td></tr>`
@@ -249,6 +269,23 @@
       showView(b.dataset.view);
       if (b.dataset.view === "admin" && admToken) loadAdmin();
     });
+  });
+
+  $("btn-stu-oauth-g")?.addEventListener("click", async () => {
+    const r = await api("/api/auth/oauth/demo", { method: "POST", body: JSON.stringify({ provider: "google", email: "minhkhoi.sv@gmail.com", full_name: "Nguyễn Minh Khôi (Google)" }) });
+    $("stu-name").value = r.user.full_name; $("stu-code").value = "GG-" + String(r.user.id).padStart(4, "0");
+    toast("Đăng nhập thí sinh bằng Google thành công!");
+  });
+  $("btn-stu-oauth-fb")?.addEventListener("click", async () => {
+    const r = await api("/api/auth/oauth/demo", { method: "POST", body: JSON.stringify({ provider: "facebook", email: "thaonhi.sv@facebook.com", full_name: "Trần Thảo Nhi (Facebook)" }) });
+    $("stu-name").value = r.user.full_name; $("stu-code").value = "FB-" + String(r.user.id).padStart(4, "0");
+    toast("Đăng nhập thí sinh bằng Facebook thành công!");
+  });
+  $("btn-exp-grades")?.addEventListener("click", () => {
+    const rows = [["ThiSinh", "SBD", "MaDe", "SoCauDung", "Diem", "CanhBaoTab", "KetQua"]];
+    (window._lastExamSubs || []).forEach((s) => rows.push([s.student_name, s.student_code, s.exam_code, `${s.correct_count}/${s.total_questions}`, s.score, s.tab_warnings, s.passed ? "Dat" : "Chua dat"]));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + rows.map((r) => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" })); a.download = "EduExam_BangDiem.csv"; a.click();
+    toast("Đã xuất file CSV Bảng điểm (Excel)!");
   });
 
   loadExams();

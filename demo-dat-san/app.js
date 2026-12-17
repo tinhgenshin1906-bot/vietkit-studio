@@ -1,354 +1,268 @@
 (function () {
-  const ADMIN_TOKEN_KEY = "vk_sport_admin_token";
-  let adminToken = localStorage.getItem(ADMIN_TOKEN_KEY) || "";
-  let scheduleData = null;
-  let selectedSlots = []; // [{ court_id, court_name, court_code, slot_hour, unit_price, isPeak }]
+  const TOK_KEY = "vk_sport_v2_tok";
+  let token = localStorage.getItem(TOK_KEY) || "";
+  let currentUser = null;
+  let schedule = null;
+  let selectedSlots = []; // [{ court_id, slot_hour, court_name, unit_price }]
+  let addonQtys = {};
+  let adminData = null;
 
   const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const vnd = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
+  const ST_MAP = { pending: "Chờ cọc", deposited: "Đã cọc 50%", paid: "Đã thu đủ", cancelled: "Đã hủy" };
 
-  function fmt(n) {
-    return new Intl.NumberFormat("vi-VN").format(Math.round(Number(n) || 0)) + "đ";
-  }
-
-  function esc(s) {
-    return String(s ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function toast(msg) {
-    const el = $("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove("show"), 2600);
-  }
-
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600); }
   async function api(url, options = {}) {
-    if (window.VIETKIT_SPORT_DEMO_API) {
-      return window.VIETKIT_SPORT_DEMO_API(url, options);
-    }
+    if (window.VIETKIT_SPORT_V2_DEMO_API) return window.VIETKIT_SPORT_V2_DEMO_API(url, options, token);
     const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
-    if (adminToken) headers.Authorization = `Bearer ${adminToken}`;
+    if (token) headers.Authorization = `Bearer ${token}`;
     const res = await fetch(url, { ...options, headers });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || "Có lỗi xảy ra.");
     return data;
   }
 
-  function statusBadge(st) {
-    const labels = {
-      pending: ["Chờ cọc", "st-pending"],
-      confirmed: ["Đã cọc / Giữ sân", "st-confirmed"],
-      completed: ["Hoàn thành", "st-completed"],
-      cancelled: ["Đã hủy", "st-cancelled"]
-    };
-    const [text, cls] = labels[st] || [st, "st-pending"];
-    return `<span class="badge ${cls}">${text}</span>`;
+  function showView(v) {
+    document.querySelectorAll(".view").forEach((el) => el.classList.toggle("active", el.id === `view-${v}`));
+    document.querySelectorAll(".nav-btn[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+    if (v === "admin") checkAdmin();
+    if (v === "lookup" && currentUser) loadMyBookings();
   }
 
-  function todayStr() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  function syncUserBtn() {
+    if (currentUser) {
+      $("btn-open-auth").textContent = `${currentUser.full_name} (Thoát)`;
+      if (!$("bk-name").value || $("bk-name").value === "Nguyễn Văn An") $("bk-name").value = currentUser.full_name;
+      if (currentUser.phone) $("bk-phone").value = currentUser.phone;
+    } else {
+      $("btn-open-auth").textContent = "Đăng nhập / OAuth";
+    }
   }
 
   async function loadSchedule() {
-    const date = $("play-date").value || todayStr();
-    const sport = $("sport-filter").value;
-    scheduleData = await api(`/api/schedule?date=${encodeURIComponent(date)}&sport=${encodeURIComponent(sport)}`);
+    const dt = $("play-date").value || new Date().toISOString().slice(0, 10);
+    $("play-date").value = dt;
+    schedule = await api(`/api/schedule?date=${encodeURIComponent(dt)}`);
     selectedSlots = [];
-
-    const cfg = scheduleData.settings;
-    $("club-name").textContent = cfg.club_name || "VietSport Arena";
-    $("club-address").textContent = `${cfg.club_address || ""} • Hotline: ${cfg.club_phone || ""}`;
-    $("peak-badge").textContent = `Giờ vàng: ${cfg.peak_start}:00 – ${cfg.peak_end}:00`;
-    $("deposit-pct").textContent = cfg.deposit_percent || "50";
-
     renderMatrix();
-    renderCart();
+    renderAddons();
+    renderSummary();
   }
 
   function renderMatrix() {
-    const cfg = scheduleData.settings;
-    const openH = Number(cfg.open_hour || 5);
-    const closeH = Number(cfg.close_hour || 22);
-    const peakS = Number(cfg.peak_start || 17);
-    const peakE = Number(cfg.peak_end || 21);
+    const sp = $("sport-filter").value;
+    const courts = sp ? schedule.courts.filter((c) => c.sport_type === sp) : schedule.courts;
     const hours = [];
-    for (let h = openH; h < closeH; h++) hours.push(h);
+    for (let h = 6; h <= 21; h++) hours.push(h);
+    const bookedSet = new Set(schedule.booked.map((b) => `${b.court_id}-${b.slot_hour}`));
 
-    const bookedSet = new Set(scheduleData.bookedSlots.map((b) => `${b.court_id}-${b.slot_hour}`));
-    const selSet = new Set(selectedSlots.map((s) => `${s.court_id}-${s.slot_hour}`));
-
-    const thead = `<thead><tr><th>Sân / Khung giờ</th>${hours.map((h) => `<th>${String(h).padStart(2, "0")}:00</th>`).join("")}</tr></thead>`;
-    const tbody = `<tbody>${scheduleData.courts
-      .map((c) => {
-        const typeBadge = c.sport_type === "pickleball"
-          ? `<span class="court-type ct-pb">Pickleball</span>`
-          : `<span class="court-type ct-cl">Cầu lông</span>`;
-        const cells = hours
-          .map((h) => {
-            const key = `${c.id}-${h}`;
-            const isBooked = bookedSet.has(key);
-            const isPeak = h >= peakS && h < peakE;
-            const price = isPeak ? c.price_peak : c.price_normal;
-            const isSel = selSet.has(key);
-            if (isBooked) {
-              return `<td><button class="slot-btn" disabled title="Đã có người đặt">Đã đặt</button></td>`;
-            }
-            return `<td><button class="slot-btn ${isPeak ? "peak" : ""} ${isSel ? "selected" : ""}" data-court="${c.id}" data-hour="${h}" type="button">${Math.round(price / 1000)}k</button></td>`;
-          })
-          .join("");
-        return `<tr><td class="court-col">${typeBadge}<br /><strong>${esc(c.court_name)}</strong><br /><small class="muted">${Math.round(c.price_normal / 1000)}k / ${Math.round(c.price_peak / 1000)}k</small></td>${cells}</tr>`;
-      })
-      .join("")}</tbody>`;
-
-    $("slot-matrix").innerHTML = thead + tbody;
-
-    $("slot-matrix").querySelectorAll(".slot-btn:not(:disabled)").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const courtId = Number(btn.dataset.court);
-        const hour = Number(btn.dataset.hour);
-        const idx = selectedSlots.findIndex((s) => s.court_id === courtId && s.slot_hour === hour);
-        if (idx >= 0) {
-          selectedSlots.splice(idx, 1);
-        } else {
-          const c = scheduleData.courts.find((x) => x.id === courtId);
-          const isPeak = hour >= peakS && hour < peakE;
-          selectedSlots.push({
-            court_id: courtId,
-            court_name: c.court_name,
-            court_code: c.court_code,
-            slot_hour: hour,
-            unit_price: isPeak ? c.price_peak : c.price_normal,
-            isPeak
-          });
-        }
-        renderMatrix();
-        renderCart();
+    let html = `<thead><tr><th>Sân / Giá thường–vàng</th>${hours.map((h) => `<th>${h}h${h >= schedule.peak_start && h < schedule.peak_end ? "⭐" : ""}</th>`).join("")}</tr></thead><tbody>`;
+    courts.forEach((c) => {
+      html += `<tr><td class="court-col">${esc(c.name)}<br/><small class="muted">${(c.normal_price/1000)}k / ${(c.peak_price/1000)}k</small></td>`;
+      hours.forEach((h) => {
+        const key = `${c.id}-${h}`;
+        const isBk = bookedSet.has(key);
+        const isPk = h >= schedule.peak_start && h < schedule.peak_end;
+        const isSel = selectedSlots.some((s) => s.court_id === c.id && s.slot_hour === h);
+        const pr = isPk ? c.peak_price : c.normal_price;
+        html += `<td><button class="slot-btn ${isPk ? "peak" : ""} ${isBk ? "booked" : ""} ${isSel ? "selected" : ""}" data-cid="${c.id}" data-hr="${h}" data-pr="${pr}" data-cname="${esc(c.name)}" ${isBk ? "disabled" : ""} type="button">${isBk ? "Kín" : (pr/1000) + "k"}</button></td>`;
       });
+      html += `</tr>`;
     });
-  }
+    html += `</tbody>`;
+    $("matrix-tbl").innerHTML = html;
 
-  function renderCart() {
-    const total = selectedSlots.reduce((s, x) => s + x.unit_price, 0);
-    const pct = Number(scheduleData?.settings?.deposit_percent || 50) / 100;
-    const deposit = Math.round(total * pct);
-
-    $("cart-total").textContent = fmt(total);
-    $("cart-deposit").textContent = fmt(deposit);
-    $("submit-booking-btn").disabled = selectedSlots.length === 0;
-
-    if (!selectedSlots.length) {
-      $("cart-items").innerHTML = `<p class="muted">Chưa chọn khung giờ nào. Hãy bấm vào các ô trống trên bảng lịch bên trái.</p>`;
-      return;
-    }
-
-    $("cart-items").innerHTML = selectedSlots
-      .map(
-        (s, i) => `
-        <div class="cart-item">
-          <div>
-            <strong>${esc(s.court_name)}</strong><br />
-            <small class="muted">${String(s.slot_hour).padStart(2, "0")}:00 – ${String(s.slot_hour + 1).padStart(2, "0")}:00 ${s.isPeak ? "(Giờ vàng)" : ""}</small>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <strong>${fmt(s.unit_price)}</strong>
-            <button class="cart-rm" data-rm="${i}" type="button" aria-label="Bỏ chọn">×</button>
-          </div>
-        </div>
-      `
-      )
-      .join("");
-
-    $("cart-items").querySelectorAll("[data-rm]").forEach((b) => {
+    $("matrix-tbl").querySelectorAll(".slot-btn:not(.booked)").forEach((b) =>
       b.addEventListener("click", () => {
-        selectedSlots.splice(Number(b.dataset.rm), 1);
+        const cid = Number(b.dataset.cid), hr = Number(b.dataset.hr), pr = Number(b.dataset.pr), cname = b.dataset.cname;
+        const idx = selectedSlots.findIndex((s) => s.court_id === cid && s.slot_hour === hr);
+        if (idx >= 0) selectedSlots.splice(idx, 1); else selectedSlots.push({ court_id: cid, slot_hour: hr, unit_price: pr, court_name: cname });
         renderMatrix();
-        renderCart();
-      });
-    });
+        renderSummary();
+      })
+    );
   }
 
-  function showBookingQrModal(bk) {
-    const cfg = scheduleData?.settings || {};
-    const bankId = cfg.bank_id || "VCB";
-    const bankAcc = cfg.bank_acc || "1234567890";
-    const bankOwner = cfg.bank_owner || "NGUYEN VAN A";
-    const payAmt = bk.deposit_amount > 0 ? bk.deposit_amount : bk.total_amount;
-    const qrUrl = `https://img.vietqr.io/image/${bankId}-${encodeURIComponent(bankAcc)}-compact2.png?amount=${payAmt}&addInfo=${encodeURIComponent(bk.booking_code)}&accountName=${encodeURIComponent(bankOwner)}`;
-    const slotList = (bk.slots || [])
-      .map((s) => `<li><strong>${esc(s.court_name)}</strong>: ${String(s.slot_hour).padStart(2, "0")}:00 – ${String(s.slot_hour + 1).padStart(2, "0")}:00 (${fmt(s.unit_price)})</li>`)
+  function renderAddons() {
+    $("addons-list").innerHTML = schedule.addons
+      .map((a) => `<div class="addon-row"><div><strong>${esc(a.name)}</strong><br/><small class="muted">${vnd(a.price)} / ${esc(a.unit)}</small></div><div style="display:flex; gap:5px; align-items:center;"><button class="btn btn-secondary btn-sm" data-adec="${a.id}" type="button">-</button><strong>${addonQtys[a.id] || 0}</strong><button class="btn btn-secondary btn-sm" data-ainc="${a.id}" type="button">+</button></div></div>`)
       .join("");
+    $("addons-list").querySelectorAll("[data-adec]").forEach((b) => b.addEventListener("click", () => { const id = Number(b.dataset.adec); addonQtys[id] = Math.max(0, (addonQtys[id] || 0) - 1); renderAddons(); renderSummary(); }));
+    $("addons-list").querySelectorAll("[data-ainc]").forEach((b) => b.addEventListener("click", () => { const id = Number(b.dataset.ainc); addonQtys[id] = (addonQtys[id] || 0) + 1; renderAddons(); renderSummary(); }));
+  }
 
-    $("qr-modal-content").innerHTML = `
-      <span class="badge st-confirmed">Đặt lịch thành công</span>
-      <h2 style="margin:8px 0 4px;">Vé đặt sân: ${esc(bk.booking_code)}</h2>
-      <p class="muted">Khách: <strong>${esc(bk.customer_name)}</strong> (${esc(bk.customer_phone)}) • Ngày: <strong>${esc(bk.play_date)}</strong></p>
-      <ul style="padding-left:18px; font-size:0.88rem; margin:10px 0;">${slotList}</ul>
-      <div style="display:flex; justify-content:space-between; background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:10px 12px; font-weight:700; color:#0f766e;">
-        <span>Cọc giữ sân ngay (${fmt(payAmt)} / Tổng ${fmt(bk.total_amount)})</span>
-      </div>
-      <div class="qr-ticket">
-        <img src="${qrUrl}" alt="Mã VietQR đặt cọc sân" />
-        <div style="font-size:0.84rem;">
-          <div><strong>Quét VietQR để giữ sân ngay</strong></div>
-          <div style="margin-top:4px;">Ngân hàng: <b>${esc(bankId)}</b></div>
-          <div>STK: <b>${esc(bankAcc)}</b></div>
-          <div>Chủ TK: <b>${esc(bankOwner)}</b></div>
-          <div>Nội dung CK: <b>${esc(bk.booking_code)}</b></div>
-        </div>
-      </div>
-      <p class="muted">Lưu lại mã đơn <strong>${esc(bk.booking_code)}</strong> để tra cứu hoặc xuất trình khi tới sân.</p>
-    `;
-    $("qr-modal").classList.add("open");
+  function renderSummary() {
+    if (!selectedSlots.length) $("sel-slots-box").innerHTML = "Chưa chọn khung giờ nào — bấm vào ô trống trên lịch.";
+    else $("sel-slots-box").innerHTML = selectedSlots.map((s) => `<div>• <strong>${esc(s.court_name)}</strong> (${s.slot_hour}:00–${s.slot_hour + 1}:00) — ${vnd(s.unit_price)}</div>`).join("");
+
+    const baseCourt = selectedSlots.reduce((s, x) => s + x.unit_price, 0);
+    const isMonthly = $("bk-type").value === "monthly";
+    const courtGross = baseCourt * (isMonthly ? 4 : 1);
+    const disc = isMonthly ? Math.round(courtGross * 0.1) : 0;
+    const addonSum = schedule.addons.reduce((s, a) => s + a.price * (addonQtys[a.id] || 0), 0);
+    const total = Math.max(0, courtGross - disc + addonSum);
+    const dep = Math.round(total * 0.5);
+    $("bk-summary").innerHTML = `
+      <div style="display:flex; justify-content:space-between;"><span>Tiền sân ${isMonthly ? "(4 buổi cố định)" : ""}:</span><strong>${vnd(courtGross)}</strong></div>
+      ${disc > 0 ? `<div style="display:flex; justify-content:space-between; color:#047857;"><span>Ưu đãi gói tháng (-10%):</span><strong>- ${vnd(disc)}</strong></div>` : ""}
+      <div style="display:flex; justify-content:space-between;"><span>Phụ kiện Pro Shop:</span><strong>${vnd(addonSum)}</strong></div>
+      <div style="display:flex; justify-content:space-between; border-top:1px dashed #a7f3d0; margin-top:5px; padding-top:5px; font-size:0.95rem;"><span>Tổng cộng / <strong>Cọc VietQR 50%</strong>:</span><strong>${vnd(total)} / <span style="color:#047857;">${vnd(dep)}</span></strong></div>`;
   }
 
   $("booking-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!selectedSlots.length) return;
+    if (!selectedSlots.length) return toast("Vui lòng chọn ít nhất 1 khung giờ sân!");
     try {
-      const created = await api("/api/bookings", {
+      const addons = Object.entries(addonQtys).filter(([, q]) => q > 0).map(([id, qty]) => ({ id: Number(id), qty }));
+      const r = await api("/api/bookings", {
         method: "POST",
-        body: JSON.stringify({
-          customer_name: $("cust-name").value,
-          customer_phone: $("cust-phone").value,
-          play_date: $("play-date").value,
-          note: $("cust-note").value,
-          slots: selectedSlots.map((s) => ({ court_id: s.court_id, slot_hour: s.slot_hour }))
-        })
+        body: JSON.stringify({ play_date: $("play-date").value, booking_type: $("bk-type").value, slots: selectedSlots, addons, customer_name: $("bk-name").value, customer_phone: $("bk-phone").value, note: $("bk-note").value })
       });
-      toast("Đã tạo đơn đặt sân " + created.booking_code);
-      $("booking-form").reset();
+      addonQtys = {};
+      $("qr-modal-body").innerHTML = `
+        <p style="margin-top:0;">Mã đặt sân: <strong style="color:#047857; font-size:1.1rem;">${esc(r.booking_code)}</strong><br/>Tổng tiền: <strong>${vnd(r.total_amount)}</strong> • Cần cọc giữ sân: <strong style="color:#dc2626;">${vnd(r.deposit_amount)}</strong></p>
+        <img src="${r.qr_url}" alt="VietQR cọc sân" style="width:220px; border-radius:10px; border:1px solid #cbd5e1;" />
+        <p class="muted">Quét mã VietQR trên bằng App Ngân hàng — Chủ sân duyệt cọc ngay lập tức!</p>`;
+      $("qr-modal").classList.add("open");
+      toast(`Đặt sân ${r.booking_code} thành công!`);
       await loadSchedule();
-      showBookingQrModal(created);
-    } catch (err) {
-      toast(err.message);
-    }
+    } catch (err) { toast(err.message); }
   });
 
+  // Lookup & My Bookings
+  function renderBookingList(list) {
+    if (!list.length) { $("lk-res").innerHTML = `<p class="muted">Không tìm thấy đơn đặt sân nào.</p>`; return; }
+    $("lk-res").innerHTML = list
+      .map((b) => `<div class="card" style="margin-bottom:10px; padding:13px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div><strong><code>${esc(b.booking_code)}</code></strong> • ${esc(b.customer_name)} (${esc(b.customer_phone)}) • Ngày: <strong>${esc(b.play_date)}</strong></div>
+          <span class="badge b-${b.status}">${ST_MAP[b.status]}</span>
+        </div>
+        <div class="muted" style="margin:6px 0;">Khung giờ: ${(b.slots || []).map((s) => `${s.court_name} (${s.slot_hour}h)`).join(", ")} ${b.addons_text ? `• Phụ kiện: ${esc(b.addons_text)}` : ""}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>Tổng: <strong>${vnd(b.total_amount)}</strong> • Cọc 50%: <strong style="color:#047857;">${vnd(b.deposit_amount)}</strong></div>
+          ${b.status === "pending" ? `<button class="btn btn-danger btn-sm" data-can-bk="${b.id}" type="button">Hủy &amp; Nhả lịch</button>` : ""}
+        </div>
+      </div>`)
+      .join("");
+    $("lk-res").querySelectorAll("[data-can-bk]").forEach((btn) =>
+      btn.addEventListener("click", async () => {
+        if (!currentUser) return toast("Đăng nhập tài khoản để tự hủy sân (hoặc liên hệ chủ sân).");
+        await api(`/api/bookings/${btn.dataset.canBk}/cancel`, { method: "PATCH" });
+        toast("Đã hủy đơn và nhả khung giờ trống!");
+        loadSchedule(); loadMyBookings();
+      })
+    );
+  }
+  async function loadMyBookings() {
+    if (!currentUser) return;
+    renderBookingList(await api("/api/my-bookings"));
+  }
   $("lookup-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const q = $("lookup-q").value.trim();
-    const list = await api(`/api/bookings/lookup?q=${encodeURIComponent(q)}`);
-    if (!list.length) {
-      $("lookup-results").innerHTML = `<p class="muted">Không tìm thấy đơn đặt sân nào khớp với "${esc(q)}".</p>`;
-      return;
-    }
-    $("lookup-results").innerHTML = list
-      .map((bk) => {
-        const slotsTxt = (bk.slots || []).map((s) => `${s.court_code} (${s.slot_hour}:00-${s.slot_hour + 1}:00)`).join(", ");
-        return `
-          <div class="cart-item" style="margin-bottom:10px; align-items:flex-start;">
-            <div>
-              <strong>${esc(bk.booking_code)}</strong> ${statusBadge(bk.status)}<br />
-              <small class="muted">Ngày ${esc(bk.play_date)} • ${esc(slotsTxt)}</small><br />
-              <small>Tổng: <b>${fmt(bk.total_amount)}</b> | Đã thanh toán: <b>${fmt(bk.paid_amount)}</b></small>
-            </div>
-            <button class="btn btn-secondary btn-sm" data-view-qr="${bk.id}" type="button">Xem VietQR</button>
-          </div>
-        `;
-      })
-      .join("");
-    $("lookup-results").querySelectorAll("[data-view-qr]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const bk = list.find((x) => x.id === Number(b.dataset.viewQr));
-        if (bk) showBookingQrModal(bk);
-      });
-    });
+    renderBookingList(await api(`/api/bookings/lookup?q=${encodeURIComponent($("lk-q").value)}`));
   });
 
-  // Admin logic
-  async function loadAdmin() {
-    try {
-      const data = await api("/api/admin/overview");
-      $("admin-login-box").style.display = "none";
-      $("admin-panel").style.display = "block";
-      $("adm-kpi-total").textContent = data.stats.total_bookings || 0;
-      $("adm-kpi-pending").textContent = data.stats.pending_count || 0;
-      $("adm-kpi-rev").textContent = fmt(data.stats.total_revenue || 0);
-      $("adm-kpi-paid").textContent = fmt(data.stats.collected_revenue || 0);
+  // Auth + OAuth Google/FB + OTP
+  $("btn-open-auth").addEventListener("click", () => {
+    if (currentUser) { token = ""; currentUser = null; localStorage.removeItem(TOK_KEY); syncUserBtn(); toast("Đã đăng xuất."); return; }
+    $("auth-modal").classList.add("open");
+  });
+  $("auth-tabs").querySelectorAll("[data-atab]").forEach((b) =>
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".apane").forEach((p) => (p.style.display = p.id === `atab-${b.dataset.atab}` ? "block" : "none"));
+    })
+  );
+  async function finishAuth(r) {
+    token = r.token; currentUser = r.user; localStorage.setItem(TOK_KEY, token);
+    syncUserBtn(); $("auth-modal").classList.remove("open");
+    toast(`Chào mừng ${currentUser.full_name}!`);
+    if (currentUser.role === "admin") showView("admin");
+  }
+  $("vs-login-form").addEventListener("submit", async (e) => { e.preventDefault(); try { finishAuth(await api("/api/auth/login", { method: "POST", body: JSON.stringify({ identifier: $("vl-id").value, password: $("vl-pw").value }) })); } catch (err) { toast(err.message); } });
+  $("vs-reg-form").addEventListener("submit", async (e) => { e.preventDefault(); try { finishAuth(await api("/api/auth/register", { method: "POST", body: JSON.stringify({ full_name: $("vr-name").value, email: $("vr-email").value, phone: $("vr-phone").value, password: $("vr-pw").value }) })); } catch (err) { toast(err.message); } });
+  $("vs-oa-g").addEventListener("click", async () => finishAuth(await api("/api/auth/oauth/demo", { method: "POST", body: JSON.stringify({ provider: "google", email: "vy.pickleball@gmail.com", full_name: "Lê Thảo Vy (Google)" }) })));
+  $("vs-oa-fb").addEventListener("click", async () => finishAuth(await api("/api/auth/oauth/demo", { method: "POST", body: JSON.stringify({ provider: "facebook", email: "nam.sport@facebook.com", full_name: "Đỗ Nam (Facebook)" }) })));
+  $("vs-fg-req").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try { const r = await api("/api/auth/forgot-password", { method: "POST", body: JSON.stringify({ email: $("vf-email").value }) }); $("vf-step2").style.display = "block"; $("vf-otp-box").innerHTML = `Mã OTP Demo: <strong>${esc(r.demo_otp)}</strong>`; $("vf-otp").value = r.demo_otp; } catch (err) { toast(err.message); }
+  });
+  $("vs-fg-rst").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try { await api("/api/auth/reset-password", { method: "POST", body: JSON.stringify({ email: $("vf-email").value, otp: $("vf-otp").value, new_password: $("vf-newpw").value }) }); toast("Đặt lại mật khẩu thành công!"); $("vf-step2").style.display = "none"; $("auth-tabs").querySelector('[data-atab="login"]').click(); } catch (err) { toast(err.message); }
+  });
 
-      $("adm-bookings-tbody").innerHTML = data.bookings
-        .map((bk) => {
-          const slotsTxt = (bk.slots || []).map((s) => `${s.court_code}: ${s.slot_hour}h-${s.slot_hour + 1}h`).join("<br/>");
-          return `
-            <tr>
-              <td><strong>${esc(bk.booking_code)}</strong><br /><small class="muted">${esc(bk.play_date)}</small></td>
-              <td><strong>${esc(bk.customer_name)}</strong><br /><small class="muted">${esc(bk.customer_phone)}</small></td>
-              <td>${slotsTxt}</td>
-              <td><strong>${fmt(bk.total_amount)}</strong><br /><small class="muted">Đã thu: ${fmt(bk.paid_amount)}</small></td>
-              <td>${statusBadge(bk.status)}</td>
-              <td style="white-space:nowrap;">
-                ${bk.status === "pending" ? `<button class="btn btn-primary btn-sm" data-st="${bk.id}:confirmed" type="button">Duyệt cọc</button> ` : ""}
-                ${bk.status !== "completed" && bk.status !== "cancelled" ? `<button class="btn btn-secondary btn-sm" data-st="${bk.id}:completed" type="button">Thu đủ</button> ` : ""}
-                ${bk.status !== "cancelled" ? `<button class="btn btn-danger btn-sm" data-st="${bk.id}:cancelled" type="button">Hủy sân</button>` : ""}
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      $("adm-bookings-tbody").querySelectorAll("[data-st]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const [id, st] = btn.dataset.st.split(":");
-          await api(`/api/admin/bookings/${id}/status`, { method: "PATCH", body: JSON.stringify({ status: st }) });
-          toast("Đã cập nhật trạng thái đơn.");
-          await loadAdmin();
-          await loadSchedule();
-        });
-      });
-    } catch {
-      adminToken = "";
-      localStorage.removeItem(ADMIN_TOKEN_KEY);
-      $("admin-login-box").style.display = "block";
-      $("admin-panel").style.display = "none";
-    }
+  // Admin + Occupancy Chart + CSV + Add Court
+  async function checkAdmin() {
+    if (currentUser && currentUser.role === "admin") {
+      $("adm-login").style.display = "none"; $("adm-panel").style.display = "block";
+      adminData = await api("/api/admin/overview");
+      $("ak-rev").textContent = vnd(adminData.kpi.revenue);
+      $("ak-pend").textContent = adminData.kpi.pending;
+      $("ak-tot").textContent = adminData.kpi.total_bookings;
+      $("ak-mon").textContent = adminData.kpi.monthly_packs;
+      drawHourChart(adminData.hourlyChart);
+      $("adm-bks").innerHTML = adminData.bookings
+        .map((b) => `<tr>
+          <td><strong><code>${esc(b.booking_code)}</code></strong></td>
+          <td><strong>${esc(b.customer_name)}</strong><br/><small class="muted">${esc(b.customer_phone)}</small></td>
+          <td>${esc(b.play_date)}<br/><small class="muted">${(b.slots || []).map((s) => `${s.court_code} (${s.slot_hour}h)`).join(", ")}</small></td>
+          <td>${b.booking_type === "monthly" ? '<span class="badge b-deposited">Cố định tháng</span>' : "Vãng lai"}<br/><small class="muted">${esc(b.addons_text || "")}</small></td>
+          <td class="num"><strong>${vnd(b.total_amount)}</strong><br/><small class="muted">Cọc: ${vnd(b.deposit_amount)}</small></td>
+          <td><span class="badge b-${b.status}">${ST_MAP[b.status]}</span></td>
+          <td><select data-bk-st="${b.id}" style="padding:4px 6px; font-size:0.76rem;">${Object.entries(ST_MAP).map(([k, l]) => `<option value="${k}" ${b.status === k ? "selected" : ""}>${l}</option>`).join("")}</select></td>
+        </tr>`).join("");
+      $("adm-bks").querySelectorAll("[data-bk-st]").forEach((s) => s.addEventListener("change", async () => { await api(`/api/admin/bookings/${s.dataset.bkSt}/status`, { method: "PATCH", body: JSON.stringify({ status: s.value }) }); toast("Đã cập nhật trạng thái sân!"); checkAdmin(); loadSchedule(); }));
+    } else { $("adm-login").style.display = "block"; $("adm-panel").style.display = "none"; }
   }
 
-  $("admin-login-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    try {
-      const res = await api("/api/admin/login", {
-        method: "POST",
-        body: JSON.stringify({ username: $("adm-user").value, password: $("adm-pass").value })
-      });
-      adminToken = res.token;
-      localStorage.setItem(ADMIN_TOKEN_KEY, adminToken);
-      toast("Đăng nhập quản trị thành công.");
-      await loadAdmin();
-    } catch (err) {
-      toast(err.message);
-    }
-  });
-
-  $("adm-logout-btn").addEventListener("click", () => {
-    adminToken = "";
-    localStorage.removeItem(ADMIN_TOKEN_KEY);
-    $("admin-panel").style.display = "none";
-    $("admin-login-box").style.display = "block";
-  });
-  $("adm-refresh-btn").addEventListener("click", loadAdmin);
-
-  document.querySelectorAll(".nav-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.querySelectorAll(".view-panel").forEach((p) => p.classList.toggle("active", p.id === `view-${btn.dataset.view}`));
-      if (btn.dataset.view === "admin" && adminToken) loadAdmin();
+  function drawHourChart(pts) {
+    const cvs = $("hour-chart"); if (!cvs) return;
+    const ctx = cvs.getContext("2d"); const W = cvs.width, H = cvs.height;
+    ctx.clearRect(0, 0, W, H);
+    const maxV = Math.max(3, ...pts.map((p) => p.count));
+    const bw = Math.floor((W - 40) / pts.length) - 6;
+    pts.forEach((p, i) => {
+      const x = 24 + i * (bw + 6);
+      const h = (p.count / maxV) * (H - 54);
+      const y = H - 28 - h;
+      const isPk = Number(p.label.replace("h", "")) >= 17;
+      ctx.fillStyle = isPk ? "#d97706" : "#047857";
+      ctx.beginPath(); ctx.roundRect(x, y, bw, Math.max(4, h), [4, 4, 0, 0]); ctx.fill();
+      ctx.fillStyle = "#334155"; ctx.font = "11px Be Vietnam Pro, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(p.label, x + bw / 2, H - 10);
+      if (p.count > 0) ctx.fillText(String(p.count), x + bw / 2, y - 5);
     });
+  }
+
+  $("adm-login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try { finishAuth(await api("/api/admin/login", { method: "POST", body: JSON.stringify({ username: $("al-user").value, password: $("al-pass").value }) })); } catch (err) { toast(err.message); }
+  });
+  $("adm-logout").addEventListener("click", () => { token = ""; currentUser = null; localStorage.removeItem(TOK_KEY); syncUserBtn(); checkAdmin(); });
+  $("add-court-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    await api("/api/admin/courts", { method: "POST", body: JSON.stringify({ code: $("nc-code").value, name: $("nc-name").value, sport_type: $("nc-sport").value, normal_price: Number($("nc-norm").value), peak_price: Number($("nc-peak").value) }) });
+    $("add-court-form").reset(); toast("Đã thêm sân mới!"); checkAdmin(); loadSchedule();
+  });
+  $("btn-exp-csv").addEventListener("click", () => {
+    if (!adminData) return;
+    const rows = [["MaDon", "Khach", "SDT", "NgayChoi", "Loai", "TongTien", "Coc50%", "TrangThai"]];
+    adminData.bookings.forEach((b) => rows.push([b.booking_code, b.customer_name, b.customer_phone, b.play_date, b.booking_type, b.total_amount, b.deposit_amount, ST_MAP[b.status]]));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + rows.map((r) => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" })); a.download = "VietSport_DoanhThu.csv"; a.click();
+    toast("Đã xuất file CSV!");
   });
 
-  $("qr-modal-close").addEventListener("click", () => $("qr-modal").classList.remove("open"));
-  $("qr-modal").addEventListener("click", (e) => {
-    if (e.target === $("qr-modal")) $("qr-modal").classList.remove("open");
-  });
-
-  $("play-date").value = todayStr();
+  document.querySelectorAll(".nav-btn[data-view]").forEach((b) => b.addEventListener("click", () => showView(b.dataset.view)));
+  document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => $(b.dataset.close).classList.remove("open")));
   $("play-date").addEventListener("change", loadSchedule);
-  $("sport-filter").addEventListener("change", loadSchedule);
+  $("sport-filter").addEventListener("change", renderMatrix);
+  $("bk-type").addEventListener("change", renderSummary);
 
-  loadSchedule();
+  (async function boot() {
+    if (token) { try { currentUser = (await api("/api/auth/me")).user; } catch { token = ""; localStorage.removeItem(TOK_KEY); } }
+    syncUserBtn();
+    await loadSchedule();
+  })();
 })();

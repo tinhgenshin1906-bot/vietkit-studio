@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Demo — Hệ Thống Thi Trắc Nghiệm Online &amp; Chống Chuyển Tab | VietKit Studio</title>
+  <title>EduExam Pro — Hệ Thống Thi Trắc Nghiệm Online &amp; Chống Chuyển Tab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261217v2" />
   <style>
-    .demo-bar { background: #1e3a8a; color: #dbeafe; padding: 8px 16px; font-size: 0.83rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .demo-bar a { background: #2563eb; color: #fff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.8rem; }
+    .demo-bar { background: #1e3a8a; color: #dbeafe; padding: 8px 16px; font-size: 0.81rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #1d4ed8; }
+    .demo-bar a { background: #2563eb; color: #fff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.78rem; }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span><strong>LIVE DEMO:</strong> Hệ Thống Thi Trắc Nghiệm Online EduExam Pro (Node.js + SQLite + Chống Chuyển Tab) — Giảng viên: <code>admin / admin123</code></span>
+    <span><strong>LIVE DEMO v2.0:</strong> EduExam Pro (Trộn câu hỏi • Chống chuyển tab • OAuth Google/FB • Phổ điểm Canvas • Xuất CSV • SQL Server/MySQL/SQLite)</span>
     <div style="display:flex; gap:8px;">
-      <a href="../index.html?buy=CODE-TRACNGHIEM">Mua Full Source Code (299.000đ)</a>
+      <a href="../index.html?buy=CODE-TRACNGHIEM">Mua Full Source Code v2.0 (299.000đ)</a>
       <a href="../index.html" style="background:#334155;">Về VietKit Studio</a>
     </div>
   </div>
-
   <header class="top-bar">
     <div class="container bar-in">
       <div class="brand">
@@ -33,12 +32,16 @@
       </div>
       <div class="nav-row">
         <button class="nav-btn active" data-view="home" type="button">Danh sách đề thi</button>
+        <button class="nav-btn" data-view="guide" type="button" style="border-color:#14b8a6; color:#5eead4;">Hướng dẫn sử dụng</button>
         <button class="nav-btn" data-view="admin" type="button">Giảng viên / Quản trị</button>
+        <button class="nav-btn" id="btn-stu-oauth-g" type="button" style="border-color:#fbbf24; color:#fde68a;">G Đăng nhập Google</button>
+        <button class="nav-btn" id="btn-stu-oauth-fb" type="button" style="background:#1877f2; border-color:#1877f2; color:#fff;">f Facebook</button>
       </div>
     </div>
   </header>
 
   <main class="container main-wrap">
+    <!-- VIEW 1: DANH SÁCH ĐỀ THI -->
     <section id="view-home" class="view active">
       <div class="card intro-box">
         <div>
@@ -48,11 +51,15 @@
         <div class="student-inputs">
           <input id="stu-name" class="input" value="Nguyễn Văn An" placeholder="Họ tên thí sinh *" />
           <input id="stu-code" class="input" value="SV202601" placeholder="Mã SV / SBD" />
+          <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:600; white-space:nowrap;">
+            <input id="chk-shuffle" type="checkbox" checked /> Trộn câu hỏi chống quay cóp
+          </label>
         </div>
       </div>
       <div id="exams-grid" class="exams-grid"></div>
     </section>
 
+    <!-- VIEW 2: PHÒNG LÀM BÀI THI -->
     <section id="view-room" class="view">
       <div class="exam-head card">
         <div>
@@ -75,6 +82,7 @@
       </div>
     </section>
 
+    <!-- VIEW 3: KẾT QUẢ & LỜI GIẢI -->
     <section id="view-result" class="view">
       <div class="card result-card">
         <span id="rs-badge" class="badge b-pass">ĐẠT YÊU CẦU</span>
@@ -87,6 +95,20 @@
       </div>
     </section>
 
+    <!-- VIEW 3B: HƯỚNG DẪN SỬ DỤNG -->
+    <section id="view-guide" class="view">
+      <div class="card">
+        <h2 style="margin-top:0;">Hướng Dẫn Sử Dụng EduExam Pro v2.0</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-top:12px;">
+          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>1. Xác thực Google / Facebook &amp; SBD</strong><p class="muted">Thí sinh có thể nhập trực tiếp Họ tên/SBD hoặc bấm <strong>Google / Facebook OAuth</strong> trên thanh menu để tự động điền thông tin thí sinh.</p></div>
+          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>2. Trộn câu hỏi &amp; Chống chuyển tab</strong><p class="muted">Tích chọn <em>Trộn câu hỏi</em> để xáo thứ tự đề thi mỗi lượt vào phòng. Chuyển tab trong giờ thi sẽ lập tức ghi nhận cảnh báo vào bảng điểm giảng viên.</p></div>
+          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>3. Giảng viên tạo đề, Phổ điểm &amp; CSV</strong><p class="muted">Đăng nhập <code>admin / admin123</code> để xem 4 KPI, biểu đồ phổ điểm, tạo Đề thi mới, thêm câu hỏi ngân hàng và <strong>Xuất CSV Bảng điểm Excel</strong>.</p></div>
+          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:14px; background:#f8fafc;"><strong>4. Tương thích SQL Server (SSMS)</strong><p class="muted">Chạy ngay trong 10 giây bằng SQLite (`npm install && npm start`), kèm sẵn file <code>database/schema_sqlserver.sql</code>, <code>schema_mysql.sql</code> và <code>.env.example</code>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: QUẢN TRỊ GIẢNG VIÊN -->
     <section id="view-admin" class="view">
       <div id="adm-login" class="card" style="max-width:420px; margin:20px auto;">
         <h2 style="margin-top:0;">Đăng nhập Giảng viên</h2>
@@ -107,10 +129,14 @@
         </div>
         <div class="adm-grid">
           <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
               <h3 style="margin:0;">Bảng điểm &amp; Giám sát thi</h3>
-              <button id="adm-logout" class="btn btn-secondary btn-sm" type="button">Đăng xuất</button>
+              <div style="display:flex; gap:6px;">
+                <button id="btn-exp-grades" class="btn btn-primary btn-sm" type="button">⬇ Xuất CSV Điểm</button>
+                <button id="adm-logout" class="btn btn-secondary btn-sm" type="button">Đăng xuất</button>
+              </div>
             </div>
+            <canvas id="score-chart" width="540" height="150" style="width:100%; height:auto; margin-bottom:12px; border:1px solid #f1f5f9; border-radius:8px;"></canvas>
             <div style="overflow-x:auto;">
               <table class="tbl">
                 <thead><tr><th>Thí sinh</th><th>Đề thi</th><th>Đúng</th><th>Điểm</th><th>Cảnh báo tab</th><th>Kết quả</th></tr></thead>
@@ -141,7 +167,7 @@
   </main>
 
   <div id="toast" class="toast"></div>
-  <script src="demo-api.js"></script>
-  <script src="app.js"></script>
+  <script src="demo-api.js?v=20261217v2"></script>
+  <script src="app.js?v=20261217v2"></script>
 </body>
 </html>
