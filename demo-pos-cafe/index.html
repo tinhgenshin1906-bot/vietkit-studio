@@ -3,136 +3,343 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Demo — Phần Mềm POS Quán Cafe &amp; Trà Sữa + VietQR | VietKit Studio</title>
+  <title>VietBrew POS v2.0 — Phần Mềm Thu Ngân Quán Cafe &amp; Trà Sữa Full-Stack</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .demo-bar { background: #1c1917; color: #fef3c7; padding: 8px 16px; font-size: 0.83rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .demo-bar a { background: #d97706; color: #fff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.8rem; }
+    .demo-bar { background: #1c1917; color: #fef3c7; padding: 8px 16px; font-size: 0.81rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #44403c; }
+    .demo-bar a { background: #d97706; color: #fff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.78rem; }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span><strong>LIVE DEMO:</strong> Phần mềm POS Quản Lý Quán Cafe &amp; Trà Sữa (Node.js + SQLite + VietQR) — Tài khoản: <code>admin / admin123</code></span>
+    <span><strong>LIVE DEMO v2.0:</strong> VietBrew POS Cafe &amp; Trà Sữa (Size/Đường/Đá/Topping • Mở/Chốt ca • Gộp/Chuyển bàn • Hội viên • OAuth Google/FB • Bill K80 VietQR • SQL Server/MySQL/SQLite)</span>
     <div style="display:flex; gap:8px;">
-      <a href="../index.html?buy=CODE-POS-CAFE">Mua Full Source Code (299.000đ)</a>
+      <a href="../index.html?buy=CODE-POS-CAFE">Mua Full Source Code v2.0 (299.000đ)</a>
       <a href="../index.html" style="background:#44403c;">Về VietKit Studio</a>
     </div>
   </div>
-
-  <div id="login-view" class="login-wrap" style="min-height: calc(100vh - 44px);">
-    <div class="login-box">
-      <div class="brand-row">
-        <span class="brand-icon">CF</span>
-        <div>
-          <h1>POS Cafe &amp; Trà Sữa Pro</h1>
-          <p>Trải nghiệm trực tiếp • VietKit Studio</p>
-        </div>
+  <header class="top-bar">
+    <div class="brand">
+      <span class="b-icon">VB</span>
+      <div>
+        <strong>VietBrew POS v2.0</strong>
+        <small>Thu ngân Cafe &amp; Trà Sữa • Size/Topping • Ca làm việc • Bill K80 VietQR</small>
       </div>
-      <form id="login-form">
-        <div class="field"><label>Tài khoản</label><input id="l-user" value="admin" required /></div>
-        <div class="field"><label>Mật khẩu</label><input id="l-pass" type="password" value="admin123" required /></div>
-        <div id="l-err" class="err-box" style="display:none;"></div>
-        <button class="btn btn-primary btn-full" type="submit">Vào trải nghiệm POS ngay</button>
-      </form>
-      <div class="creds">Admin: <code>admin / admin123</code> • Thu ngân: <code>thungan / 123456</code></div>
     </div>
-  </div>
+    <div class="nav-row" id="pos-nav" style="display:none;">
+      <button class="shift-pill" id="btn-shift-modal" type="button">● Ca đang mở</button>
+      <button class="nav-btn active" data-view="pos" type="button">Màn hình POS</button>
+      <button class="nav-btn" data-view="reports" type="button">Báo cáo &amp; Biểu đồ</button>
+      <button class="nav-btn" data-view="menu" type="button">Thực đơn &amp; Hội viên</button>
+      <button class="nav-btn nav-guide" data-view="guide" type="button">Hướng dẫn sử dụng</button>
+      <button class="nav-btn" id="btn-switch-auth" type="button">Đăng xuất (<span id="staff-lbl">Admin</span>)</button>
+    </div>
+  </header>
 
-  <div id="pos-app" style="display:none;">
-    <header class="pos-header">
-      <div class="brand-row">
-        <span class="brand-icon">CF</span>
-        <div>
-          <strong id="shop-name">Cà Phê Góc Phố Studio</strong>
-          <small id="cashier-label">Thu ngân</small>
+  <main class="wrap">
+    <!-- ==================== AUTH SCREEN (LOGIN / REGISTER / OAUTH / OTP) ==================== -->
+    <section id="auth-screen" style="max-width:460px; margin:28px auto;">
+      <div class="card">
+        <h2 style="margin:0 0 4px;">Đăng Nhập Hệ Thống VietBrew POS v2.0</h2>
+        <p class="muted" style="margin:0 0 12px;">Hỗ trợ phân quyền Quản lý / Thu ngân, Google &amp; Facebook OAuth 2.0 và khôi phục mật khẩu OTP.</p>
+        <div class="chips" style="margin-bottom:12px;" id="auth-tabs">
+          <button class="chip active" data-atab="login" type="button">Đăng nhập</button>
+          <button class="chip" data-atab="register" type="button">Đăng ký nhân viên</button>
+          <button class="chip" data-atab="forgot" type="button">Quên mật khẩu</button>
+        </div>
+
+        <div id="atab-login" class="apane">
+          <div class="oauth-grid">
+            <button class="oauth-btn" id="pos-oauth-g" type="button"><strong style="color:#ea4335;">G</strong> Google</button>
+            <button class="oauth-btn oauth-fb" id="pos-oauth-fb" type="button"><strong>f</strong> Facebook</button>
+          </div>
+          <form id="pos-login-form">
+            <div class="field"><label>Tài khoản / Email *</label><input id="pl-user" value="admin" required /></div>
+            <div class="field"><label>Mật khẩu *</label><input id="pl-pass" type="password" value="admin123" required /></div>
+            <button class="btn btn-primary btn-full" type="submit">Đăng nhập vào POS</button>
+          </form>
+          <div style="margin-top:10px; padding:9px; background:#fafaf9; border-radius:8px; font-size:0.78rem; color:#57534e;">
+            <strong>Mẫu test:</strong> Admin <code>admin / admin123</code> • Thu ngân <code>thungan / 123456</code> • Hoặc bấm Google/Facebook!
+          </div>
+        </div>
+
+        <div id="atab-register" class="apane" style="display:none;">
+          <form id="pos-reg-form">
+            <div class="field"><label>Họ tên nhân viên *</label><input id="pr-name" placeholder="Lê Minh Anh" required /></div>
+            <div class="field"><label>Email công việc *</label><input id="pr-email" type="email" placeholder="anh.pos@vietbrew.vn" required /></div>
+            <div class="row-2">
+              <div class="field"><label>Vai trò</label><select id="pr-role"><option value="cashier">Thu ngân</option><option value="admin">Quản lý</option></select></div>
+              <div class="field"><label>Mật khẩu (>=6 ký tự) *</label><input id="pr-pass" type="password" minlength="6" required /></div>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">Tạo tài khoản nhân viên</button>
+          </form>
+        </div>
+
+        <div id="atab-forgot" class="apane" style="display:none;">
+          <form id="pos-fg-req">
+            <div class="field"><label>Email nhân viên *</label><input id="pf-email" type="email" value="thungan@vietbrew.vn" required /></div>
+            <button class="btn btn-primary btn-full" type="submit">Gửi mã OTP 6 số</button>
+          </form>
+          <div id="pf-step2" style="display:none; margin-top:12px;">
+            <div id="pf-otp-info" style="background:#fef3c7; padding:9px; border-radius:8px; font-size:0.8rem; margin-bottom:8px;"></div>
+            <form id="pos-fg-reset">
+              <div class="row-2">
+                <div class="field"><label>Mã OTP *</label><input id="pf-otp" required /></div>
+                <div class="field"><label>Mật khẩu mới *</label><input id="pf-newpw" type="password" minlength="6" required /></div>
+              </div>
+              <button class="btn btn-teal btn-full" type="submit">Đặt lại mật khẩu</button>
+            </form>
+          </div>
         </div>
       </div>
-      <div class="header-tabs">
-        <button class="htab active" data-view="sell" type="button">Bán hàng (POS)</button>
-        <button class="htab" data-view="report" type="button">Doanh thu &amp; Thực đơn</button>
-        <button id="logout-btn" class="btn btn-outline btn-sm" type="button">Đăng xuất</button>
-      </div>
-    </header>
+    </section>
 
-    <main id="view-sell" class="pos-grid">
-      <section class="panel">
-        <div class="panel-head"><h3>Sơ đồ bàn (<span id="occ-count">0</span> đang phục vụ)</h3></div>
-        <div id="tables-grid" class="tables-grid"></div>
+    <!-- ==================== APP SHELL ==================== -->
+    <div id="pos-shell" style="display:none;">
+      <!-- VIEW 1: POS 3 CỘT -->
+      <section id="view-pos" class="view active">
+        <div class="pos-grid">
+          <!-- Cột 1: Sơ đồ 10 bàn -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="margin:0; font-size:0.96rem;">Sơ Đồ Bàn (<span id="open-tbl-cnt">0</span> đang ngồi)</h3>
+              <button class="btn btn-outline btn-sm" id="btn-refresh" type="button">↻</button>
+            </div>
+            <div class="chips" style="margin-top:8px;" id="area-chips"></div>
+            <div id="tables-grid" class="table-grid"></div>
+          </div>
+
+          <!-- Cột 2: Thực đơn có ảnh + tìm kiếm -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center;">
+              <div class="chips" id="cat-chips"></div>
+              <input id="menu-search" placeholder="Tìm nhanh đồ uống, bánh..." style="padding:6px 10px; border:1px solid #d6d3d1; border-radius:8px; font-family:inherit; font-size:0.83rem; min-width:170px;" />
+            </div>
+            <div id="menu-grid" class="menu-grid"></div>
+          </div>
+
+          <!-- Cột 3: Phiếu tạm tính + Chuyển/Gộp bàn + Hội viên + Thanh toán -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; border-bottom:1px solid var(--border); padding-bottom:8px;">
+              <div>
+                <strong id="cur-tbl-title">Chọn bàn</strong>
+                <div class="muted" id="cur-order-code">Chưa có đơn đang mở</div>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-outline btn-sm" id="btn-move-merge" type="button" title="Chuyển hoặc Gộp bàn">Chuyển/Gộp</button>
+                <button class="btn btn-outline btn-sm" id="btn-bar-ticket" type="button" title="In phiếu pha chế Bar/Bếp">Phiếu Bar</button>
+              </div>
+            </div>
+
+            <div id="order-items-box" style="min-height:170px; max-height:290px; overflow-y:auto; margin:8px 0;"></div>
+
+            <!-- Hội viên tích điểm -->
+            <div style="background:#fafaf9; border:1px solid var(--border); border-radius:9px; padding:8px; margin-bottom:10px;">
+              <div style="display:flex; gap:5px;">
+                <input id="mem-phone" placeholder="SĐT hội viên (VD: 0901234567)" style="flex:1; padding:6px 8px; border:1px solid #d6d3d1; border-radius:7px; font-size:0.8rem;" />
+                <button class="btn btn-secondary btn-sm" id="btn-find-mem" type="button">Tra điểm</button>
+              </div>
+              <div id="mem-info" class="muted" style="margin-top:4px; font-size:0.76rem;">Tích 1 điểm / 10.000đ • Đổi 10 điểm = giảm 10.000đ</div>
+            </div>
+
+            <div class="row-2" style="margin-bottom:8px;">
+              <div class="field" style="margin:0;"><label>Giảm giá (VNĐ)</label><input id="pay-disc" type="number" step="5000" value="0" /></div>
+              <div class="field" style="margin:0;">
+                <label>Thanh toán</label>
+                <select id="pay-method"><option value="vietqr">VietQR Napas 247</option><option value="cash">Tiền mặt (Tính thối)</option></select>
+              </div>
+            </div>
+            <div id="cash-calc-box" style="display:none; background:#ecfdf5; padding:8px; border-radius:8px; margin-bottom:8px; font-size:0.82rem;">
+              <div class="row-2">
+                <div><label style="font-size:0.74rem; font-weight:700;">Khách đưa:</label><input id="cash-given" type="number" step="10000" value="200000" style="width:100%; padding:5px 7px; border:1px solid #a7f3d0; border-radius:6px;" /></div>
+                <div><label style="font-size:0.74rem; font-weight:700;">Tiền thối lại:</label><strong id="cash-change" style="display:block; margin-top:5px; color:#047857; font-size:0.98rem;">0đ</strong></div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:1.05rem; font-weight:800; padding:8px 0; border-top:1px solid var(--border);">
+              <span>KHÁCH PHẢI TRẢ:</span>
+              <span id="order-grand" style="color:var(--amber);">0đ</span>
+            </div>
+            <button class="btn btn-primary btn-full" id="btn-pay-order" type="button">Thanh Toán &amp; In Bill K80 VietQR</button>
+          </div>
+        </div>
       </section>
 
-      <section class="panel">
-        <div class="panel-head">
-          <h3>Thực đơn gọi món</h3>
-          <input id="menu-search" class="search-inp" type="search" placeholder="Tìm món..." />
+      <!-- VIEW 2: BÁO CÁO, BIỂU ĐỒ & LỊCH SỬ CHỐT CA -->
+      <section id="view-reports" class="view">
+        <div class="kpi-row">
+          <div class="kpi"><span class="muted">Doanh thu ca hiện tại</span><strong id="rk-tot">0đ</strong></div>
+          <div class="kpi" style="border-top-color:#0f766e;"><span class="muted">Thu qua VietQR</span><strong id="rk-qr">0đ</strong></div>
+          <div class="kpi" style="border-top-color:#16a34a;"><span class="muted">Thu Tiền mặt</span><strong id="rk-cash">0đ</strong></div>
+          <div class="kpi" style="border-top-color:#4f46e5;"><span class="muted">Tiền mặt dự kiến trong két</span><strong id="rk-drawer">0đ</strong></div>
         </div>
-        <div id="cat-pills" class="cat-pills"></div>
-        <div id="products-grid" class="products-grid"></div>
-      </section>
 
-      <aside class="panel bill-panel">
-        <div class="panel-head">
-          <h3 id="bill-table-title">Chọn bàn để gọi món</h3>
-          <button id="move-table-btn" class="btn btn-soft btn-sm" type="button" style="display:none;">Chuyển bàn</button>
-        </div>
-        <div id="bill-items" class="bill-items"><p class="muted">Hãy chọn 1 bàn bên trái rồi bấm chọn món ở giữa.</p></div>
-        <div class="bill-footer">
-          <div class="bill-row"><span>Tạm tính:</span><strong id="bill-sub">0đ</strong></div>
-          <div class="bill-row">
-            <span>Giảm giá (đ):</span>
-            <input id="bill-discount" type="number" min="0" step="5000" value="0" style="width:110px; text-align:right;" />
+        <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:14px; margin-bottom:14px;">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <h3 style="margin:0;">Top Món Bán Chạy (Doanh thu VNĐ)</h3>
+              <button class="btn btn-teal btn-sm" id="btn-export-pos-csv" type="button">⬇ Xuất CSV Hóa đơn</button>
+            </div>
+            <canvas id="pos-top-chart" width="600" height="230" style="width:100%; height:auto;"></canvas>
           </div>
-          <div class="bill-row bill-total"><span>THÀNH TIỀN:</span><strong id="bill-total">0đ</strong></div>
-          <div class="pay-methods">
-            <label><input type="radio" name="pay_method" value="vietqr" checked /> VietQR</label>
-            <label><input type="radio" name="pay_method" value="cash" /> Tiền mặt</label>
-          </div>
-          <button id="pay-btn" class="btn btn-primary btn-full" type="button" disabled>Thanh toán &amp; Xuất Bill VietQR</button>
-        </div>
-      </aside>
-    </main>
-
-    <main id="view-report" class="report-wrap" style="display:none;">
-      <div class="kpi-row">
-        <div class="kpi"><span class="muted">Tổng doanh thu đã thu</span><strong id="st-rev">0đ</strong></div>
-        <div class="kpi kpi-teal"><span class="muted">Thu qua VietQR</span><strong id="st-qr">0đ</strong></div>
-        <div class="kpi kpi-amber"><span class="muted">Thu tiền mặt</span><strong id="st-cash">0đ</strong></div>
-        <div class="kpi"><span class="muted">Đơn đã thu / Đang mở</span><strong id="st-cnt">0 / 0</strong></div>
-      </div>
-      <div class="report-grid">
-        <div class="panel">
-          <h3>Lịch sử hóa đơn gần nhất</h3>
-          <div style="overflow-x:auto;">
+          <div class="card">
+            <h3 style="margin-top:0;">Lịch Sử Mở / Chốt Ca Thu Ngân</h3>
             <table class="tbl">
-              <thead><tr><th>Mã đơn</th><th>Bàn</th><th>Phương thức</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
-              <tbody id="orders-tbody"></tbody>
+              <thead><tr><th>Nhân viên</th><th class="num">Quỹ đầu</th><th class="num">Chênh lệch</th><th>TT</th></tr></thead>
+              <tbody id="shifts-body"></tbody>
             </table>
           </div>
         </div>
-        <div class="panel">
-          <h3>Thêm món mới vào thực đơn</h3>
-          <form id="add-prod-form">
-            <div class="field"><label>Danh mục</label><select id="new-prod-cat" required></select></div>
-            <div class="field"><label>Tên món</label><input id="new-prod-name" required placeholder="VD: Trà sữa Matcha" /></div>
-            <div class="field"><label>Giá bán (VNĐ)</label><input id="new-prod-price" type="number" step="1000" value="45000" required /></div>
-            <button class="btn btn-primary btn-full" type="submit">+ Thêm món vào menu</button>
-          </form>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Lịch Sử Hóa Đơn Đã Thanh Toán</h3>
+          <table class="tbl">
+            <thead><tr><th>Mã Bill</th><th>Bàn</th><th>Hội viên</th><th>HTTT</th><th class="num">Giảm giá</th><th class="num">Tổng thu</th><th>Thời gian</th></tr></thead>
+            <tbody id="recent-orders-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 3: QUẢN LÝ THỰC ĐƠN & HỘI VIÊN -->
+      <section id="view-menu" class="view">
+        <div style="display:grid; grid-template-columns:1.3fr 0.7fr; gap:14px;">
+          <div class="card">
+            <h3 style="margin-top:0;">Danh Sách Thực Đơn (Bật/Tắt Hết món)</h3>
+            <table class="tbl">
+              <thead><tr><th>Món</th><th>Danh mục</th><th class="num">Giá gốc</th><th>Trạng thái</th><th></th></tr></thead>
+              <tbody id="adm-menu-body"></tbody>
+            </table>
+          </div>
+          <div style="display:grid; gap:14px; align-content:start;">
+            <div class="card">
+              <h3 style="margin-top:0;">Thêm Món Mới Vào Thực Đơn</h3>
+              <form id="add-prod-form">
+                <div class="field"><label>Tên đồ uống / bánh *</label><input id="np-name" required /></div>
+                <div class="row-2">
+                  <div class="field"><label>Danh mục</label><select id="np-cat"></select></div>
+                  <div class="field"><label>Giá bán (VNĐ) *</label><input id="np-price" type="number" step="1000" value="42000" required /></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label>Ảnh minh họa</label><select id="np-img"><option value="coffee">Cà phê</option><option value="milktea">Trà sữa</option><option value="peachtea">Trà trái cây</option><option value="matcha">Matcha</option><option value="croissant">Bánh ngọt</option></select></div>
+                  <div class="field"><label>Tùy chọn Size/Topping?</label><select id="np-opt"><option value="1">Có (Đồ uống)</option><option value="0">Không (Bánh)</option></select></div>
+                </div>
+                <button class="btn btn-primary btn-full" type="submit">+ Thêm món</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Đăng Ký Hội Viên Tích Điểm</h3>
+              <form id="add-mem-form">
+                <div class="row-2">
+                  <div class="field"><label>SĐT *</label><input id="nm-phone" placeholder="09xxxxxxxx" required /></div>
+                  <div class="field"><label>Họ tên *</label><input id="nm-name" placeholder="Nguyễn Thị Lan" required /></div>
+                </div>
+                <button class="btn btn-teal btn-full" type="submit">+ Tạo thẻ hội viên</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: HƯỚNG DẪN SỬ DỤNG -->
+      <section id="view-guide" class="view">
+        <div class="card">
+          <h2 style="margin-top:0;">Hướng Dẫn Sử Dụng &amp; Luồng Vận Hành VietBrew POS v2.0</h2>
+          <div class="flow-grid">
+            <div class="flow-step"><strong>1. Mở ca &amp; Xác thực nhân viên</strong><p class="muted">Đăng nhập bằng tài khoản cục bộ, đăng ký mới, Quên MK (OTP) hoặc <strong>Google / Facebook OAuth 2.0</strong>. Bấm nút <em>Ca đang mở</em> trên góc phải để nhập quỹ đầu ca và đối soát chốt ca cuối ngày.</p></div>
+            <div class="flow-step"><strong>2. Gọi món kèm Size / Đường / Đá / Topping</strong><p class="muted">Chọn bàn bên trái → bấm vào đồ uống để mở hộp thoại tùy chọn <strong>Size S/M/L</strong>, mức đường, mức đá, nhiều loại <strong>Topping</strong> và ghi chú pha chế — giá tự động cộng chuẩn xác.</p></div>
+            <div class="flow-step"><strong>3. Phiếu Bar, Chuyển/Gộp bàn &amp; Hội viên</strong><p class="muted">Bấm <em>Phiếu Bar</em> để in đơn pha chế; bấm <em>Chuyển/Gộp</em> để đổi bàn trống hoặc gộp 2 bàn đang ngồi; nhập SĐT <code>0901234567</code> để tích/đổi điểm.</p></div>
+            <div class="flow-step"><strong>4. Thanh toán K80 &amp; Cài SQL Server</strong><p class="muted">Hỗ trợ Tiền mặt (tự tính tiền thối) và <strong>VietQR Napas 247</strong> trên Bill K80. Kèm sẵn <code>database/schema_sqlserver.sql</code> (SSMS), <code>schema_mysql.sql</code> và <code>.env.example</code>.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL 1: CHỌN SIZE / ĐƯỜNG / ĐÁ / TOPPING -->
+  <div id="opt-modal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="om-title">Tùy chỉnh đồ uống</h3><button class="btn btn-secondary btn-sm" data-close="opt-modal" type="button">Đóng</button></div>
+      <div id="om-drink-opts">
+        <label style="font-size:0.8rem; font-weight:700;">Kích cỡ (Size):</label>
+        <div class="opt-group" id="om-sizes">
+          <button class="opt-pill" data-sz="S" data-ex="0" type="button">Size S (+0đ)</button>
+          <button class="opt-pill active" data-sz="M (+5k)" data-ex="5000" type="button">Size M (+5.000đ)</button>
+          <button class="opt-pill" data-sz="L (+10k)" data-ex="10000" type="button">Size L (+10.000đ)</button>
+        </div>
+        <label style="font-size:0.8rem; font-weight:700;">Mức đường:</label>
+        <div class="opt-group" id="om-sugars">
+          <button class="opt-pill" data-sg="0% đường" type="button">0%</button>
+          <button class="opt-pill" data-sg="30% đường" type="button">30%</button>
+          <button class="opt-pill" data-sg="50% đường" type="button">50%</button>
+          <button class="opt-pill active" data-sg="70% đường" type="button">70%</button>
+          <button class="opt-pill" data-sg="100% đường" type="button">100%</button>
+        </div>
+        <label style="font-size:0.8rem; font-weight:700;">Mức đá:</label>
+        <div class="opt-group" id="om-ices">
+          <button class="opt-pill" data-ic="Không đá" type="button">Không đá</button>
+          <button class="opt-pill active" data-ic="Ít đá" type="button">Ít đá</button>
+          <button class="opt-pill" data-ic="Đá vừa" type="button">Đá vừa</button>
+          <button class="opt-pill" data-ic="Đá riêng" type="button">Đá riêng</button>
+        </div>
+        <label style="font-size:0.8rem; font-weight:700;">Thêm Topping (chọn nhiều):</label>
+        <div class="opt-group" id="om-tops">
+          <button class="opt-pill" data-top="Trân châu đen (+7k)" data-ex="7000" type="button">Trân châu đen (+7k)</button>
+          <button class="opt-pill" data-top="Kem cheese (+10k)" data-ex="10000" type="button">Kem cheese (+10k)</button>
+          <button class="opt-pill" data-top="Pudding trứng (+8k)" data-ex="8000" type="button">Pudding trứng (+8k)</button>
+          <button class="opt-pill" data-top="Thạch dừa (+6k)" data-ex="6000" type="button">Thạch dừa (+6k)</button>
+          <button class="opt-pill" data-top="Shot Espresso (+10k)" data-ex="10000" type="button">Shot Espresso (+10k)</button>
         </div>
       </div>
-    </main>
-  </div>
-
-  <div id="modal-bg" class="modal-bg">
-    <div class="modal-card">
-      <button id="modal-x" class="modal-x" type="button">×</button>
-      <div id="modal-body"></div>
+      <div class="field"><label>Ghi chú pha chế</label><input id="om-note" placeholder="VD: Ít ngọt, mang đi, hâm nóng..." /></div>
+      <button class="btn btn-primary btn-full" id="om-confirm" type="button">Thêm vào phiếu bàn — <span id="om-price">0đ</span></button>
     </div>
   </div>
-  <div id="toast" class="toast"></div>
 
-  <script src="demo-api.js"></script>
-  <script src="app.js"></script>
+  <!-- MODAL 2: CHUYỂN BÀN / GỘP BÀN -->
+  <div id="table-op-modal" class="modal-bg">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head"><h3>Chuyển Bàn Hoặc Gộp Bàn</h3><button class="btn btn-secondary btn-sm" data-close="table-op-modal" type="button">Đóng</button></div>
+      <div class="field"><label>Chọn bàn đích *</label><select id="top-target"></select></div>
+      <p class="muted" style="margin-top:0;">• Chọn <strong>bàn trống</strong> để Chuyển bàn.<br/>• Chọn <strong>bàn đang có khách</strong> để Gộp toàn bộ món sang 1 hóa đơn chung.</p>
+      <button class="btn btn-primary btn-full" id="top-confirm" type="button">Thực hiện ngay</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: MỞ CA / CHỐT CA THU NGÂN -->
+  <div id="shift-modal" class="modal-bg">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head"><h3>Quản Lý Ca Thu Ngân &amp; Đối Soát Két</h3><button class="btn btn-secondary btn-sm" data-close="shift-modal" type="button">Đóng</button></div>
+      <div id="shift-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: BILL K80 VIETQR / PHIẾU PHA CHẾ BAR -->
+  <div id="bill-modal" class="modal-bg">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-head no-print"><h3 id="bill-title">Hóa Đơn K80 VietQR</h3><button class="btn btn-secondary btn-sm" data-close="bill-modal" type="button">Đóng</button></div>
+      <div id="bill-paper" class="k80-paper"></div>
+      <div style="margin-top:12px; display:flex; gap:8px;" class="no-print">
+        <button class="btn btn-primary" style="flex:1;" onclick="window.print()" type="button">In Phiếu / Lưu PDF</button>
+        <button class="btn btn-secondary" data-close="bill-modal" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: OAUTH SANDBOX -->
+  <div id="pos-oauth-modal" class="modal-bg">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head"><h3 id="poa-title">Đăng nhập OAuth 2.0</h3><button class="btn btn-secondary btn-sm" data-close="pos-oauth-modal" type="button">Hủy</button></div>
+      <p class="muted" style="margin-top:0;">Chọn tài khoản nhân viên để đăng nhập 1 chạm (hỗ trợ OAuth thật qua <code>.env</code>):</p>
+      <div id="poa-list" style="display:grid; gap:8px;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="assets/drinks.js"></script>
+  <script src="demo-api.js?v=20261210"></script>
+  <script src="app.js?v=20261210"></script>
 </body>
 </html>

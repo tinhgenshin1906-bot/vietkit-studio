@@ -83,16 +83,16 @@ window.VIETKIT_CONFIG = {
       id: "CODE-POS-CAFE",
       code: "CDCF",
       category: "code",
-      badge: "Đang mở bán • Có Live Demo",
-      title: "Full Source Code Phần Mềm POS Quản Lý Quán Cafe & Trà Sữa",
-      summary: "Giao diện thu ngân 3 cột (Sơ đồ 10 bàn, thực đơn phân loại, phiếu gọi món), hỗ trợ chuyển bàn, giảm giá, In Bill K80 tích hợp VietQR & thống kê doanh thu ca.",
+      badge: "Bản v2.0 • OAuth Google/FB + SQL Server",
+      title: "Full Source Code Phần Mềm POS Quản Lý Quán Cafe & Trà Sữa v2.0",
+      summary: "Giao diện POS 3 cột có ảnh đồ uống, chọn Size/Đường/Đá/Topping, Mở–Chốt ca đối soát két, Chuyển/Gộp bàn, Hội viên tích điểm, OAuth Google/FB, Bill K80 VietQR & Hướng dẫn trong app.",
       price: 299000,
       comparePrice: 399000,
       demoUrl: "demo-pos-cafe/index.html",
       deliverables: [
-        "Full Source Code Node.js + Express + SQLite chạy ngay 2 lệnh (0 lỗi node-gyp)",
-        "Phân quyền Admin / Thu ngân, chuyển bàn, báo cáo tách Tiền mặt & VietQR",
-        "Kèm Báo cáo đồ án Word (.docx), script MySQL & hỗ trợ cài qua Email"
+        "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
+        "Đủ Flow: Auth/OAuth Google & FB, Size/Topping, Mở-Chốt ca, Gộp bàn, Biểu đồ & CSV",
+        "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, Test Case & Hướng dẫn chi tiết"
       ],
       status: "available"
     },
@@ -100,16 +100,16 @@ window.VIETKIT_CONFIG = {
       id: "CODE-ECOMMERCE",
       code: "CDEC",
       category: "code",
-      badge: "Đang mở bán • Có Live Demo",
-      title: "Full Source Code Website Bán Hàng Công Nghệ + Voucher & VietQR",
-      summary: "Website E-Commerce Full-Stack hoàn chỉnh: lọc danh mục, sắp xếp giá, giỏ hàng, kiểm tra mã giảm giá (GIAM10, GIAM50K), tự trừ tồn kho, VietQR/COD & trang quản trị Admin.",
+      badge: "Bản v2.0 • OAuth Google/FB + SQL Server",
+      title: "Full Source Code Website Bán Hàng Công Nghệ Pro v2.0 + OAuth & VietQR",
+      summary: "E-Commerce Full-Stack đủ flow: Đăng ký/Đăng nhập Google & Facebook, Quên MK OTP, Chi tiết sản phẩm + Biến thể + Đánh giá sao, Wishlist, Voucher, Hủy đơn hoàn kho, Admin CRUD & Biểu đồ.",
       price: 349000,
       comparePrice: 449000,
       demoUrl: "demo-ban-hang/index.html",
       deliverables: [
-        "Full Source Code Node.js + Express + SQLite chạy ngay 2 lệnh (0 lỗi node-gyp)",
-        "Hệ thống mã giảm giá Voucher, chống mua vượt tồn kho & quản lý 5 trạng thái đơn",
-        "Kèm Báo cáo đồ án Word (.docx), script MySQL & hỗ trợ cài qua Email"
+        "Full Source Code v2.0 chạy 2 lệnh (SQLite) + script SQL Server (SSMS) & MySQL",
+        "Đủ Flow: OAuth Google/FB, OTP, Hồ sơ/Wishlist/Đánh giá, Admin 5 phân hệ & xuất CSV",
+        "Báo cáo đồ án Word v2.0 (.docx) kèm ảnh thực tế, Test Case & Hướng dẫn trong app"
       ],
       status: "available"
     },

@@ -3,98 +3,332 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Demo — Website Bán Hàng Công Nghệ + Voucher &amp; VietQR | VietKit Studio</title>
+  <title>TechShop Pro v2.0 — Thương Mại Điện Tử Công Nghệ Full-Stack</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .demo-bar { background: #1e1b4b; color: #e0e7ff; padding: 8px 16px; font-size: 0.83rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .demo-bar a { background: #4f46e5; color: #fff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.8rem; }
+    .demo-bar { background: #1e1b4b; color: #e0e7ff; padding: 8px 16px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #312e81; }
+    .demo-bar a { background: #4f46e5; color: #fff; padding: 5px 12px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 0.79rem; }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span><strong>LIVE DEMO:</strong> Website Bán Hàng E-Commerce TechShop Pro (Node.js + SQLite + Voucher + VietQR) — Admin: <code>admin / admin123</code></span>
+    <span><strong>LIVE DEMO v2.0:</strong> TechShop E-Commerce Full-Stack (OAuth Google/Facebook • OTP • Biến thể • Đánh giá • Biểu đồ Admin • SQL Server/MySQL/SQLite) — Admin: <code>admin/admin123</code> | Khách: <code>khach@techshop.vn/123456</code></span>
     <div style="display:flex; gap:8px;">
-      <a href="../index.html?buy=CODE-ECOMMERCE">Mua Full Source Code (349.000đ)</a>
+      <a href="../index.html?buy=CODE-ECOMMERCE">Mua Full Source Code v2.0 (349.000đ)</a>
       <a href="../index.html" style="background:#334155;">Về VietKit Studio</a>
     </div>
   </div>
-
   <header class="shop-header">
     <div class="container head-bar">
-      <div class="brand">
+      <div class="brand" id="brand-home">
         <span class="brand-dot">TS</span>
         <div>
-          <strong>TechShop Pro</strong>
-          <small>Gear Công Nghệ Chính Hãng • Freeship từ 800k</small>
+          <strong>TechShop Pro v2.0</strong>
+          <small>Gear Công Nghệ Chính Hãng • Freeship từ 800k • VietQR 24/7</small>
         </div>
       </div>
-      <div class="head-actions">
+
+      <nav class="head-nav">
         <button class="tab-btn active" data-view="store" type="button">Cửa hàng</button>
-        <button class="tab-btn" data-view="admin" type="button">Quản trị (Admin)</button>
-        <button id="open-cart-btn" class="btn btn-primary btn-sm" type="button">Giỏ hàng (<span id="cart-count">0</span>)</button>
-      </div>
+        <button class="tab-btn" data-view="lookup" type="button">Tra cứu đơn</button>
+        <button class="tab-btn tab-guide" data-view="guide" type="button">Hướng dẫn sử dụng</button>
+        <button class="tab-btn" data-view="admin" type="button">Quản trị Admin</button>
+        <button class="cart-pill" id="open-cart-btn" type="button">🛒 Giỏ hàng (<span id="cart-cnt">0</span>)</button>
+        <button class="tab-btn" id="open-auth-btn" type="button">Đăng nhập / Đăng ký</button>
+        <button class="user-pill" id="open-account-btn" style="display:none;" type="button">
+          <span class="avatar-badge" id="nav-avatar">U</span>
+          <span id="nav-username">Tài khoản</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="container page-body">
+  <main class="container">
+    <!-- ==================== VIEW 1: CỬA HÀNG ==================== -->
     <section id="view-store" class="view active">
-      <div class="voucher-strip">
-        <span><strong>Mã ưu đãi (bấm để chọn):</strong></span>
-        <span class="v-chip" data-copy-v="GIAM10">GIAM10 (Giảm 10% đơn ≥ 500k)</span>
-        <span class="v-chip" data-copy-v="GIAM50K">GIAM50K (Giảm 50k đơn ≥ 300k)</span>
-        <span class="v-chip" data-copy-v="FREESHIP">FREESHIP (Giảm 30k ship)</span>
+      <div class="hero-banner">
+        <div>
+          <span class="hero-badge">FLASH SALE CÔNG NGHỆ • GIẢM ĐẾN 25%</span>
+          <h1>Thiết Bị Lập Trình, Gaming &amp; Setup Bàn Làm Việc Chuẩn Studio</h1>
+          <p>Trải nghiệm trọn vẹn quy trình mua sắm thương mại điện tử: Đăng nhập Thường / Google / Facebook, chọn biến thể sản phẩm, đánh giá sao, áp mã Voucher và thanh toán VietQR tự động.</p>
+          <div class="hero-actions">
+            <button class="btn" style="background:#fbbf24; color:#0f172a;" id="hero-explore" type="button">Khám phá sản phẩm hot</button>
+            <button class="btn" style="background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.35);" data-jump-view="guide" type="button">Xem Hướng dẫn luồng sử dụng</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>10+</strong><span>Sản phẩm &amp; Biến thể</span></div>
+          <div class="hero-stat"><strong>4 Mã</strong><span>Voucher đang mở</span></div>
+          <div class="hero-stat"><strong>OAuth 2.0</strong><span>Google &amp; Facebook</span></div>
+          <div class="hero-stat"><strong>3 DB</strong><span>SQLite / MySQL / SQL Server</span></div>
+        </div>
       </div>
-      <div class="filter-row">
-        <div id="cat-bar" class="cat-bar"></div>
-        <div class="search-sort">
-          <input id="search-input" class="input" type="search" placeholder="Tìm bàn phím, chuột, tai nghe..." />
-          <select id="sort-select" class="input" style="width:auto;">
-            <option value="">Sắp xếp mặc định</option>
-            <option value="price_asc">Giá tăng dần</option>
-            <option value="price_desc">Giá giảm dần</option>
+
+      <div class="filter-bar">
+        <div id="cat-chips" class="cat-chips"></div>
+        <div class="search-group">
+          <input id="search-q" class="input" placeholder="Tìm bàn phím, chuột, màn hình..." style="min-width:220px;" />
+          <select id="sort-sel">
+            <option value="featured">Nổi bật nhất</option>
+            <option value="price-asc">Giá thấp → cao</option>
+            <option value="price-desc">Giá cao → thấp</option>
+            <option value="rating">Đánh giá cao nhất</option>
           </select>
         </div>
       </div>
-      <div id="product-grid" class="prod-grid"></div>
+
+      <div id="prod-grid" class="prod-grid"></div>
     </section>
 
+    <!-- ==================== VIEW 2: TRA CỨU ĐƠN HÀNG ==================== -->
+    <section id="view-lookup" class="view">
+      <div class="card" style="max-width:780px; margin:0 auto;">
+        <h2 style="margin-top:0;">Tra Cứu Trạng Thái Đơn Hàng (Không cần đăng nhập)</h2>
+        <p class="muted">Nhập <strong>Mã đơn hàng</strong> (VD: <code>TS-261201</code>, <code>TS-261205</code>) hoặc <strong>Số điện thoại đặt hàng</strong> (VD: <code>0912345678</code>) để xem tiến độ xử lý &amp; mã VietQR.</p>
+        <form id="lookup-form" style="display:flex; gap:10px; margin:14px 0; flex-wrap:wrap;">
+          <input id="lookup-q" class="input" style="flex:1; min-width:220px;" value="0912345678" placeholder="Nhập mã đơn TS-... hoặc SĐT..." required />
+          <button class="btn btn-primary" type="submit">Tra cứu ngay</button>
+        </form>
+        <div id="lookup-res"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: HƯỚNG DẪN SỬ DỤNG TRỰC QUAN ==================== -->
+    <section id="view-guide" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="margin:0 0 4px;">Hướng Dẫn Sử Dụng &amp; Sơ Đồ Luồng Hệ Thống (v2.0)</h2>
+            <p class="muted" style="margin:0;">Toàn bộ quy trình nghiệp vụ từ Đăng nhập/OAuth, Mua sắm, Quản lý tài khoản đến Quản trị Admin &amp; cấu hình SQL Server.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="guide-try-auth" type="button">Thử Đăng nhập Google / Facebook</button>
+            <button class="btn btn-teal btn-sm" id="guide-try-admin" type="button">Vào Dashboard Admin</button>
+          </div>
+        </div>
+
+        <div class="cat-chips" style="margin-top:16px;" id="guide-tabs">
+          <button class="chip active" data-gtab="customer" type="button">1. Luồng Khách Hàng</button>
+          <button class="chip" data-gtab="auth" type="button">2. Đăng ký / OAuth Google &amp; Facebook / Quên MK</button>
+          <button class="chip" data-gtab="admin" type="button">3. Luồng Quản Trị Admin</button>
+          <button class="chip" data-gtab="deploy" type="button">4. Cài đặt &amp; Cấu hình SQL Server / OAuth</button>
+        </div>
+
+        <div id="gtab-customer" class="guide-pane">
+          <div class="flow-grid">
+            <div class="flow-step"><div class="step-num">1</div><strong>Khám phá &amp; Lọc sản phẩm</strong><p class="muted">Lọc theo 4 danh mục, tìm kiếm theo từ khóa, sắp xếp theo giá hoặc điểm đánh giá sao. Bấm trái tim ♥ để lưu vào Wishlist.</p></div>
+            <div class="flow-step"><div class="step-num">2</div><strong>Chi tiết, Biến thể &amp; Đánh giá</strong><p class="muted">Bấm vào sản phẩm để chọn màu sắc/switch, xem bảng thông số kỹ thuật, đọc đánh giá xác thực và tự gửi nhận xét 1–5 sao sau khi đăng nhập.</p></div>
+            <div class="flow-step"><div class="step-num">3</div><strong>Giỏ hàng, Voucher &amp; VietQR</strong><p class="muted">Chỉnh số lượng, chọn giao Tiêu chuẩn (Freeship ≥ 800k) hoặc Hỏa tốc, bấm chọn mã giảm giá (<code>GIAM10</code>, <code>NEWUSER100K</code>), thanh toán VietQR động hoặc COD.</p></div>
+            <div class="flow-step"><div class="step-num">4</div><strong>Theo dõi &amp; Hủy đơn hoàn kho</strong><p class="muted">Xem tiến độ 4 bước trong <em>Tài khoản → Đơn hàng của tôi</em> hoặc <em>Tra cứu đơn</em>. Đơn đang Chờ xác nhận có thể hủy ngay và tự động hoàn lại tồn kho.</p></div>
+          </div>
+        </div>
+
+        <div id="gtab-auth" class="guide-pane" style="display:none;">
+          <div class="flow-grid">
+            <div class="flow-step"><div class="step-num">A</div><strong>Đăng ký tài khoản mới</strong><p class="muted">Kiểm tra email hợp lệ, chống trùng email (HTTP 409), thanh đo độ mạnh mật khẩu theo thời gian thực và xác nhận mật khẩu.</p></div>
+            <div class="flow-step"><div class="step-num">B</div><strong>Google &amp; Facebook OAuth 2.0</strong><p class="muted">Hỗ trợ sẵn OAuth 2.0 thật qua <code>.env</code>. Ở bản Demo/chưa điền key, bấm nút Google/Facebook sẽ mở <strong>OAuth Sandbox</strong> cho phép chọn tài khoản và đăng nhập 1 chạm.</p></div>
+            <div class="flow-step"><div class="step-num">C</div><strong>Quên mật khẩu (OTP 6 số)</strong><p class="muted">Nhập Email đã đăng ký (VD: <code>khach@techshop.vn</code>) → hệ thống sinh mã OTP 6 số hiệu lực 10 phút → xác thực OTP và đặt mật khẩu mới ngay.</p></div>
+            <div class="flow-step"><div class="step-num">D</div><strong>Tài khoản mẫu thử nhanh</strong><p class="muted">• Khách hàng: <code>khach@techshop.vn</code> / <code>123456</code><br/>• Admin: <code>admin</code> / <code>admin123</code><br/>• Hoặc bấm Google/Facebook trong hộp thoại Đăng nhập!</p></div>
+          </div>
+        </div>
+
+        <div id="gtab-admin" class="guide-pane" style="display:none;">
+          <div class="flow-grid">
+            <div class="flow-step"><div class="step-num">1</div><strong>Dashboard &amp; 2 Biểu đồ Canvas</strong><p class="muted">Xem 4 thẻ KPI tổng quan, biểu đồ cột doanh thu 7 ngày gần nhất, tỷ trọng doanh thu theo danh mục và nút <strong>Xuất file CSV (Excel)</strong>.</p></div>
+            <div class="flow-step"><div class="step-num">2</div><strong>Xử lý vòng đời Đơn hàng</strong><p class="muted">Lọc đơn theo trạng thái, xem danh sách sản phẩm trong đơn, chuyển trạng thái 5 bước (Hủy đơn tự cộng trả tồn kho).</p></div>
+            <div class="flow-step"><div class="step-num">3</div><strong>CRUD Sản phẩm &amp; Voucher</strong><p class="muted">Thêm mới, chỉnh sửa giá/tồn kho/biến thể, xóa sản phẩm và tạo mới hoặc bật/tắt mã giảm giá trực tiếp trên giao diện.</p></div>
+            <div class="flow-step"><div class="step-num">4</div><strong>Quản lý Khách hàng</strong><p class="muted">Phân biệt rõ nguồn đăng ký tài khoản (<code>Local</code>, <code>Google</code>, <code>Facebook</code>), theo dõi số đơn và tổng chi tiêu từng khách.</p></div>
+          </div>
+        </div>
+
+        <div id="gtab-deploy" class="guide-pane" style="display:none;">
+          <div class="flow-grid">
+            <div class="flow-step"><div class="step-num">1</div><strong>Chạy ngay trong 10 giây</strong><p class="muted">Chạy <code>npm install</code> → <code>npm start</code> → mở <code>http://localhost:3003</code>. Tự khởi tạo SQLite (0 lỗi C++/node-gyp trên Windows).</p></div>
+            <div class="flow-step"><div class="step-num">2</div><strong>Microsoft SQL Server (SSMS)</strong><p class="muted">Mở SSMS chạy file <code>database/schema_sqlserver.sql</code> (T-SQL chuẩn 2019/2022), cài <code>npm install mssql</code> và điền thông số vào file <code>.env</code> (có sẵn <code>sqlserver-adapter.example.js</code>).</p></div>
+            <div class="flow-step"><div class="step-num">3</div><strong>Bật OAuth Google / Facebook thật</strong><p class="muted">Sao chép <code>.env.example</code> thành <code>.env</code>, điền <code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code>, <code>FACEBOOK_APP_ID</code>, <code>FACEBOOK_APP_SECRET</code> — backend tự kích hoạt OAuth thật!</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: TÀI KHOẢN CÁ NHÂN ==================== -->
+    <section id="view-account" class="view">
+      <div class="acct-grid">
+        <aside class="card">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+            <span class="avatar-badge" id="acct-avatar" style="width:42px; height:42px; font-size:1rem;">U</span>
+            <div>
+              <strong id="acct-name" style="display:block;">Người dùng</strong>
+              <span id="acct-provider-badge" class="badge b-local">Local</span>
+            </div>
+          </div>
+          <div class="side-menu" id="acct-menu">
+            <button class="side-btn active" data-atab="orders" type="button">📦 Đơn hàng của tôi</button>
+            <button class="side-btn" data-atab="profile" type="button">👤 Hồ sơ &amp; Địa chỉ</button>
+            <button class="side-btn" data-atab="wishlist" type="button">❤️ Yêu thích (<span id="wish-cnt">0</span>)</button>
+            <button class="side-btn" data-atab="password" type="button">🔒 Đổi mật khẩu</button>
+            <button class="side-btn" id="acct-logout-btn" style="color:var(--danger);" type="button">🚪 Đăng xuất</button>
+          </div>
+        </aside>
+
+        <div class="card">
+          <div id="atab-orders" class="acct-pane">
+            <h3 style="margin-top:0;">Lịch Sử Đơn Hàng Của Tôi</h3>
+            <div id="my-orders-list"></div>
+          </div>
+
+          <div id="atab-profile" class="acct-pane" style="display:none;">
+            <h3 style="margin-top:0;">Thông Tin Cá Nhân &amp; Địa Chỉ Nhận Hàng</h3>
+            <form id="profile-form" style="max-width:520px;">
+              <div class="field"><label>Email tài khoản</label><input id="pf-email" disabled /></div>
+              <div class="field"><label>Họ và tên *</label><input id="pf-name" required /></div>
+              <div class="field"><label>Số điện thoại</label><input id="pf-phone" placeholder="09xxxxxxxx" /></div>
+              <div class="field"><label>Địa chỉ giao hàng mặc định</label><textarea id="pf-addr" rows="2" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP..."></textarea></div>
+              <button class="btn btn-primary" type="submit">Lưu thay đổi hồ sơ</button>
+            </form>
+          </div>
+
+          <div id="atab-wishlist" class="acct-pane" style="display:none;">
+            <h3 style="margin-top:0;">Danh Sách Sản Phẩm Yêu Thích</h3>
+            <div id="wishlist-grid" class="prod-grid"></div>
+          </div>
+
+          <div id="atab-password" class="acct-pane" style="display:none;">
+            <h3 style="margin-top:0;">Đổi Mật Khẩu Bảo Mật</h3>
+            <p class="muted" id="pw-oauth-note"></p>
+            <form id="change-pw-form" style="max-width:440px;">
+              <div class="field" id="old-pw-wrap"><label>Mật khẩu hiện tại</label><input id="cp-old" type="password" /></div>
+              <div class="field"><label>Mật khẩu mới (tối thiểu 6 ký tự) *</label><input id="cp-new" type="password" minlength="6" required /></div>
+              <div class="field"><label>Nhập lại mật khẩu mới *</label><input id="cp-confirm" type="password" minlength="6" required /></div>
+              <button class="btn btn-primary" type="submit">Cập nhật mật khẩu</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: QUẢN TRỊ ADMIN ==================== -->
     <section id="view-admin" class="view">
-      <div id="adm-login" class="card" style="max-width:420px; margin:20px auto;">
-        <h2 style="margin-top:0;">Đăng nhập Quản trị TechShop</h2>
-        <p class="muted">Tài khoản demo: <code>admin</code> / <code>admin123</code></p>
+      <div id="adm-login-card" class="card" style="max-width:440px; margin:20px auto;">
+        <h2 style="margin-top:0;">Đăng Nhập Quản Trị Viên (Admin)</h2>
+        <p class="muted">Tài khoản Admin mặc định: <code>admin</code> / <code>admin123</code></p>
         <form id="adm-login-form">
-          <div class="field"><label>Tài khoản</label><input id="adm-u" value="admin" required /></div>
-          <div class="field"><label>Mật khẩu</label><input id="adm-p" type="password" value="admin123" required /></div>
-          <button class="btn btn-primary btn-full" type="submit">Đăng nhập</button>
+          <div class="field"><label>Tài khoản Admin</label><input id="al-user" value="admin" required /></div>
+          <div class="field"><label>Mật khẩu</label><input id="al-pass" type="password" value="admin123" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Đăng nhập Quản trị</button>
         </form>
       </div>
-      <div id="adm-panel" style="display:none;">
-        <div class="kpi-grid">
-          <div class="kpi"><span class="muted">Tổng đơn hàng</span><strong id="k-orders">0</strong></div>
-          <div class="kpi kpi-amber"><span class="muted">Đơn chờ xác nhận</span><strong id="k-pend">0</strong></div>
-          <div class="kpi kpi-green"><span class="muted">Doanh thu ghi nhận</span><strong id="k-rev">0đ</strong></div>
+
+      <div id="adm-dashboard" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div class="cat-chips" id="adm-tabs">
+            <button class="chip active" data-admtab="overview" type="button">📊 Tổng quan &amp; Biểu đồ</button>
+            <button class="chip" data-admtab="orders" type="button">🧾 Đơn hàng</button>
+            <button class="chip" data-admtab="products" type="button">📦 Sản phẩm (CRUD)</button>
+            <button class="chip" data-admtab="vouchers" type="button">🎟️ Mã giảm giá</button>
+            <button class="chip" data-admtab="customers" type="button">👥 Khách hàng</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-teal btn-sm" id="export-csv-btn" type="button">⬇ Xuất CSV Đơn hàng (Excel)</button>
+            <button class="btn btn-secondary btn-sm" id="adm-logout-btn" type="button">Đăng xuất Admin</button>
+          </div>
         </div>
-        <div class="card" style="margin-bottom:18px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <h3 style="margin:0;">Quản lý Đơn hàng</h3>
-            <button id="adm-logout" class="btn btn-secondary btn-sm" type="button">Đăng xuất</button>
+
+        <div class="kpi-row">
+          <div class="kpi"><span class="muted">Tổng doanh thu (không gồm hủy)</span><strong id="ak-rev">0đ</strong></div>
+          <div class="kpi" style="border-top-color:#f59e0b;"><span class="muted">Đơn chờ xác nhận</span><strong id="ak-pend">0</strong></div>
+          <div class="kpi" style="border-top-color:#0d9488;"><span class="muted">Tổng đơn hàng</span><strong id="ak-ord">0</strong></div>
+          <div class="kpi" style="border-top-color:#ec4899;"><span class="muted">Khách hàng đăng ký</span><strong id="ak-cust">0</strong></div>
+        </div>
+
+        <!-- Admin Tab 1: Overview & Charts -->
+        <div id="admtab-overview" class="adm-pane">
+          <div class="charts-grid">
+            <div class="card">
+              <h3 style="margin-top:0;">Biểu Đồ Doanh Thu 7 Ngày Gần Nhất (VNĐ)</h3>
+              <canvas id="chart-daily" width="680" height="250" style="width:100%; height:auto;"></canvas>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Doanh Thu Theo Danh Mục</h3>
+              <div id="chart-cats"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Orders -->
+        <div id="admtab-orders" class="adm-pane card" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <h3 style="margin:0;">Quản Lý Toàn Bộ Đơn Hàng</h3>
+            <select id="adm-ord-filter">
+              <option value="">Tất cả trạng thái</option>
+              <option value="pending">Chờ xác nhận</option>
+              <option value="confirmed">Đã xác nhận</option>
+              <option value="shipping">Đang giao hàng</option>
+              <option value="delivered">Đã giao</option>
+              <option value="cancelled">Đã hủy</option>
+            </select>
           </div>
           <div style="overflow-x:auto;">
             <table class="tbl">
-              <thead><tr><th>Mã đơn</th><th>Khách hàng &amp; Địa chỉ</th><th>Sản phẩm</th><th>Thanh toán</th><th>Tổng tiền</th><th>Trạng thái</th><th>Cập nhật</th></tr></thead>
-              <tbody id="adm-orders"></tbody>
+              <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Thanh toán</th><th class="num">Tổng tiền</th><th>Trạng thái</th><th>Cập nhật</th></tr></thead>
+              <tbody id="adm-orders-body"></tbody>
             </table>
           </div>
         </div>
-        <div class="card">
-          <h3 style="margin-top:0;">Tồn kho Sản phẩm</h3>
+
+        <!-- Admin Tab 3: Products CRUD -->
+        <div id="admtab-products" class="adm-pane card" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="margin:0;">Quản Lý Sản Phẩm &amp; Tồn Kho (CRUD)</h3>
+            <button class="btn btn-primary btn-sm" id="btn-add-prod" type="button">+ Thêm sản phẩm mới</button>
+          </div>
           <div style="overflow-x:auto;">
             <table class="tbl">
-              <thead><tr><th>SKU</th><th>Sản phẩm</th><th>Danh mục</th><th>Giá bán</th><th>Tồn kho</th></tr></thead>
-              <tbody id="adm-stock"></tbody>
+              <thead><tr><th>SKU</th><th>Sản phẩm</th><th>Danh mục</th><th class="num">Giá bán</th><th class="num">Tồn kho</th><th>Thao tác</th></tr></thead>
+              <tbody id="adm-prods-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Tab 4: Vouchers CRUD -->
+        <div id="admtab-vouchers" class="adm-pane" style="display:none;">
+          <div style="display:grid; grid-template-columns:1.35fr 0.85fr; gap:16px;">
+            <div class="card">
+              <h3 style="margin-top:0;">Danh Sách Mã Giảm Giá</h3>
+              <table class="tbl">
+                <thead><tr><th>Mã</th><th>Mô tả</th><th>Mức giảm</th><th>Đơn tối thiểu</th><th>Trạng thái</th><th></th></tr></thead>
+                <tbody id="adm-vouchers-body"></tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Tạo Mã Giảm Giá Mới</h3>
+              <form id="adm-voucher-form">
+                <div class="field"><label>Mã Code *</label><input id="vc-code" placeholder="SALE20" required /></div>
+                <div class="field"><label>Mô tả hiển thị *</label><input id="vc-title" placeholder="Giảm 20% mừng khai trương" required /></div>
+                <div class="row-2">
+                  <div class="field"><label>Loại giảm</label><select id="vc-type"><option value="percent">Phần trăm (%)</option><option value="fixed">Tiền cố định (VNĐ)</option></select></div>
+                  <div class="field"><label>Giá trị *</label><input id="vc-val" type="number" value="15" required /></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label>Đơn tối thiểu</label><input id="vc-min" type="number" value="500000" /></div>
+                  <div class="field"><label>Giảm tối đa</label><input id="vc-max" type="number" value="200000" /></div>
+                </div>
+                <button class="btn btn-primary btn-full" type="submit">+ Tạo Voucher</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 5: Customers -->
+        <div id="admtab-customers" class="adm-pane card" style="display:none;">
+          <h3 style="margin-top:0;">Danh Sách Tài Khoản &amp; Nguồn Đăng Nhập</h3>
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead><tr><th>Họ tên</th><th>Email / Username</th><th>Nguồn Auth</th><th>Vai trò</th><th class="num">Số đơn</th><th class="num">Tổng chi tiêu</th></tr></thead>
+              <tbody id="adm-custs-body"></tbody>
             </table>
           </div>
         </div>
@@ -102,39 +336,221 @@
     </section>
   </main>
 
-  <div id="cart-modal" class="modal-bg">
-    <div class="modal-card">
-      <button id="cart-close" class="modal-x" type="button">×</button>
-      <div id="cart-step-1">
-        <h2 style="margin-top:0;">Giỏ hàng &amp; Thanh toán</h2>
-        <div id="cart-list" class="cart-list"></div>
-        <div class="voucher-box">
-          <input id="voucher-input" class="input" placeholder="Nhập mã giảm giá (VD: GIAM10)" />
-          <button id="apply-voucher-btn" class="btn btn-secondary btn-sm" type="button">Áp mã</button>
+  <!-- ==================== MODAL 1: ĐĂNG NHẬP / ĐĂNG KÝ / QUÊN MK / OAUTH ==================== -->
+  <div id="auth-modal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="auth-modal-title">Đăng Nhập TechShop Pro</h2>
+        <button class="btn btn-secondary btn-sm" data-close="auth-modal" type="button">Đóng</button>
+      </div>
+
+      <div class="cat-chips" style="margin-bottom:14px;" id="auth-tabs">
+        <button class="chip active" data-authtab="login" type="button">Đăng nhập</button>
+        <button class="chip" data-authtab="register" type="button">Đăng ký mới</button>
+        <button class="chip" data-authtab="forgot" type="button">Quên mật khẩu</button>
+      </div>
+
+      <!-- Tab Đăng nhập -->
+      <div id="authtab-login" class="auth-pane">
+        <div class="oauth-grid">
+          <button class="oauth-btn" id="btn-oauth-google" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.6 2.8C6.1 7.2 8.8 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.2 14.8c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 12.5s.6 3.1 1.6 5.1l3.6-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.2 0-5.9-2.2-6.8-5.1l-3.6 2.8C3.5 21.4 7.4 24 12 24z"/></svg>
+            Google
+          </button>
+          <button class="oauth-btn oauth-fb" id="btn-oauth-facebook" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+            Facebook
+          </button>
         </div>
-        <div class="summary-box">
-          <div class="s-row"><span>Tạm tính:</span><strong id="s-sub">0đ</strong></div>
-          <div class="s-row"><span>Giảm giá voucher:</span><strong id="s-disc" style="color:#dc2626;">0đ</strong></div>
-          <div class="s-row"><span>Phí vận chuyển (Freeship ≥ 800k):</span><strong id="s-ship">0đ</strong></div>
-          <div class="s-row s-total"><span>TỔNG THANH TOÁN:</span><strong id="s-tot">0đ</strong></div>
-        </div>
-        <form id="checkout-form">
-          <div class="field"><label>Họ tên người nhận *</label><input id="co-name" required placeholder="VD: Nguyễn Văn A" /></div>
-          <div class="field"><label>Số điện thoại *</label><input id="co-phone" required placeholder="VD: 0912345678" /></div>
-          <div class="field"><label>Địa chỉ giao hàng *</label><input id="co-addr" required placeholder="Số nhà, đường, quận/huyện" /></div>
-          <div style="display:flex; gap:18px; margin:8px 0 12px; font-size:0.88rem; font-weight:600;">
-            <label><input type="radio" name="co_pay" value="vietqr" checked /> Chuyển khoản VietQR</label>
-            <label><input type="radio" name="co_pay" value="cod" /> Thanh toán COD</label>
+        <div class="divider">hoặc đăng nhập bằng Email / Tài khoản</div>
+        <form id="login-form">
+          <div class="field"><label>Email hoặc Tên đăng nhập *</label><input id="lg-id" value="khach@techshop.vn" required /></div>
+          <div class="field">
+            <label>Mật khẩu *</label>
+            <div style="display:flex; gap:6px;">
+              <input id="lg-pass" type="password" value="123456" required style="flex:1;" />
+              <button class="btn btn-outline btn-sm" id="toggle-lg-pw" type="button">Hiện</button>
+            </div>
           </div>
-          <button id="place-order-btn" class="btn btn-primary btn-full" type="submit" disabled>Đặt hàng ngay</button>
+          <button class="btn btn-primary btn-full" type="submit">Đăng nhập ngay</button>
+        </form>
+        <div style="margin-top:12px; padding:10px; background:#f8fafc; border-radius:9px; font-size:0.78rem; color:#475569;">
+          <strong>Tài khoản test nhanh:</strong> Khách: <code>khach@techshop.vn</code> / <code>123456</code> • Admin: <code>admin</code> / <code>admin123</code>
+        </div>
+      </div>
+
+      <!-- Tab Đăng ký -->
+      <div id="authtab-register" class="auth-pane" style="display:none;">
+        <form id="register-form">
+          <div class="field"><label>Họ và tên *</label><input id="rg-name" placeholder="Nguyễn Văn An" required /></div>
+          <div class="row-2">
+            <div class="field"><label>Email *</label><input id="rg-email" type="email" placeholder="an@gmail.com" required /></div>
+            <div class="field"><label>Số điện thoại</label><input id="rg-phone" placeholder="09xxxxxxxx" /></div>
+          </div>
+          <div class="field">
+            <label>Mật khẩu (tối thiểu 6 ký tự) *</label>
+            <input id="rg-pass" type="password" minlength="6" required />
+            <div class="pw-meter"><div id="pw-bar" class="pw-meter-bar"></div></div>
+            <small id="pw-hint" class="muted">Độ mạnh mật khẩu: chưa nhập</small>
+          </div>
+          <div class="field"><label>Xác nhận mật khẩu *</label><input id="rg-confirm" type="password" minlength="6" required /></div>
+          <label style="display:flex; gap:8px; align-items:center; font-size:0.8rem; margin-bottom:12px;">
+            <input type="checkbox" required checked /> Tôi đồng ý với Điều khoản sử dụng &amp; Chính sách bảo mật TechShop Pro.
+          </label>
+          <button class="btn btn-primary btn-full" type="submit">Tạo tài khoản miễn phí</button>
         </form>
       </div>
-      <div id="cart-step-2" style="display:none;"></div>
+
+      <!-- Tab Quên mật khẩu (OTP) -->
+      <div id="authtab-forgot" class="auth-pane" style="display:none;">
+        <form id="forgot-req-form">
+          <p class="muted" style="margin-top:0;">Bước 1: Nhập Email tài khoản để nhận mã xác thực OTP 6 số.</p>
+          <div class="field"><label>Email đã đăng ký *</label><input id="fg-email" type="email" value="khach@techshop.vn" required /></div>
+          <button class="btn btn-primary btn-full" type="submit">Gửi mã OTP đặt lại mật khẩu</button>
+        </form>
+        <div id="fg-step2" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+          <div id="fg-demo-otp-box" style="background:#fef3c7; color:#92400e; padding:10px; border-radius:9px; font-size:0.83rem; margin-bottom:10px;"></div>
+          <form id="forgot-reset-form">
+            <div class="row-2">
+              <div class="field"><label>Mã OTP (6 số) *</label><input id="fg-otp" required /></div>
+              <div class="field"><label>Mật khẩu mới *</label><input id="fg-newpass" type="password" minlength="6" required /></div>
+            </div>
+            <button class="btn btn-teal btn-full" type="submit">Xác nhận đặt lại mật khẩu</button>
+          </form>
+        </div>
+      </div>
     </div>
   </div>
-  <div id="toast" class="toast"></div>
 
-  <script src="demo-api.js"></script>
-  <script src="app.js"></script>
+  <!-- ==================== MODAL 2: OAUTH 2.0 SANDBOX PICKER ==================== -->
+  <div id="oauth-modal" class="modal-bg">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 id="oauth-title">Đăng nhập bằng Google</h3>
+        <button class="btn btn-secondary btn-sm" data-close="oauth-modal" type="button">Hủy</button>
+      </div>
+      <p class="muted" id="oauth-desc" style="margin-top:0;"></p>
+      <div id="oauth-presets"></div>
+      <div class="divider">hoặc nhập tài khoản bất kỳ để thử tạo user OAuth mới</div>
+      <form id="oauth-custom-form">
+        <div class="field"><label>Họ tên hiển thị</label><input id="oa-name" placeholder="Lê Minh Tuấn" required /></div>
+        <div class="field"><label>Email tài khoản</label><input id="oa-email" type="email" placeholder="tuan.dev@gmail.com" required /></div>
+        <button class="btn btn-primary btn-full" type="submit">Cho phép truy cập &amp; Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: CHI TIẾT SẢN PHẨM + BIẾN THỂ + ĐÁNH GIÁ ==================== -->
+  <div id="detail-modal" class="modal-bg">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h2 id="dt-title">Chi tiết sản phẩm</h2>
+        <button class="btn btn-secondary btn-sm" data-close="detail-modal" type="button">Đóng</button>
+      </div>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: GIỎ HÀNG & CHECKOUT VIETQR ==================== -->
+  <div id="cart-modal" class="modal-bg">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h2>Giỏ Hàng &amp; Thanh Toán VietQR</h2>
+        <button class="btn btn-secondary btn-sm" data-close="cart-modal" type="button">Đóng</button>
+      </div>
+      <div id="cart-stage-form" style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:18px;">
+        <div>
+          <h4 style="margin:0 0 8px;">Sản phẩm trong giỏ</h4>
+          <div id="cart-items-list"></div>
+          <div style="margin-top:12px;">
+            <label style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Mã giảm giá (bấm để chọn nhanh):</label>
+            <div id="voucher-quick-chips" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;"></div>
+            <div style="display:flex; gap:6px;">
+              <input id="ck-voucher" class="input" placeholder="Nhập mã (VD: GIAM10)..." style="flex:1;" />
+              <button class="btn btn-outline btn-sm" id="apply-voucher-btn" type="button">Áp dụng</button>
+            </div>
+            <small id="voucher-msg" class="muted"></small>
+          </div>
+          <div id="cart-summary-box" style="margin-top:12px; padding:12px; background:#f8fafc; border-radius:10px; font-size:0.88rem;"></div>
+        </div>
+
+        <form id="checkout-form">
+          <h4 style="margin:0 0 8px;">Thông tin giao nhận</h4>
+          <div class="field"><label>Họ tên người nhận *</label><input id="ck-name" required /></div>
+          <div class="row-2">
+            <div class="field"><label>Số điện thoại *</label><input id="ck-phone" required /></div>
+            <div class="field"><label>Email nhận hóa đơn</label><input id="ck-email" type="email" /></div>
+          </div>
+          <div class="field"><label>Địa chỉ giao hàng *</label><input id="ck-addr" required placeholder="Số nhà, đường, quận/huyện, tỉnh/TP" /></div>
+          <div class="row-2">
+            <div class="field">
+              <label>Vận chuyển</label>
+              <select id="ck-ship">
+                <option value="standard">Tiêu chuẩn (Freeship ≥ 800k)</option>
+                <option value="express">Hỏa tốc 2h (+55.000đ)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Thanh toán</label>
+              <select id="ck-pay">
+                <option value="vietqr">Chuyển khoản VietQR 24/7</option>
+                <option value="cod">Thanh toán khi nhận (COD)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>Ghi chú đơn hàng</label><input id="ck-note" placeholder="VD: Giao giờ hành chính..." /></div>
+          <button class="btn btn-primary btn-full" type="submit">Xác nhận đặt hàng</button>
+        </form>
+      </div>
+
+      <div id="cart-stage-done" style="display:none; text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: ADMIN THÊM / SỬA SẢN PHẨM ==================== -->
+  <div id="prod-edit-modal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="pe-title">Thêm Sản Phẩm Mới</h3>
+        <button class="btn btn-secondary btn-sm" data-close="prod-edit-modal" type="button">Đóng</button>
+      </div>
+      <form id="prod-edit-form">
+        <input type="hidden" id="pe-id" />
+        <div class="row-2">
+          <div class="field"><label>Mã SKU *</label><input id="pe-sku" required placeholder="KB-NEW01" /></div>
+          <div class="field"><label>Danh mục *</label><select id="pe-cat" required></select></div>
+        </div>
+        <div class="field"><label>Tên sản phẩm *</label><input id="pe-name" required /></div>
+        <div class="row-2">
+          <div class="field"><label>Thương hiệu</label><input id="pe-brand" value="TechShop" /></div>
+          <div class="field">
+            <label>Hình minh họa</label>
+            <select id="pe-img">
+              <option value="keyboard">Bàn phím cơ RGB</option><option value="keyboard_alu">Bàn phím Nhôm CNC</option>
+              <option value="mouse">Chuột Gaming</option><option value="mouse_ergo">Chuột Công thái học</option>
+              <option value="headphone">Tai nghe ANC</option><option value="mic">Micro Studio</option>
+              <option value="monitor">Màn hình 2K</option><option value="hub">Hub USB-C</option>
+              <option value="charger">Sạc GaN 100W</option><option value="ssd">Ổ cứng SSD NVMe</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Giá bán (VNĐ) *</label><input id="pe-price" type="number" required /></div>
+          <div class="field"><label>Giá niêm yết</label><input id="pe-compare" type="number" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Tồn kho *</label><input id="pe-stock" type="number" value="20" required /></div>
+          <div class="field"><label>Biến thể (phân cách dấu phẩy)</label><input id="pe-vars" value="Đen Nhám, Trắng Bạc" /></div>
+        </div>
+        <div class="field"><label>Mô tả ngắn</label><textarea id="pe-summary" rows="2"></textarea></div>
+        <button class="btn btn-primary btn-full" type="submit">Lưu sản phẩm</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="assets/products.js"></script>
+  <script src="demo-api.js?v=20261210"></script>
+  <script src="app.js?v=20261210"></script>
 </body>
 </html>
