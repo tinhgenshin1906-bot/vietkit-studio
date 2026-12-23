@@ -7,10 +7,12 @@ Bộ giải pháp thực chiến cho nhà bán hàng TMĐT, hộ kinh doanh và 
 
 ---
 
-## 0. Flagship Production — VietPack Cam Pro (Quay Video Đóng Hàng Chống Bom Hàng)
-- **Live App (React 18 + TypeScript + Vite + Tailwind v4):** [https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/)
-- **Cẩm nang thiết lập bàn quay & thắng khiếu nại sàn:** [Hướng dẫn chi tiết](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/quay-video-dong-hang-shopee-tiktok-chong-bom-hang.html)
-- **Kiến trúc Production 3 lớp:** Web Studio 30fps đóng dấu thời gian mili-giây & SHA-256 trực tiếp lên khung hình (hỗ trợ súng USB HID, Camera QR, lưu trực tiếp thư mục `YYYY-MM-DD/` qua File System Access API, soi chậm `0.25x` & xuất Biên Bản Khiếu Nại PDF) + **Chrome Extension Manifest V3** (`banhang.shopee.vn`, `seller-vn.tiktok.com`) + **Node.js TypeScript Warehouse Sync API** (đối soát SePay VietQR Webhook tự cấp License HMAC-SHA256, SQL Server/PostgreSQL, Docker Compose).
+## 0. Flagship Production — VietPack Cam Pro & VietAutoPay Sheet Engine
+- **VietPack Cam Pro (Quay Video Đóng Hàng Chống Bom Hàng — React 18 + TS + Chrome Ext MV3 + SePay Webhook + Docker):** [Mở Live Studio](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/) • [Cẩm nang thắng khiếu nại sàn](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/quay-video-dong-hang-shopee-tiktok-chong-bom-hang.html)
+- **VietAutoPay Sheet Engine (Google Apps Script đối soát VietQR SePay/Casso + LockService + Email & Telegram — 0đ Server):** [Chạy Live Sandbox Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietautopay-demo.html) • [Cẩm nang kiến trúc LockService](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/tu-dong-doi-soat-vietqr-sepay-google-sheets-apps-script.html)
+- **Open-Source Starters (MIT — Code chạy ngay trong repo này):**
+  - [`open-source/vietqr-sepay-apps-script-starter`](./open-source/vietqr-sepay-apps-script-starter/) — Google Apps Script nhận Webhook SePay ghi vào Google Sheets.
+  - [`open-source/vn-2026-ecom-tax-sdk`](./open-source/vn-2026-ecom-tax-sdk/) — Zero-dependency ES Module tính Thuế TNCN 2026 5 bậc (Luật 109/2025/QH15), Lãi lỗ/ROAS Shopee 2026 & nhận diện mã vận đơn VN.
 
 ---
 
