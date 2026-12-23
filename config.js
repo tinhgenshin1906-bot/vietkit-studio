@@ -47,6 +47,23 @@ window.VIETKIT_CONFIG = {
       status: "available"
     },
     {
+      id: "FLAGSHIP-VIETAUTOPAY",
+      code: "VAPY",
+      category: "code",
+      badge: "Apps Script • 0đ Tiền Server • SePay & Casso",
+      title: "VietAutoPay Sheet Engine — Full Code Google Apps Script Đối Soát VietQR Tự Động + Telegram",
+      summary: "Hệ thống bán hàng & giao sản phẩm số tự động 24/7 chạy 100% trên Google Sheets + Apps Script (0đ tiền thuê server): nhận Webhook SePay & Casso, khóa LockService chống xung đột, tự gửi Email bàn giao & bắn thông báo Telegram sau 3 giây.",
+      price: 299000,
+      comparePrice: 590000,
+      demoUrl: "vietautopay-demo.html",
+      deliverables: [
+        "File Code.gs chuẩn Production (Menu 1 bấm khởi tạo 4 sheet, LockService, chống trùng TxId, phát hiện chuyển thiếu)",
+        "Hỗ trợ song song SePay & Casso Webhook + lịch tự báo cáo doanh thu 21:00 qua Telegram",
+        "Kèm trang Checkout HTML tự tạo mã VietQR động & tự mở khóa link tải sau 3 giây"
+      ],
+      status: "available"
+    },
+    {
       id: "SVC-SEPAY-AUTOMATION",
       code: "SVWH",
       category: "service",

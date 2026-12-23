@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VietAutoPay — Thanh Toán VietQR Tự Động Đối Soát Google Sheets &amp; Giao Hàng 3 Giây</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #020617; --card: #0f172a; --border: #1e293b; --accent: #10b981; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 24px 16px 60px; }
+    .wrap { max-width: 1020px; margin: auto; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,.15); border: 1px solid rgba(16,185,129,.4); color: #34d399; font-size: 12px; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
+    input, select { width: 100%; background: #020617; border: 1px solid #334155; color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-family: inherit; }
+    .btn { width: 100%; margin-top: 14px; padding: 12px 16px; border: none; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; background: var(--accent); color: #022c22; }
+    .btn:hover { background: #34d399; }
+    .btn-sec { background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
+    .qr-box { text-align: center; background: #fff; color: #0f172a; border-radius: 14px; padding: 16px; margin-top: 12px; }
+    .qr-box img { max-width: 240px; width: 100%; border-radius: 8px; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .log-box { background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #cbd5e1; max-height: 220px; overflow-y: auto; line-height: 1.6; }
+    .paid-banner { background: rgba(16,185,129,.15); border: 1px solid #10b981; border-radius: 12px; padding: 16px; margin-top: 12px; color: #a7f3d0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="pill">Google Apps Script • 0đ Tiền Server • SePay &amp; Casso Webhook</span>
+        <h1 style="margin:8px 0 4px;font-size:1.65rem;">VietAutoPay Sheet Engine — Checkout Tự Động 3 Giây</h1>
+        <p style="margin:0;color:var(--muted);font-size:13px;">Khách quét VietQR → Webhook báo về Google Sheets (khóa LockService) → Mở khóa file tải &amp; gửi Email + Telegram tức thì.</p>
+      </div>
+      <a id="buyTopLink" href="index.html?buy=FLAGSHIP-VIETAUTOPAY" style="color:#34d399;font-weight:700;font-size:13px;text-decoration:none;">Mua Full Source Code (299k) →</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.05rem;">1. Tạo Đơn Hàng Thanh Toán Tự Động</h2>
+        <label>Chế độ chạy</label>
+        <select id="mode">
+          <option value="sandbox">🧪 Sandbox Giả Lập Live (Test luồng SePay → Sheets → Email → Telegram ngay)</option>
+          <option value="live">🚀 Kết Nối Google Apps Script Web App Thật</option>
+        </select>
+        <div id="liveUrlWrap" style="display:none;">
+          <label>Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)</label>
+          <input id="scriptUrl" placeholder="Dán URL Web App của bạn vào đây..." />
+        </div>
+
+        <label>Chọn sản phẩm số</label>
+        <select id="sku">
+          <option value="SKU01" data-price="99000">Bộ Excel Quản Lý Tài Chính &amp; Lãi Lỗ 2026 — 99.000đ</option>
+          <option value="SKU02" data-price="299000">Full Source VietAutoPay Google Apps Script + Checkout — 299.000đ</option>
+        </select>
+        <label>Họ tên khách hàng</label>
+        <input id="name" value="Nguyễn Minh Khôi" />
+        <label>Email tự động nhận file sau khi thanh toán</label>
+        <input id="email" type="email" value="khachhang@example.com" />
+        <button class="btn" id="createBtn">Tạo Mã VietQR &amp; Đơn Hàng →</button>
+
+        <div style="margin-top:18px;">
+          <div style="font-size:12px;color:#94a3b8;font-weight:700;margin-bottom:6px;">📡 Nhật Ký Luồng Webhook / LockService Thời Gian Thực:</div>
+          <div class="log-box" id="logBox">[READY] Chờ tạo đơn hàng mới...</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.05rem;">2. Quét Mã VietQR &amp; Tự Động Mở Khóa Link</h2>
+        <div id="qrStage" style="color:#64748b;font-size:13px;padding:30px 0;text-align:center;">
+          Bấm "Tạo Mã VietQR &amp; Đơn Hàng" bên trái để sinh mã QR động chuẩn Napas 247.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('mode') === 'preview') {
+      const b = document.getElementById('buyTopLink');
+      if (b) b.style.display = 'none';
+    }
+    const modeEl = document.getElementById('mode');
+    const liveUrlWrap = document.getElementById('liveUrlWrap');
+    const scriptUrlEl = document.getElementById('scriptUrl');
+    const skuEl = document.getElementById('sku');
+    const nameEl = document.getElementById('name');
+    const emailEl = document.getElementById('email');
+    const createBtn = document.getElementById('createBtn');
+    const qrStage = document.getElementById('qrStage');
+    const logBox = document.getElementById('logBox');
+    let pollTimer = null;
+    let currentOrder = null;
+
+    function addLog(msg) {
+      const ts = new Date().toLocaleTimeString('vi-VN');
+      logBox.innerHTML += `<br/>[${ts}] ${msg}`;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    modeEl.addEventListener('change', () => {
+      liveUrlWrap.style.display = modeEl.value === 'live' ? 'block' : 'none';
+    });
+
+    createBtn.addEventListener('click', async () => {
+      if (pollTimer) clearInterval(pollTimer);
+      const sku = skuEl.value;
+      const opt = skuEl.options[skuEl.selectedIndex];
+      const price = Number(opt.dataset.price);
+      const productName = opt.text.split('—')[0].trim();
+      const name = nameEl.value.trim() || 'Khách hàng';
+      const email = emailEl.value.trim();
+
+      if (modeEl.value === 'live') {
+        const base = scriptUrlEl.value.trim();
+        if (!base) { alert('Hãy dán URL Web App Google Apps Script trước!'); return; }
+        addLog('GET ?action=create -> Google Apps Script...');
+        const resp = await fetch(`${base}?action=create&sku=${encodeURIComponent(sku)}&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}`);
+        const data = await resp.json();
+        if (!data.ok) { addLog('❌ Lỗi: ' + data.error); return; }
+        renderOrder(data.orderCode, data.productName, data.amount, data.qrUrl, true, base);
+      } else {
+        const orderCode = 'VAP' + Math.floor(100000 + Math.random() * 899999);
+        const qrUrl = `https://img.vietqr.io/image/VCB-1031183832-compact2.png?amount=${price}&addInfo=${orderCode}&accountName=NGUYEN%20TRONG%20TINH`;
+        addLog(`✅ Ghi dòng PENDING vào Google Sheet Orders: ${orderCode} (${price.toLocaleString('vi-VN')}đ)`);
+        renderOrder(orderCode, productName, price, qrUrl, false, '');
+      }
+    });
+
+    function renderOrder(orderCode, productName, amount, qrUrl, isLive, baseUrl) {
+      currentOrder = { orderCode, productName, amount };
+      qrStage.innerHTML = `
+        <div style="font-size:13px;color:#cbd5e1;">Đơn hàng: <strong class="mono" style="color:#34d399;">${orderCode}</strong> • Số tiền: <strong>${amount.toLocaleString('vi-VN')}đ</strong></div>
+        <div class="qr-box">
+          <img src="${qrUrl}" alt="VietQR ${orderCode}" />
+          <div style="font-size:12px;margin-top:8px;">Nội dung CK bắt buộc: <strong class="mono" style="color:#dc2626;">${orderCode}</strong></div>
+        </div>
+        <div id="statusArea" style="margin-top:12px;font-size:13px;color:#fbbf24;text-align:center;">
+          ⏳ Đang lắng nghe Webhook SePay/Casso mỗi 3 giây...
+        </div>
+        ${!isLive ? `<button class="btn btn-sec" id="simPayBtn">⚡ Giả Lập SePay Bắn Webhook +${amount.toLocaleString('vi-VN')}đ Ngay</button>` : ''}
+      `;
+
+      if (isLive) {
+        pollTimer = setInterval(async () => {
+          try {
+            const r = await fetch(`${baseUrl}?action=status&order=${encodeURIComponent(orderCode)}`);
+            const st = await r.json();
+            if (st.ok && st.status === 'PAID') {
+              clearInterval(pollTimer);
+              showPaid(orderCode, st.deliveryUrl || '#');
+            }
+          } catch {}
+        }, 3000);
+      } else {
+        document.getElementById('simPayBtn').addEventListener('click', () => {
+          addLog(`📥 POST /exec?secret=*** <- SePay Webhook {"id":"TX99812","transferAmount":${amount},"content":"${orderCode}"}`);
+          addLog('🔒 LockService.getScriptLock() acquired — kiểm tra chống trùng TxId: HỢP LỆ');
+          addLog(`✅ Cập nhật Orders[${orderCode}] = PAID | Ghi WebhookLogs | Gửi Email HTML tới ${emailEl.value}`);
+          addLog(`📨 Đã bắn thông báo Telegram Bot tới chủ shop trong 1.8 giây!`);
+          showPaid(orderCode, 'https://drive.google.com/drive/my-drive');
+        });
+      }
+    }
+
+    function showPaid(orderCode, deliveryUrl) {
+      const area = document.getElementById('statusArea');
+      area.innerHTML = `
+        <div class="paid-banner">
+          <strong>🎉 THANH TOÁN THÀNH CÔNG (${orderCode})!</strong><br/>
+          <span style="font-size:12px;">Google Sheets đã tự ghi PAID, gửi biên lai qua Email &amp; báo Telegram chủ shop.</span><br/>
+          <a href="${deliveryUrl}" target="_blank" style="display:inline-block;margin-top:10px;background:#10b981;color:#022c22;padding:9px 14px;border-radius:8px;font-weight:800;text-decoration:none;font-size:13px;">📥 Mở Link Tải Sản Phẩm Ngay →</a>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
