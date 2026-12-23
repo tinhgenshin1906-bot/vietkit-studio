@@ -1,8 +1,16 @@
-# VietKit Studio — 6 Công Cụ Web Miễn Phí & Kho 8 Mã Nguồn Full-Stack v2.0
+# VietKit Studio — VietPack Cam Pro, 6 Công Cụ Web Miễn Phí & Kho Mã Nguồn Production
 
-Bộ công cụ trực tuyến miễn phí tích hợp chuẩn **VietQR / Napas 247**, cẩm nang hướng dẫn thực chiến 2026, mẫu bảng tính tự động và kho **8 hệ thống mã nguồn Full-Stack v2.0** dành cho cá nhân, sinh viên CNTT và hộ kinh doanh tại Việt Nam.
+Bộ giải pháp thực chiến cho nhà bán hàng TMĐT, hộ kinh doanh và lập trình viên Việt Nam: nổi bật với **VietPack Cam Pro** (hệ thống quay video đóng hàng quét mã vận đơn tự động chống bom hàng Shopee/TikTok — React 18 + TypeScript + Canvas 30fps SHA-256 + Chrome Extension MV3 + SePay Webhook), bộ 6 công cụ web VietQR miễn phí, cẩm nang 2026 và kho mã nguồn Full-Stack.
 
 - **Trang chủ:** https://tinhgenshin1906-bot.github.io/vietkit-studio/
+- **Mở ngay VietPack Cam Pro (Live Studio):** https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/
+
+---
+
+## 0. Flagship Production — VietPack Cam Pro (Quay Video Đóng Hàng Chống Bom Hàng)
+- **Live App (React 18 + TypeScript + Vite + Tailwind v4):** [https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/)
+- **Cẩm nang thiết lập bàn quay & thắng khiếu nại sàn:** [Hướng dẫn chi tiết](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/quay-video-dong-hang-shopee-tiktok-chong-bom-hang.html)
+- **Kiến trúc Production 3 lớp:** Web Studio 30fps đóng dấu thời gian mili-giây & SHA-256 trực tiếp lên khung hình (hỗ trợ súng USB HID, Camera QR, lưu trực tiếp thư mục `YYYY-MM-DD/` qua File System Access API, soi chậm `0.25x` & xuất Biên Bản Khiếu Nại PDF) + **Chrome Extension Manifest V3** (`banhang.shopee.vn`, `seller-vn.tiktok.com`) + **Node.js TypeScript Warehouse Sync API** (đối soát SePay VietQR Webhook tự cấp License HMAC-SHA256, SQL Server/PostgreSQL, Docker Compose).
 
 ---
 

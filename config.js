@@ -13,6 +13,56 @@ window.VIETKIT_CONFIG = {
   },
   products: [
     {
+      id: "FLAGSHIP-VIETPACK-PRO",
+      code: "VPKC",
+      category: "code",
+      badge: "Flagship Production • React/TS + Chrome Ext + Docker",
+      title: "VietPack Cam Pro — Full Source Code Hệ Thống Quay Video Đóng Hàng + Chrome Extension + SePay Webhook",
+      summary: "Kiến trúc Production 3 lớp: Web Studio (React 18 + TypeScript + Vite + Tailwind + Canvas 30fps đóng dấu SHA-256 & quét súng USB/QR) + Chrome Extension MV3 (Shopee/TikTok) + Node TS Warehouse Sync API, Webhook SePay cấp Key HMAC, SQL Server/PostgreSQL & Docker.",
+      price: 499000,
+      comparePrice: 890000,
+      demoUrl: "vietpack-cam/index.html",
+      deliverables: [
+        "Full Monorepo React 18/TS + Tailwind v4 + Chrome Extension Manifest V3 (banhang.shopee.vn & TikTok)",
+        "Backend Node.js TypeScript: Đồng bộ đa bàn chống trùng mã, SePay VietQR Webhook tự cấp License HMAC-SHA256",
+        "Script SQL Server (SSMS), PostgreSQL, Docker Compose & bộ Automated Tests (npm test pass 100%)"
+      ],
+      status: "available"
+    },
+    {
+      id: "VIETPACK-SHOP-PRO",
+      code: "VPKS",
+      category: "service",
+      badge: "Chủ Shop Shopee/TikTok • Mua 1 Lần Dùng Trọn Đời",
+      title: "Bản Quyền Kho VietPack Cam PRO + Chrome Extension Tính Lãi 2026 (0 Phí Tháng)",
+      summary: "Tiết kiệm 1,8–3,6 triệu/năm so với phần mềm thu phí tháng: quay video đóng hàng tự quét súng USB/QR, đóng dấu thời gian mili-giây & mã SHA-256 chống cắt ghép, tự lưu ổ cứng theo ngày & xuất Biên bản khiếu nại PDF nộp sàn.",
+      price: 249000,
+      comparePrice: 490000,
+      demoUrl: "vietpack-cam/index.html",
+      deliverables: [
+        "Mã License Key PRO (HMAC-SHA256) tắt watermark vĩnh viễn cho toàn bộ máy tính trong kho",
+        "Gói Chrome/Edge Extension VietPack Seller Guard cài 1 phút tính lãi ròng & mở quay 1 bấm từ Shopee/TikTok",
+        "Hướng dẫn setup súng quét USB 200k & quy trình thắng khiếu nại hàng rỗng/thiếu hàng"
+      ],
+      status: "available"
+    },
+    {
+      id: "SVC-SEPAY-AUTOMATION",
+      code: "SVWH",
+      category: "service",
+      badge: "Dịch vụ Bàn Giao Chạy Thật • 48h",
+      title: "Thiết Lập Tự Động Đối Soát VietQR (SePay/Casso) + Bot Telegram & Google Sheets",
+      summary: "Giải pháp bàn giao chạy thực tế cho Shop/Chủ trọ/SaaS: khách chuyển khoản VietQR → tự động ghi nhận vào Google Sheets, bắn thông báo Telegram/Zalo trong 3 giây & tự gửi hóa đơn/file cho khách 24/7.",
+      price: 790000,
+      comparePrice: 1200000,
+      deliverables: [
+        "Cấu hình Webhook ngân hàng (SePay/Casso) chống trùng giao dịch (idempotent) chạy thực tế",
+        "Tích hợp Google Apps Script / Telegram Bot báo đơn & xuất biên lai tự động",
+        "Bàn giao toàn bộ mã nguồn, tài liệu vận hành & bảo hành kỹ thuật 30 ngày"
+      ],
+      status: "available"
+    },
+    {
       id: "CODE-COMBO-6-TOOLS",
       code: "CB6T",
       category: "code",
