@@ -30,6 +30,38 @@ window.VIETKIT_CONFIG = {
       status: "available"
     },
     {
+      id: "NON-CODE-TAICHINH-2027",
+      code: "TC27",
+      category: "excel",
+      badge: "Mới • Dân Văn Phòng & Gia Đình",
+      title: "File Excel & Sheets Quản Lý Tài Chính Cá Nhân, Quỹ Tết 2027 & Thuế TNCN 2026",
+      summary: "5 sheet công thức tự động 100%: Dashboard 50/30/20, Bảng tính Lương Gross–Net chuẩn Luật Thuế TNCN 2026 (5 bậc 5/10/20/30/35%, 15,5tr/6,2tr), Sổ thu chi 12 tháng & Dự toán Tết 2027.",
+      price: 59000,
+      comparePrice: 119000,
+      deliverables: [
+        "File Microsoft Excel (.xlsx) & tương thích Google Sheets gồm 5 sheet liên kết tự động",
+        "Áp dụng chính xác Luật Thuế TNCN 109/2025/QH15 (5 bậc mới 2026)",
+        "Bảng dự toán 10 hạng mục chi tiêu Tết 2027 & tiến độ quỹ tiết kiệm"
+      ],
+      status: "available"
+    },
+    {
+      id: "NON-CODE-MAU-CHUTRO",
+      code: "BMPT",
+      category: "excel",
+      badge: "Mới • Bộ 5 Biểu Mẫu Word In A4 Ngay",
+      title: "Trọn Bộ 5 Biểu Mẫu Pháp Lý & Vận Hành Nhà Trọ Chuẩn Việt Nam 2026 (.DOCX)",
+      summary: "Mở Word chỉnh sửa & in A4 dùng ngay: (1) Hợp đồng thuê trọ, (2) Biên bản bàn giao tài sản & điện nước, (3) Thanh lý hoàn cọc, (4) Nội quy PCCC dán tường, (5) Phiếu thông báo tiền phòng.",
+      price: 49000,
+      comparePrice: 99000,
+      deliverables: [
+        "File Word (.docx) chuẩn hành chính Việt Nam — sửa tên & in A4 trong 2 phút",
+        "Đầy đủ điều khoản chống tranh chấp tiền cọc, điện nước & quy định PCCC mới",
+        "Tặng kèm link dùng công cụ tạo phiếu thu VietQR miễn phí trọn đời"
+      ],
+      status: "available"
+    },
+    {
       id: "PT-EXCEL-PRO",
       code: "PTEX",
       category: "excel",
