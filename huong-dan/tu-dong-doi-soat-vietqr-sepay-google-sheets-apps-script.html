@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng Dẫn Tự Động Đối Soát Chuyển Khoản VietQR (SePay / Casso) Vào Google Sheets Bằng Apps Script (0đ Server)</title>
+  <meta name="description" content="Chi tiết kiến trúc kết nối Webhook SePay & Casso vào Google Apps Script (LockService chống Race Condition, chống trùng TxId) tự động xác nhận đơn PAID, gửi Email giao file & bắn Telegram 3 giây — 0đ tiền thuê server." />
+  <link rel="canonical" href="https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/tu-dong-doi-soat-vietqr-sepay-google-sheets-apps-script.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261217v2" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Tự Động Đối Soát Chuyển Khoản VietQR (SePay / Casso) Vào Google Sheets Bằng Apps Script — 0đ Tiền Server",
+    "inLanguage": "vi",
+    "author": { "@type": "Organization", "name": "VietKit Studio" }
+  }
+  </script>
+  <style>
+    .article-wrap { max-width: 820px; margin: 36px auto; padding: 0 18px 60px; }
+    .article-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 32px; box-shadow: 0 4px 18px rgba(15,23,42,.05); }
+    .article-card h1 { font-size: 1.85rem; line-height: 1.3; margin: 12px 0 16px; color: #0f172a; }
+    .article-card h2 { font-size: 1.22rem; margin: 26px 0 10px; color: #0f766e; }
+    .article-card p, .article-card li { color: #334155; line-height: 1.75; font-size: 0.97rem; }
+    pre { background: #0f172a; color: #a7f3d0; padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 0.86rem; line-height: 1.55; }
+    .callout { background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid #0f766e; border-radius: 12px; padding: 16px 20px; margin: 20px 0; }
+    .cta-box { background: linear-gradient(135deg, #0f172a, #0369a1); color: #fff; border-radius: 16px; padding: 24px; margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .cta-box h3 { margin: 0 0 6px; color: #fff; }
+    .cta-box p { margin: 0; color: #cbd5e1; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">VK</span><span>VietKit Studio</span></a>
+      <nav class="nav-links">
+        <a href="../vietautopay-demo.html">Demo VietAutoPay</a>
+        <a href="../vietpack-cam/">VietPack Cam Pro</a>
+        <a href="../index.html#san-pham">Sản phẩm &amp; Dịch vụ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="../vietautopay-demo.html">Chạy Thử Demo</a>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <article class="article-card">
+      <span class="badge badge-live">Automation • Google Apps Script • SePay &amp; Casso</span>
+      <h1>Tự Động Đối Soát Chuyển Khoản VietQR Vào Google Sheets Bằng Apps Script — 0đ Tiền Server, Giao Hàng Sau 3 Giây</h1>
+      <p>Nếu bạn đang bán khóa học online, ebook, template Excel, phần mềm hoặc thu tiền đặt cọc trên LadiPage / Landing Page, nỗi đau lớn nhất là phải <strong>mở app ngân hàng kiểm tra biến động số dư bằng tay</strong> rồi gửi link cho từng khách. Dùng <strong>Google Apps Script Web App + SePay/Casso Webhook</strong> giúp bạn tự động hóa hoàn toàn 24/7 với <strong>chi phí server 0đ/tháng</strong>.</p>
+
+      <h2>1. Luồng hoạt động thực tế (3 giây từ lúc khách bấm Chuyển khoản)</h2>
+      <ol>
+        <li><strong>Bước 1 — Sinh mã đơn &amp; VietQR động:</strong> Trang checkout gọi <code>doGet(?action=create)</code> tạo mã đơn duy nhất (VD: <code>VAP482910</code>), ghi dòng <code>PENDING</code> vào sheet <code>Orders</code> và hiển thị ảnh VietQR điền sẵn số tiền + nội dung.</li>
+        <li><strong>Bước 2 — Webhook SePay / Casso báo về:</strong> Khi tiền vào tài khoản ngân hàng, SePay hoặc Casso lập tức gửi HTTP <code>POST</code> JSON tới URL Google Apps Script Web App (kèm tham số bảo mật <code>?secret=...</code>).</li>
+        <li><strong>Bước 3 — Khóa chống xung đột (LockService) &amp; Idempotency:</strong> Script dùng <code>LockService.getScriptLock().tryLock(15000)</code> để chống lỗi ghi đè khi 2 khách chuyển cùng lúc, đồng thời đối chiếu <code>TxId</code> trong sheet <code>WebhookLogs</code> để bỏ qua nếu cổng webhook retry.</li>
+        <li><strong>Bước 4 — Tự động mở khóa &amp; gửi Email + Telegram:</strong> Nếu đủ số tiền → đổi trạng thái sang <code>PAID</code>, tự động gửi Email HTML chứa link tải qua <code>MailApp.sendEmail()</code>, bắn thông báo về Telegram chủ shop và trang checkout tự mở khóa nút tải ngay lập tức!</li>
+      </ol>
+
+      <h2>2. Đoạn code khóa chống Race Condition &amp; chống xử lý lặp bắt buộc phải có</h2>
+      <pre><code>function doPost(e) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) {
+    return jsonOut_({ ok: false, error: 'Busy lock, retry' });
+  }
+  try {
+    // 1. Xác thực secret trên URL webhook (?secret=...)
+    // 2. Kiểm tra TxId đã tồn tại trong sheet WebhookLogs chưa (Idempotency)
+    // 3. Tách mã đơn VAPxxxxxx bằng Regex, cộng dồn tiền & phát hiện chuyển thiếu (PARTIAL_PAID)
+    // 4. Đổi PAID -> gửi Email HTML + Telegram Bot Alert
+  } finally {
+    lock.releaseLock();
+  }
+}</code></pre>
+
+      <div class="callout">
+        <strong>Lưu ý kỹ thuật quan trọng:</strong> Nhiều đoạn script chia sẻ miễn phí trên mạng <em>không có</em> <code>LockService</code> và không ghi sổ <code>WebhookLogs</code> kiểm tra trùng <code>TxId</code>, dẫn đến lỗi khi SePay/Casso retry sẽ gửi lặp 2–3 email cho khách hoặc tính nhầm doanh thu. Hệ thống <strong>VietAutoPay Sheet Engine</strong> đã xử lý triệt để cả 2 lỗi này cùng cảnh báo chuyển thiếu tiền (<code>PARTIAL_PAID</code>).
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <h3>Trải Nghiệm Trực Tiếp hoặc Nhận Thiết Lập Trọn Gói Trong 48h</h3>
+          <p>Mua trọn bộ code Google Apps Script + Checkout (`299.000đ`) hoặc thuê setup chạy thực tế trên tài khoản ngân hàng &amp; Telegram của bạn (`790.000đ`).</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="../vietautopay-demo.html">Mở Sandbox Demo →</a>
+          <a class="btn btn-secondary" href="../index.html?buy=FLAGSHIP-VIETAUTOPAY" style="background:#fff;color:#0f172a;">Mua Code 299k</a>
+          <a class="btn btn-secondary" href="../index.html?buy=SVC-SEPAY-AUTOMATION" style="background:#fef08a;color:#0f172a;">Thuê Setup 790k</a>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

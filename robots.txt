@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://tinhgenshin1906-bot.github.io/vietkit-studio/sitemap.xml
