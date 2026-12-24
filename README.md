@@ -1,9 +1,11 @@
-# VietKit Studio — VietPack Cam Pro, 6 Công Cụ Web Miễn Phí & Kho Mã Nguồn Production
+# VietKit Studio — 3 Hệ Thống Production, 10 Công Cụ Web Miễn Phí & Dịch Vụ Tự Động Hóa 48h
 
-Bộ giải pháp thực chiến cho nhà bán hàng TMĐT, hộ kinh doanh và lập trình viên Việt Nam: nổi bật với **VietPack Cam Pro** (hệ thống quay video đóng hàng quét mã vận đơn tự động chống bom hàng Shopee/TikTok — React 18 + TypeScript + Canvas 30fps SHA-256 + Chrome Extension MV3 + SePay Webhook), bộ 6 công cụ web VietQR miễn phí, cẩm nang 2026 và kho mã nguồn Full-Stack.
+Bộ giải pháp thực chiến cho nhà bán hàng TMĐT, kế toán, chủ nhà trọ và lập trình viên Việt Nam: nổi bật với **VietPack Cam Pro** (quay video đóng hàng chống bom hàng Shopee/TikTok 30fps SHA-256), **VietSaoKe Pro** (bóc tách sao kê ngân hàng PDF sang Excel 3 sheet 100% offline), **VietAutoPay Sheet Engine** (đối soát VietQR SePay/Casso vào Google Sheets 0đ server), bộ 10 công cụ web miễn phí và dịch vụ tự động hóa 48h.
 
 - **Trang chủ:** https://tinhgenshin1906-bot.github.io/vietkit-studio/
+- **Dịch vụ tự động hóa trọn gói 48h (490k–1.490k):** https://tinhgenshin1906-bot.github.io/vietkit-studio/dich-vu-tu-dong-hoa-48h.html
 - **Mở ngay VietPack Cam Pro (Live Studio):** https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/
+- **Mở ngay VietSaoKe Pro (PDF → Excel Offline):** https://tinhgenshin1906-bot.github.io/vietkit-studio/vietsaoke-pro/
 
 ---
 
@@ -50,7 +52,8 @@ Toàn bộ 8 hệ thống đều đạt chuẩn **v2.0**: Đăng ký/Đăng nh�
 
 ---
 
-## 3. Cẩm Nang & Hướng Dẫn Thực Chiến 2026 (5 Bài Chuyên Sâu)
+## 3. Cẩm Nang & Hướng Dẫn Thực Chiến 2026 (6 Bài Chuyên Sâu)
+- [Cách Chuyển Sao Kê Ngân Hàng PDF Sang Excel 100% Offline Không Lo Lộ Dữ Liệu](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/boc-tach-sao-ke-ngan-hang-pdf-sang-excel-offline.html)
 - [Cách Quay Video Đóng Hàng Shopee / TikTok Quét Mã Vận Đơn Chuẩn Thắng Khiếu Nại](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/quay-video-dong-hang-shopee-tiktok-chong-bom-hang.html)
 - [Tự Động Đối Soát Chuyển Khoản VietQR (SePay / Casso) Vào Google Sheets Bằng Apps Script (0đ Server)](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/tu-dong-doi-soat-vietqr-sepay-google-sheets-apps-script.html)
 - [Cách Tính Lương Gross – Net & Thuế TNCN 2026 (Biểu Thuế 5 Bậc, 15,5Tr / 6,2Tr)](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/cach-tinh-thue-tncn-2026-5-bac.html)

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dịch Vụ Tự Động Hóa 48h — SePay VietQR, Google Apps Script, Tool Kho TMĐT | VietKit Studio</title>
+  <meta name="description" content="Nhận thiết lập tự động hóa vận hành trong 48 giờ: đối soát chuyển khoản VietQR (SePay/Casso) vào Google Sheets + Telegram 0đ server, hệ thống quay đóng hàng đa bàn chống bom hàng, tool Excel/PDF & Landing Page bán hàng." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dịch Vụ Tự Động Hóa 48h Cho Shop, Chủ Trọ &amp; Doanh Nghiệp | VietKit Studio" />
+  <meta property="og:description" content="4 gói cố định từ 490.000đ đến 1.490.000đ — không phí thuê bao tháng, bàn giao 100% mã nguồn &amp; bảo hành 30 ngày. Xem trực tiếp 3 hệ thống Production đang chạy thật." />
+  <meta property="og:url" content="https://tinhgenshin1906-bot.github.io/vietkit-studio/dich-vu-tu-dong-hoa-48h.html" />
+  <meta property="og:image" content="https://tinhgenshin1906-bot.github.io/vietkit-studio/og-cover.png?v=20261217v3" />
+  <link rel="canonical" href="https://tinhgenshin1906-bot.github.io/vietkit-studio/dich-vu-tu-dong-hoa-48h.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Dịch Vụ Tự Động Hóa Vận Hành 48h — VietKit Studio",
+    "provider": {
+      "@type": "Organization",
+      "name": "VietKit Studio",
+      "url": "https://tinhgenshin1906-bot.github.io/vietkit-studio/",
+      "email": "tinhgenshin1906@gmail.com"
+    },
+    "areaServed": "VN",
+    "serviceType": "Automation, Google Apps Script, VietQR SePay/Casso Webhook, Warehouse Video Packing & Custom Web Tool",
+    "offers": [
+      { "@type": "Offer", "name": "Tự Động Hóa Excel / Google Sheets / Tool Dữ Liệu", "price": "490000", "priceCurrency": "VND" },
+      { "@type": "Offer", "name": "Landing Page Bán Hàng Tích Hợp VietQR", "price": "590000", "priceCurrency": "VND" },
+      { "@type": "Offer", "name": "Thiết Lập Đối Soát VietQR SePay/Casso + Google Sheets + Telegram", "price": "790000", "priceCurrency": "VND" },
+      { "@type": "Offer", "name": "Triển Khai Trọn Bộ Hệ Thống Kho Đóng Hàng Đa Bàn + SePay Automation", "price": "1490000", "priceCurrency": "VND" }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261217v2" />
+  <style>
+    .svc-hero {
+      padding: 44px 0 34px;
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #f8fafc;
+    }
+    .svc-hero h1 {
+      margin: 14px 0 12px;
+      font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+      line-height: 1.22;
+      color: #ffffff;
+    }
+    .svc-hero .lead {
+      color: #cbd5e1;
+      max-width: 720px;
+      font-size: 1.03rem;
+    }
+    .svc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.18);
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      color: #99f6e4;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .svc-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .svc-stat-box {
+      background: rgba(15, 23, 42, 0.48);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .svc-stat-box strong {
+      display: block;
+      font-size: 1.25rem;
+      color: #5eead4;
+      margin-bottom: 2px;
+    }
+    .svc-stat-box span {
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .pkg-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      position: relative;
+    }
+    .pkg-card.featured {
+      border: 2px solid #0f766e;
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 42%);
+      box-shadow: 0 10px 28px rgba(15, 118, 110, 0.12);
+    }
+    .pkg-card.enterprise {
+      border: 2px solid #0f172a;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 45%);
+    }
+    .pkg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .pkg-card h3 {
+      margin: 6px 0 8px;
+      font-size: 1.18rem;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .pkg-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 12px 0 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .pkg-price {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0f766e;
+    }
+    .pkg-old {
+      font-size: 0.92rem;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+    .pkg-time {
+      margin-left: auto;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .pkg-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .proof-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tech-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .step-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .brief-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      min-height: 220px;
+      border: 1px solid #334155;
+    }
+    @media (max-width: 900px) {
+      .svc-stats, .pkg-grid, .proof-grid, .step-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">VK</span>
+        <span>VietKit Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="vietpack-cam/">VietPack Cam Pro</a>
+        <a href="vietsaoke-pro/">VietSaoKe PDF</a>
+        <a href="vietautopay-demo.html">VietAutoPay</a>
+        <a class="active" href="dich-vu-tu-dong-hoa-48h.html">Dịch vụ 48h</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#soan-yeu-cau">Nhận báo giá 0đ</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="svc-hero">
+      <div class="container">
+        <span class="svc-pill">⚡ Bàn Giao Chạy Thật Trong 24–48h • Trả 1 Lần, 0đ Phí Thuê Bao Tháng</span>
+        <h1>Tự Động Hóa Vận Hành Shop, Chủ Trọ &amp; Kế Toán — Bàn Giao Trọn Mã Nguồn Trong 48 Giờ</h1>
+        <p class="lead">
+          Thay vì trả 300.000đ–1.500.000đ mỗi tháng cho phần mềm đóng hộp cồng kềnh hoặc ngồi đối soát chuyển khoản, copy sao kê PDF và đóng gói bằng tay: VietKit Studio thiết kế &amp; triển khai hệ thống <strong>chạy thật trên dữ liệu của bạn</strong>, lưu trên Google Sheets / máy nội bộ (<strong>0đ tiền server</strong>) và bàn giao 100% mã nguồn.
+        </p>
+        <div class="hero-actions" style="margin-top:20px;">
+          <a class="btn btn-primary" href="#bang-gia">Xem 4 Gói Cố Định (Từ 490k)</a>
+          <a class="btn btn-secondary" style="background:rgba(255,255,255,0.1); color:#ffffff; border-color:rgba(255,255,255,0.3);" href="#soan-yeu-cau">Soạn Yêu Cầu Tư Vấn Miễn Phí →</a>
+        </div>
+        <div class="svc-stats">
+          <div class="svc-stat-box">
+            <strong>24 – 48 giờ</strong>
+            <span>Từ lúc chốt bài toán đến khi có bản chạy thật để test</span>
+          </div>
+          <div class="svc-stat-box">
+            <strong>0đ / tháng</strong>
+            <span>Ưu tiên Google Apps Script, Offline Web &amp; GitHub Pages</span>
+          </div>
+          <div class="svc-stat-box">
+            <strong>100% Full Code</strong>
+            <span>Không khóa bản quyền, không phụ thuộc bên thứ 3</span>
+          </div>
+          <div class="svc-stat-box">
+            <strong>Bảo hành 30 ngày</strong>
+            <span>Hỗ trợ tinh chỉnh lỗi phát sinh khi đưa vào chạy thực tế</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bang-chung" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Năng lực kỹ thuật thực tế — Bấm chạy thử ngay trên trình duyệt</h2>
+            <p>Không chỉ giới thiệu trên slide: toàn bộ 3 hệ thống Production dưới đây do VietKit Studio tự kiến trúc và đang chạy live 24/7 để bạn kiểm chứng chất lượng code trước khi đặt dịch vụ.</p>
+          </div>
+        </div>
+
+        <div class="proof-grid">
+          <article class="proof-card">
+            <span class="badge badge-live">Hệ Thống Kho TMĐT • Live</span>
+            <h3 style="margin:0;">VietPack Cam Pro (3 Lớp)</h3>
+            <p style="margin:0; font-size:0.9rem; color:#475569;">Quay video đóng hàng 30fps ghi đè giờ mili-giây + <strong>SHA-256</strong> trực tiếp lên khung hình, nhận súng quét USB/QR, Chrome Extension MV3 cho Shopee/TikTok &amp; Server đồng bộ đa bàn + Webhook SePay.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">React 18 / TS</span>
+              <span class="tech-tag">Canvas 30fps + SHA-256</span>
+              <span class="tech-tag">Chrome Ext MV3</span>
+              <span class="tech-tag">Docker / SQL</span>
+            </div>
+            <div style="margin-top:auto; padding-top:6px;">
+              <a class="btn btn-soft btn-sm btn-full" href="vietpack-cam/" target="_blank" rel="noopener">Mở Live Studio (Có Bàn Ảo 30fps) →</a>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <span class="badge badge-live">Kế Toán Offline • Live</span>
+            <h3 style="margin:0;">VietSaoKe Pro (PDF → Excel)</h3>
+            <p style="margin:0; font-size:0.9rem; color:#475569;">Bóc tách sao kê ngân hàng PDF sang Excel 3 sheet <strong>100% cục bộ trên trình duyệt</strong> (0 upload server): gom tọa độ (X, Y) PDF.js, nối diễn giải đa dòng &amp; kiểm tra đối soát số dư toán học 100%.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">PDF.js Local Worker</span>
+              <span class="tech-tag">Coordinate Parser</span>
+              <span class="tech-tag">SheetJS .XLSX</span>
+              <span class="tech-tag">Zero Upload</span>
+            </div>
+            <div style="margin-top:auto; padding-top:6px;">
+              <a class="btn btn-soft btn-sm btn-full" href="vietsaoke-pro/" target="_blank" rel="noopener">Mở Live App (Có PDF Mẫu 2 Trang) →</a>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <span class="badge badge-live">Automation 0đ Server • Live</span>
+            <h3 style="margin:0;">VietAutoPay Sheet Engine</h3>
+            <p style="margin:0; font-size:0.9rem; color:#475569;">Nhận Webhook chuyển khoản <strong>SePay &amp; Casso</strong> trực tiếp vào Google Sheets qua Apps Script: dùng <code>LockService</code> chống xung đột, chống trùng <code>TxId</code>, tự gửi Email hóa đơn &amp; bắn Telegram sau 3 giây.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">Google Apps Script V8</span>
+              <span class="tech-tag">SePay / Casso Webhook</span>
+              <span class="tech-tag">LockService</span>
+              <span class="tech-tag">Telegram Bot</span>
+            </div>
+            <div style="margin-top:auto; padding-top:6px;">
+              <a class="btn btn-soft btn-sm btn-full" href="vietautopay-demo.html" target="_blank" rel="noopener">Chạy Live Sandbox Đối Soát 3 Giây →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="bang-gia" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>4 Gói Dịch Vụ Trọn Gói — Minh Bạch Giá &amp; Đầu Ra</h2>
+            <p>Không phát sinh chi phí ẩn. Bạn có thể chọn gửi mô tả yêu cầu để chốt phương án miễn phí trước, hoặc đặt lịch triển khai trực tiếp qua VietQR.</p>
+          </div>
+        </div>
+
+        <div class="pkg-grid">
+          <article class="pkg-card">
+            <div class="pkg-head">
+              <span class="badge badge-live">Gói 1 • Hộ Kinh Doanh &amp; Văn Phòng</span>
+            </div>
+            <h3>Tự Động Hóa Excel / Google Sheets / Tool Xử Lý Dữ Liệu Theo Yêu Cầu</h3>
+            <p style="margin:0; color:#475569; font-size:0.92rem;">Dành cho chủ shop, kế toán, chủ nhà trọ hoặc văn phòng đang tốn hàng giờ mỗi tuần để gộp file sàn TMĐT, chốt điện nước VietQR, lọc sao kê PDF/CSV hoặc lập báo cáo lãi lỗ.</p>
+            <div class="pkg-price-row">
+              <span class="pkg-price">490.000đ</span>
+              <span class="pkg-old">750.000đ</span>
+              <span class="pkg-time">Giao 24–48h</span>
+            </div>
+            <ul class="card-list">
+              <li>Thiết kế file Excel / Google Sheets / Apps Script hoặc tool HTML/Python sạch, dễ dùng.</li>
+              <li>Tự động hóa công thức, tạo mã VietQR hàng loạt, lọc báo cáo hoặc xuất PDF/CSV 1 bấm.</li>
+              <li>Kiểm thử trên bộ dữ liệu mẫu thực tế của bạn, chống gõ sai công thức.</li>
+              <li>Bàn giao full file + tài liệu hướng dẫn + bảo hành chỉnh sửa 30 ngày.</li>
+            </ul>
+            <div class="pkg-actions">
+              <a class="btn btn-primary btn-sm" href="index.html?buy=SVC-AUTO-SHEET">Đặt Gói 490k (VietQR) →</a>
+              <button class="btn btn-secondary btn-sm" type="button" data-pick-pkg="SVC-AUTO-SHEET">Soạn yêu cầu trước (0đ)</button>
+            </div>
+          </article>
+
+          <article class="pkg-card">
+            <div class="pkg-head">
+              <span class="badge badge-live">Gói 2 • Shop, Dịch Vụ &amp; Cá Nhân</span>
+            </div>
+            <h3>Landing Page Bán Hàng / Giới Thiệu Dịch Vụ Tốc Độ &lt; 1s + VietQR</h3>
+            <p style="margin:0; color:#475569; font-size:0.92rem;">Trang đích bán hàng tải siêu nhanh trên 4G, chuẩn hiển thị di động &amp; SEO tiếng Việt, gắn sẵn nút gọi/Zalo, Form đặt hàng &amp; mã VietQR chuyển khoản động — chạy miễn phí không tốn phí hosting.</p>
+            <div class="pkg-price-row">
+              <span class="pkg-price">590.000đ</span>
+              <span class="pkg-old">890.000đ</span>
+              <span class="pkg-time">Giao 24–48h</span>
+            </div>
+            <ul class="card-list">
+              <li>Thiết kế bố cục chuyển đổi cao theo đúng sản phẩm/dịch vụ của bạn (Responsive Mobile + PC).</li>
+              <li>Tích hợp nút Zalo/Hotline, bảng giá, FAQ, Form chốt đơn &amp; khung VietQR động điền sẵn số tiền.</li>
+              <li>Triển khai live miễn phí trọn đời trên GitHub Pages / Netlify / Cloudflare Pages (hoặc gắn tên miền riêng).</li>
+              <li>Bàn giao 100% mã nguồn sạch + hướng dẫn tự sửa nội dung/giá trong 2 phút.</li>
+            </ul>
+            <div class="pkg-actions">
+              <a class="btn btn-primary btn-sm" href="index.html?buy=SVC-LANDING">Đặt Gói 590k (VietQR) →</a>
+              <button class="btn btn-secondary btn-sm" type="button" data-pick-pkg="SVC-LANDING">Soạn yêu cầu trước (0đ)</button>
+            </div>
+          </article>
+
+          <article class="pkg-card featured">
+            <div class="pkg-head">
+              <span class="badge badge-live" style="background:#0f766e; color:#ffffff;">⭐ Phổ Biến Nhất • 0đ Tiền Server</span>
+            </div>
+            <h3>Triển Khai Đối Soát Chuyển Khoản VietQR (SePay / Casso) + Google Sheets &amp; Bot Telegram</h3>
+            <p style="margin:0; color:#475569; font-size:0.92rem;">Tự động hóa 100% khâu thu tiền 24/7 cho Shop bán tài liệu/khóa học, Chủ nhà trọ nhiều phòng, CLB Pickleball hoặc SaaS: khách quét QR xong 3 giây → tự gạch nợ trên Sheets, báo Telegram &amp; gửi Email bàn giao.</p>
+            <div class="pkg-price-row">
+              <span class="pkg-price">790.000đ</span>
+              <span class="pkg-old">1.200.000đ</span>
+              <span class="pkg-time">Giao 48h</span>
+            </div>
+            <ul class="card-list">
+              <li>Cấu hình hoàn chỉnh Webhook <strong>SePay hoặc Casso</strong> với ngân hàng của bạn (VCB, MB, ACB, TPB, Techcombank...).</li>
+              <li>Code Google Apps Script chuẩn Production: <code>LockService</code> chống trùng giao dịch, tách đơn chuyển thiếu (<code>PARTIAL_PAID</code>).</li>
+              <li>Tự động bắn thông báo đơn về <strong>Telegram Bot</strong> (kèm báo cáo tổng doanh thu 21:00 mỗi tối) &amp; gửi Email biên lai/link tải.</li>
+              <li>Kèm 01 trang Checkout HTML tạo mã VietQR động + bàn giao toàn bộ code &amp; bảo hành 30 ngày.</li>
+            </ul>
+            <div class="pkg-actions">
+              <a class="btn btn-primary btn-sm" href="index.html?buy=SVC-SEPAY-AUTOMATION">Đặt Gói 790k (VietQR) →</a>
+              <button class="btn btn-secondary btn-sm" type="button" data-pick-pkg="SVC-SEPAY-AUTOMATION">Soạn yêu cầu trước (0đ)</button>
+            </div>
+          </article>
+
+          <article class="pkg-card enterprise">
+            <div class="pkg-head">
+              <span class="badge badge-live" style="background:#0f172a; color:#ffffff;">Gói 4 • Kho TMĐT &amp; Doanh Nghiệp</span>
+            </div>
+            <h3>Triển Khai Trọn Bộ Hệ Thống Kho Đóng Hàng Đa Bàn + Tự Động Đối Soát VietQR</h3>
+            <p style="margin:0; color:#475569; font-size:0.92rem;">Dành cho kho Shopee / TikTok Shop / Lazada (từ 50–3.000 đơn/ngày) muốn dứt điểm hoàn toàn thất thoát bom hàng &amp; bỏ hẳn phí thuê phần mềm hàng tháng.</p>
+            <div class="pkg-price-row">
+              <span class="pkg-price">1.490.000đ</span>
+              <span class="pkg-old">2.400.000đ</span>
+              <span class="pkg-time">Giao 48–72h</span>
+            </div>
+            <ul class="card-list">
+              <li>Cài đặt <strong>VietPack Cam Pro</strong> không giới hạn số máy trong kho + Chrome Extension MV3 cho Shopee/TikTok.</li>
+              <li>Triển khai Server đồng bộ đa bàn nội bộ (Windows/Docker) cảnh báo trùng mã vận đơn chéo giữa các bàn đóng gói.</li>
+              <li>Tùy biến tên kho/logo lên khung video SHA-256 &amp; mẫu Biên Bản Khiếu Nại PDF + hướng dẫn cài súng quét USB 200k.</li>
+              <li>Tặng kèm cài đặt 01 luồng <strong>VietSaoKe Pro</strong> hoặc Webhook đối soát Google Sheets + bảo hành kỹ thuật 30 ngày.</li>
+            </ul>
+            <div class="pkg-actions">
+              <a class="btn btn-primary btn-sm" href="index.html?buy=SVC-WAREHOUSE-SETUP">Đặt Gói 1.490k (VietQR) →</a>
+              <button class="btn btn-secondary btn-sm" type="button" data-pick-pkg="SVC-WAREHOUSE-SETUP">Soạn yêu cầu trước (0đ)</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Quy trình làm việc 4 bước — Rõ ràng, không rủi ro</h2>
+            <p>Chốt đúng phạm vi và kết quả đầu ra trước khi bắt đầu để cả hai bên tiết kiệm tối đa thời gian.</p>
+          </div>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3 style="margin:0 0 6px; font-size:1rem;">Gửi bài toán thực tế</h3>
+            <p style="margin:0; font-size:0.88rem; color:#475569;">Chọn gói phù hợp và mô tả ngắn công việc bạn đang làm thủ công (file mẫu / quy trình hiện tại) qua khung bên dưới.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3 style="margin:0 0 6px; font-size:1rem;">Chốt phương án &amp; báo giá</h3>
+            <p style="margin:0; font-size:0.88rem; color:#475569;">Trong 2–6 giờ, VietKit Studio phản hồi Email với kiến trúc cụ thể, danh sách đầu ra và giá trọn gói cố định (không phát sinh).</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3 style="margin:0 0 6px; font-size:1rem;">Triển khai &amp; test dữ liệu thật</h3>
+            <p style="margin:0; font-size:0.88rem; color:#475569;">Lập trình, kết nối webhook/sheet và gửi bản chạy thử trong 24–48 giờ để bạn trực tiếp kiểm tra trên dữ liệu thực tế.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3 style="margin:0 0 6px; font-size:1rem;">Bàn giao full code &amp; bảo hành</h3>
+            <p style="margin:0; font-size:0.88rem; color:#475569;">Bàn giao 100% mã nguồn, file cài đặt, hướng dẫn vận hành 5 phút và đồng hành hỗ trợ kỹ thuật miễn phí 30 ngày.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="soan-yeu-cau" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Soạn Yêu Cầu Nhận Phương Án &amp; Báo Giá Miễn Phí (30 Giây)</h2>
+            <p>Điền nhanh vài thông tin cơ bản — hệ thống tự tạo bản mô tả kỹ thuật chuẩn gửi thẳng tới <strong>tinhgenshin1906@gmail.com</strong>.</p>
+          </div>
+        </div>
+
+        <div class="tool-layout">
+          <section class="panel">
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="b-pkg">1. Gói dịch vụ bạn quan tâm</label>
+                <select id="b-pkg">
+                  <option value="SVC-SEPAY-AUTOMATION" selected>Gói 3 — Đối Soát VietQR (SePay/Casso) + Sheets + Telegram (790.000đ)</option>
+                  <option value="SVC-WAREHOUSE-SETUP">Gói 4 — Trọn Bộ Kho Đóng Hàng Đa Bàn + VietQR Automation (1.490.000đ)</option>
+                  <option value="SVC-AUTO-SHEET">Gói 1 — Tự Động Hóa Excel / Google Sheets / Tool Dữ Liệu (490.000đ)</option>
+                  <option value="SVC-LANDING">Gói 2 — Landing Page Bán Hàng + VietQR Tốc Độ Cao (590.000đ)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="b-sector">2. Lĩnh vực / Mô hình của bạn</label>
+                <select id="b-sector">
+                  <option value="Shop Shopee / TikTok Shop / TMĐT">Shop Shopee / TikTok Shop / TMĐT</option>
+                  <option value="Chủ nhà trọ / Căn hộ dịch vụ">Chủ nhà trọ / Căn hộ dịch vụ</option>
+                  <option value="Kế toán / Hộ kinh doanh / Văn phòng">Kế toán / Hộ kinh doanh / Văn phòng</option>
+                  <option value="Bán khóa học / Sản phẩm số / SaaS">Bán khóa học / Sản phẩm số / SaaS</option>
+                  <option value="Quán Cafe / Phòng khám / Sân thể thao">Quán Cafe / Phòng khám / Sân thể thao</option>
+                  <option value="Lĩnh vực khác">Lĩnh vực khác</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="b-contact">3. Email hoặc SĐT/Zalo liên hệ</label>
+                <input id="b-contact" type="text" placeholder="vd: tenban@gmail.com hoặc 09xx..." />
+              </div>
+              <div class="field span-2">
+                <label for="b-goal">4. Công việc bạn muốn tự động hóa / Yêu cầu chính</label>
+                <textarea id="b-goal" rows="4" placeholder="Ví dụ: Shop mình 120 đơn/ngày trên Shopee + TikTok, cần setup 2 máy đóng hàng chống trùng mã và tự đồng bộ tiền chuyển khoản VCB vào Google Sheets báo Telegram..."></textarea>
+              </div>
+              <div class="field span-2">
+                <label for="b-timeline">5. Thời gian mong muốn nhận bàn giao</label>
+                <select id="b-timeline">
+                  <option value="Càng sớm càng tốt (24–48 giờ)">Càng sớm càng tốt (24–48 giờ)</option>
+                  <option value="Trong tuần này (3–5 ngày)">Trong tuần này (3–5 ngày)</option>
+                  <option value="Cần tư vấn phương án & báo giá trước">Cần tư vấn phương án &amp; báo giá trước</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <aside class="preview-sticky">
+            <div class="panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+                <strong style="color:#0f172a;">Bản mô tả yêu cầu (Xem trước)</strong>
+                <span class="badge badge-live" style="margin:0;">Tư vấn 0đ</span>
+              </div>
+              <div id="brief-preview" class="brief-box"></div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+                <button id="btn-send-email" class="btn btn-primary" style="flex:1;" type="button">✉️ Mở Email Gửi Yêu Cầu</button>
+                <button id="btn-copy-brief" class="btn btn-secondary" type="button">📋 Copy Nội Dung</button>
+              </div>
+              <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="inline-note">Đã rõ nhu cầu &amp; muốn giữ slot triển khai ngay?</span>
+                <a id="btn-direct-book" class="btn btn-soft btn-sm" href="index.html?buy=SVC-SEPAY-AUTOMATION">Đặt lịch qua VietQR →</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Câu hỏi thường gặp khi đặt dịch vụ 48h</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>1. Hệ thống bàn giao có tốn tiền thuê server / VPS hàng tháng không?</summary>
+            <p>Không bắt buộc. Với gói Sheets Automation, SePay/Casso Webhook và Landing Page, toàn bộ hệ thống chạy trực tiếp trên Google Sheets + Apps Script hoặc GitHub Pages/Cloudflare Pages hoàn toàn <strong>0đ/tháng</strong>. Với gói Kho Đa Bàn (VietPack Cam Pro), bạn có thể chạy ngay trên 1 máy tính sẵn có tại kho qua mạng LAN nội bộ.</p>
+          </details>
+          <details class="faq-item">
+            <summary>2. Dữ liệu sao kê ngân hàng, danh sách đơn hàng của shop có bị gửi lên server trung gian không?</summary>
+            <p>Không. Mọi script Google Apps Script đều chạy trực tiếp trong chính tài khoản Google Drive của bạn, và các công cụ như VietSaoKe Pro / VietPack Cam Pro xử lý 100% cục bộ trên trình duyệt máy bạn. VietKit Studio không lưu giữ dữ liệu kinh doanh của khách hàng sau khi bàn giao.</p>
+          </details>
+          <details class="faq-item">
+            <summary>3. Nếu muốn mua sẵn sản phẩm tự cài (chi phí thấp hơn) thì chọn ở đâu?</summary>
+            <p>Bạn có thể mua ngay bản License/Source Code đóng gói sẵn từ <strong>49.000đ – 499.000đ</strong> (VietPack Cam Pro, VietSaoKe Pro, VietAutoPay, Excel Phòng Trọ/Shopee) ngay tại <a href="index.html#san-pham" style="color:#0f766e; font-weight:700;">Danh mục sản phẩm VietKit Studio</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>VietKit Studio</strong> — Dịch vụ tự động hóa vận hành 48h &amp; giải pháp kỹ thuật thực chiến.</div>
+      <div>Email hỗ trợ: <a href="mailto:tinhgenshin1906@gmail.com">tinhgenshin1906@gmail.com</a> • <a href="index.html">Về trang chủ</a></div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    const EMAIL = "tinhgenshin1906@gmail.com";
+    const PKG_MAP = {
+      "SVC-AUTO-SHEET": "Gói 1 — Tự Động Hóa Excel / Google Sheets / Tool Dữ Liệu (490.000đ)",
+      "SVC-LANDING": "Gói 2 — Landing Page Bán Hàng + VietQR Tốc Độ Cao (590.000đ)",
+      "SVC-SEPAY-AUTOMATION": "Gói 3 — Đối Soát VietQR SePay/Casso + Google Sheets + Telegram (790.000đ)",
+      "SVC-WAREHOUSE-SETUP": "Gói 4 — Trọn Bộ Hệ Thống Kho Đóng Hàng Đa Bàn + SePay Automation (1.490.000đ)"
+    };
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function buildBrief() {
+      const pkgId = $("b-pkg").value;
+      const pkgLabel = PKG_MAP[pkgId] || pkgId;
+      const sector = $("b-sector").value;
+      const contact = $("b-contact").value.trim() || "(Chưa nhập — vui lòng phản hồi qua Email gửi thư này)";
+      const goal = $("b-goal").value.trim() || "(Mô tả ngắn quy trình bạn đang muốn tự động hóa hoặc file mẫu đang dùng)";
+      const timeline = $("b-timeline").value;
+
+      return {
+        pkgId,
+        subject: `[Yêu cầu dịch vụ 48h] ${pkgLabel}`,
+        body: [
+          "Xin chào VietKit Studio,",
+          "Tôi muốn nhận tư vấn phương án & báo giá cho yêu cầu sau:",
+          "",
+          `- Gói quan tâm: ${pkgLabel}`,
+          `- Lĩnh vực hoạt động: ${sector}`,
+          `- Liên hệ phản hồi (Email / Zalo): ${contact}`,
+          `- Thời gian mong muốn: ${timeline}`,
+          "- Mô tả quy trình / Yêu cầu chi tiết:",
+          `  ${goal}`,
+          "",
+          "Vui lòng phản hồi phương án triển khai & đầu ra dự kiến giúp tôi. Cảm ơn!"
+        ].join("\n")
+      };
+    }
+
+    function render() {
+      const b = buildBrief();
+      $("brief-preview").textContent = b.body;
+      $("btn-direct-book").href = `index.html?buy=${encodeURIComponent(b.pkgId)}`;
+    }
+
+    ["b-pkg", "b-sector", "b-contact", "b-goal", "b-timeline"].forEach((id) => {
+      $(id).addEventListener("input", render);
+      $(id).addEventListener("change", render);
+    });
+
+    document.querySelectorAll("[data-pick-pkg]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("b-pkg").value = btn.dataset.pickPkg;
+        render();
+        $("soan-yeu-cau").scrollIntoView({ behavior: "smooth" });
+        $("b-goal").focus();
+      });
+    });
+
+    $("btn-copy-brief").addEventListener("click", async () => {
+      const b = buildBrief();
+      try {
+        await navigator.clipboard.writeText(b.body);
+        showToast("Đã copy bản mô tả — gửi tới " + EMAIL);
+      } catch {
+        showToast("Không thể copy tự động, bạn hãy bôi đen khung xem trước.");
+      }
+    });
+
+    $("btn-send-email").addEventListener("click", () => {
+      const b = buildBrief();
+      window.location.href = `mailto:${encodeURIComponent(EMAIL)}?subject=${encodeURIComponent(b.subject)}&body=${encodeURIComponent(b.body)}`;
+      showToast("Đã mở ứng dụng Email với nội dung điền sẵn.");
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

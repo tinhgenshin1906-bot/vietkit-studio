@@ -1,7 +1,7 @@
-// Cấu hình trung tâm VietKit Studio (v2.0 — 8 Hệ Thống Full-Stack + Combo Tiết Kiệm)
+// Cấu hình trung tâm VietKit Studio (v3.0 — 3 Flagship Production + 8 Hệ Thống Full-Stack + Dịch Vụ 48h)
 window.VIETKIT_CONFIG = {
   brandName: "VietKit Studio",
-  tagline: "6 công cụ web miễn phí, 8 mã nguồn Full-Stack v2.0 & mẫu quản trị thực chiến cho người Việt",
+  tagline: "3 hệ thống Production (VietPack Cam, VietSaoKe, VietAutoPay), 10 công cụ web miễn phí & dịch vụ tự động hóa 48h cho Shop & SME Việt",
   contactEmail: "tinhgenshin1906@gmail.com",
   bank: {
     id: "VCB",
@@ -98,6 +98,23 @@ window.VIETKIT_CONFIG = {
       status: "available"
     },
     {
+      id: "SVC-WAREHOUSE-SETUP",
+      code: "SVWHK",
+      category: "service",
+      badge: "Trọn Gói Kho TMĐT & SME • Bàn Giao 48–72h",
+      title: "Triển Khai Trọn Bộ Hệ Thống Kho Đóng Hàng Đa Bàn + Tự Động Đối Soát VietQR & Sheets",
+      summary: "Gói Done-For-You cho chủ kho Shopee/TikTok/doanh nghiệp: cài đặt VietPack Cam Pro không giới hạn máy + đồng bộ đa bàn chống trùng vận đơn + cấu hình súng quét USB + kết nối Webhook SePay/Casso vào Google Sheets & Telegram, tùy biến tên/logo riêng.",
+      price: 1490000,
+      comparePrice: 2400000,
+      demoUrl: "dich-vu-tu-dong-hoa-48h.html",
+      deliverables: [
+        "Cài đặt hoàn chỉnh VietPack Cam Pro + Chrome Extension + Server đồng bộ đa bàn nội bộ (Docker/Windows)",
+        "Tích hợp Webhook SePay/Casso đối soát đơn chuyển khoản vào Google Sheets + báo Telegram tự động 24/7",
+        "Tùy biến logo/thương hiệu riêng, hướng dẫn nhân sự qua tài liệu/video & bảo hành kỹ thuật 30 ngày"
+      ],
+      status: "available"
+    },
+    {
       id: "SVC-SEPAY-AUTOMATION",
       code: "SVWH",
       category: "service",
@@ -106,6 +123,7 @@ window.VIETKIT_CONFIG = {
       summary: "Giải pháp bàn giao chạy thực tế cho Shop/Chủ trọ/SaaS: khách chuyển khoản VietQR → tự động ghi nhận vào Google Sheets, bắn thông báo Telegram/Zalo trong 3 giây & tự gửi hóa đơn/file cho khách 24/7.",
       price: 790000,
       comparePrice: 1200000,
+      demoUrl: "dich-vu-tu-dong-hoa-48h.html",
       deliverables: [
         "Cấu hình Webhook ngân hàng (SePay/Casso) chống trùng giao dịch (idempotent) chạy thực tế",
         "Tích hợp Google Apps Script / Telegram Bot báo đơn & xuất biên lai tự động",
