@@ -53,7 +53,8 @@ Toàn bộ 8 hệ thống đều đạt chuẩn **v2.0**: Đăng ký/Đăng nh�
 
 ---
 
-## 3. Cẩm Nang & Hướng Dẫn Thực Chiến 2026 (7 Bài Chuyên Sâu)
+## 3. Cẩm Nang & Hướng Dẫn Thực Chiến 2026 (8 Bài Chuyên Sâu)
+- [Cách Ghép 4 Đơn Shopee / TikTok Vào 1 Tờ A4 Tiết Kiệm 75% Giấy In (100% Offline)](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/cach-ghep-4-don-shopee-tiktok-vao-1-to-a4.html)
 - [Cách Tính Tiền Hoàn Thuế TNCN 2026 & Thuế Thưởng Tết 2027 (Chuẩn Luật 109/2025/QH15)](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/cach-tinh-hoan-thue-tncn-2026-va-thuong-tet-2027.html)
 - [Cách Chuyển Sao Kê Ngân Hàng PDF Sang Excel 100% Offline Không Lo Lộ Dữ Liệu](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/boc-tach-sao-ke-ngan-hang-pdf-sang-excel-offline.html)
 - [Cách Quay Video Đóng Hàng Shopee / TikTok Quét Mã Vận Đơn Chuẩn Thắng Khiếu Nại](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/quay-video-dong-hang-shopee-tiktok-chong-bom-hang.html)

@@ -13,6 +13,40 @@ window.VIETKIT_CONFIG = {
   },
   products: [
     {
+      id: "COMBO-SHOP-TOAN-DIEN",
+      code: "CBSH",
+      category: "service",
+      badge: "Tiết kiệm 148k • Bộ 3 Vũ Khí Chủ Shop TMĐT 2026",
+      title: "Combo Chủ Shop Toàn Diện 2026: VietPack Cam PRO + Extension + VietSaoKe PRO + Excel Shop 50 SKU",
+      summary: "Trọn bộ công cụ tăng lợi nhuận & chống thất thoát cho chủ shop Shopee/TikTok/Lazada mua 1 lần dùng trọn đời (0đ phí tháng): quay đóng hàng SHA-256 + Extension tính lãi + chuyển sao kê PDF sang Excel không giới hạn + bảng tính lãi lỗ 50 SKU.",
+      price: 349000,
+      comparePrice: 497000,
+      demoUrl: "vietpack-cam/index.html",
+      deliverables: [
+        "Bản quyền trọn đời VietPack Cam PRO (không giới hạn máy) + Chrome Extension Seller Guard MV3",
+        "Bản quyền trọn đời VietSaoKe PRO xuất Excel 3 sheet không giới hạn số trang PDF sao kê",
+        "Tặng kèm Bộ Excel & Google Sheets Quản Lý Lãi Lỗ Shop Online 50 SKU (1.314 công thức)"
+      ],
+      status: "available"
+    },
+    {
+      id: "COMBO-FLAGSHIP-DEV",
+      code: "CBFD",
+      category: "code",
+      badge: "Tiết kiệm 307k • Trọn 3 Mã Nguồn Flagship Production",
+      title: "Combo Full Source Code 3 Hệ Thống Production: VietPack Cam Pro + VietSaoKe Pro + VietAutoPay",
+      summary: "Dành cho lập trình viên, freelancer & agency muốn sở hữu toàn bộ 3 mã nguồn kiến trúc Production sâu nhất của VietKit Studio: React 18/TS Canvas 30fps + Chrome Ext MV3 + PDF.js Offline + Node TS SePay Webhook + Google Apps Script LockService.",
+      price: 890000,
+      comparePrice: 1197000,
+      demoUrl: "dich-vu-tu-dong-hoa-48h.html",
+      deliverables: [
+        "Full Monorepo VietPack Cam Pro (Web React/TS + Chrome Ext MV3 + Node TS Sync/SePay + Docker + Word)",
+        "Full Source VietSaoKe Pro (React 18/TS + PDF.js Offline Worker + SheetJS 3 Sheet + Word)",
+        "Full Code VietAutoPay Sheet Engine (Apps Script SePay/Casso LockService + Telegram + Checkout HTML)"
+      ],
+      status: "available"
+    },
+    {
       id: "FLAGSHIP-VIETPACK-PRO",
       code: "VPKC",
       category: "code",
