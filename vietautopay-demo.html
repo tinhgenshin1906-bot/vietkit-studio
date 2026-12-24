@@ -76,12 +76,30 @@
         </div>
       </div>
     </div>
+
+    <section id="croSection" class="card" style="margin-top:20px;border:1px solid rgba(16,185,129,.45);background:linear-gradient(135deg,#0f172a 0%,#064e3b 100%);">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+        <div style="max-width:620px;">
+          <span class="pill">Tiết kiệm 2–3 ngày code &amp; test LockService / SePay / Casso</span>
+          <h2 style="margin:10px 0 6px;font-size:1.2rem;color:#fff;">Triển Khai Hệ Thống Tự Động Đối Soát VietQR Chạy Thật 0đ Tiền Server</h2>
+          <p style="margin:0;color:#d1fae5;font-size:13px;line-height:1.6;">
+            Bao gồm trọn bộ <code>Code.gs</code> (menu 1 bấm tạo 4 sheet, <code>LockService</code> chống Race Condition, chống trùng <code>TxId</code>, báo chuyển thiếu, Email HTML &amp; Telegram 21h) + <code>checkout.html</code> + hướng dẫn từng bước.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:250px;">
+          <a href="index.html?buy=FLAGSHIP-VIETAUTOPAY" class="btn" style="margin:0;text-align:center;text-decoration:none;">Mua Full Source Code — 299.000đ →</a>
+          <a href="index.html?buy=SVC-SEPAY-AUTOMATION" class="btn btn-sec" style="margin:0;text-align:center;text-decoration:none;color:#fef08a;border-color:rgba(254,240,138,.4);">Thuê Setup Chạy Thật 48h — 790.000đ</a>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
     if (new URLSearchParams(window.location.search).get('mode') === 'preview') {
       const b = document.getElementById('buyTopLink');
       if (b) b.style.display = 'none';
+      const c = document.getElementById('croSection');
+      if (c) c.style.display = 'none';
     }
     const modeEl = document.getElementById('mode');
     const liveUrlWrap = document.getElementById('liveUrlWrap');

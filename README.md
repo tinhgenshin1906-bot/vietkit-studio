@@ -7,8 +7,9 @@ Bộ giải pháp thực chiến cho nhà bán hàng TMĐT, hộ kinh doanh và 
 
 ---
 
-## 0. Flagship Production — VietPack Cam Pro & VietAutoPay Sheet Engine
+## 0. Flagship Production — VietPack Cam Pro, VietSaoKe Pro & VietAutoPay Sheet Engine
 - **VietPack Cam Pro (Quay Video Đóng Hàng Chống Bom Hàng — React 18 + TS + Chrome Ext MV3 + SePay Webhook + Docker):** [Mở Live Studio](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/) • [Cẩm nang thắng khiếu nại sàn](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/quay-video-dong-hang-shopee-tiktok-chong-bom-hang.html)
+- **VietSaoKe Pro (Bóc Tách Sao Kê Ngân Hàng PDF Sang Excel 3 Sheet 100% Offline — React 18 + TS + PDF.js + SheetJS):** [Mở Live App](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietsaoke-pro/) • [Cẩm nang quyết toán 2026](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/boc-tach-sao-ke-ngan-hang-pdf-sang-excel-offline.html)
 - **VietAutoPay Sheet Engine (Google Apps Script đối soát VietQR SePay/Casso + LockService + Email & Telegram — 0đ Server):** [Chạy Live Sandbox Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietautopay-demo.html) • [Cẩm nang kiến trúc LockService](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/tu-dong-doi-soat-vietqr-sepay-google-sheets-apps-script.html)
 - **Open-Source Starters (MIT — Code chạy ngay trong repo này):**
   - [`open-source/vietqr-sepay-apps-script-starter`](./open-source/vietqr-sepay-apps-script-starter/) — Google Apps Script nhận Webhook SePay ghi vào Google Sheets.

@@ -47,6 +47,40 @@ window.VIETKIT_CONFIG = {
       status: "available"
     },
     {
+      id: "FLAGSHIP-VIETSAOKE-PRO",
+      code: "VSKC",
+      category: "code",
+      badge: "Mới • React 18/TS + PDF.js Offline + SheetJS",
+      title: "VietSaoKe Pro — Full Source Code Bóc Tách Sao Kê Ngân Hàng PDF Sang Excel 3 Sheet (100% Offline)",
+      summary: "Thuật toán gom tọa độ (X, Y) PDF.js xử lý cục bộ 100% (0 upload server): nối diễn giải đa dòng, kiểm tra đối soát số dư toán học tự động (prev + Thu - Chi = Số dư), phân loại 10 nhóm kế toán & xuất Excel 3 sheet (.xlsx) chuẩn MISA.",
+      price: 399000,
+      comparePrice: 690000,
+      demoUrl: "vietsaoke-pro/index.html",
+      deliverables: [
+        "Full Source Code React 18 + TypeScript + Vite 6 + Tailwind v4 + PDF.js Web Worker offline",
+        "Bộ thuật toán bóc tách đa ngân hàng VN (VCB, MB, TCB, ACB, BIDV, VTB) + Đối soát số dư tự động",
+        "Trình sinh file PDF sao kê mẫu nhị phân (%PDF-1.4) + Xuất Excel 3 sheet chuẩn kế toán (.xlsx)"
+      ],
+      status: "available"
+    },
+    {
+      id: "VIETSAOKE-LICENSE-PRO",
+      code: "VSKS",
+      category: "service",
+      badge: "Kế Toán & Chủ Shop • Quyết Toán 2026–2027",
+      title: "Bản Quyền VietSaoKe PRO Trọn Đời — Xuất Excel Không Giới Hạn Hàng Nghìn Trang PDF",
+      summary: "Dành cho Kế toán, Shop TMĐT & Doanh nghiệp cần chuyển sao kê PDF nhiều trăm trang sang Excel sạch ngay trên máy tính (tuyệt đối bảo mật không gửi dữ liệu lên server lạ). Mua 1 lần dùng mãi mãi.",
+      price: 149000,
+      comparePrice: 299000,
+      demoUrl: "vietsaoke-pro/index.html",
+      deliverables: [
+        "Mã Key PRO mở khóa xuất không giới hạn số dòng & hàng nghìn trang PDF sang Excel (.xlsx)",
+        "Tự động phân loại 10 nhóm dòng tiền (COD Sàn, Ads, NCC, Lương, Thuế...) & báo lệch số dư",
+        "Hỗ trợ tinh chỉnh mẫu ngân hàng riêng qua Email nếu gặp định dạng đặc thù"
+      ],
+      status: "available"
+    },
+    {
       id: "FLAGSHIP-VIETAUTOPAY",
       code: "VAPY",
       category: "code",
