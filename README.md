@@ -16,10 +16,12 @@ Bộ giải pháp thực chiến cho nhà bán hàng TMĐT, hộ kinh doanh và 
 
 ---
 
-## 1. Bộ 6 Công Cụ Web Miễn Phí (Không cần đăng nhập)
+## 1. Bộ 8 Công Cụ Web Miễn Phí (Không cần đăng nhập)
 
 | Công cụ | Tính năng nổi bật | Link dùng ngay |
 | :--- | :--- | :--- |
+| **VietPack Cam Pro — Quay Video Đóng Hàng Chống Bom Hàng** | React 18 + TS 30fps ghi đè thời gian mili-giây & SHA-256 trực tiếp lên khung hình, súng quét USB HID/QR, lưu thẳng thư mục ổ cứng & Biên bản PDF. | [Mở Studio](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/) |
+| **Tạo Mã Nhúng VietQR & Test Webhook SePay / Casso** | Sinh khung thanh toán VietQR động nhúng LadiPage/WordPress + tạo lệnh cURL/JSON test tự động hóa Google Apps Script. | [Mở công cụ](https://tinhgenshin1906-bot.github.io/vietkit-studio/tao-nut-vietqr-webhook.html) |
 | **Tạo Phiếu Thu Tiền Phòng Trọ & Hóa Đơn VietQR** | Tự tính điện nước (theo chỉ số / theo người), 22 ngân hàng tạo mã VietQR chuẩn Napas 247, xuất ảnh PNG 2x & copy gửi Zalo. | [Mở công cụ](https://tinhgenshin1906-bot.github.io/vietkit-studio/phieu-thu-phong-tro.html) |
 | **Tạo Hợp Đồng Thuê Phòng Trọ & Bàn Giao Tài Sản** | Hợp đồng chuẩn VN kèm phụ lục kiểm kê nội thất & chỉ số điện nước ban đầu, In PDF chuẩn A4 hoặc tải file Word (`.doc`). | [Mở công cụ](https://tinhgenshin1906-bot.github.io/vietkit-studio/tao-hop-dong-thue-tro.html) |
 | **Chia Tiền Sân Pickleball, Cầu Lông & Nhóm VietQR** | Tính tiền sân + cầu/bóng + nước, ưu đãi Nữ / đánh nửa buổi, xuất ảnh PNG kèm mã VietQR gửi thẳng Group Zalo CLB. | [Mở công cụ](https://tinhgenshin1906-bot.github.io/vietkit-studio/chia-tien-san-vietqr.html) |
@@ -44,7 +46,9 @@ Toàn bộ 8 hệ thống đều đạt chuẩn **v2.0**: Đăng ký/Đăng nh�
 
 ---
 
-## 3. Cẩm Nang & Hướng Dẫn Thực Chiến 2026
+## 3. Cẩm Nang & Hướng Dẫn Thực Chiến 2026 (5 Bài Chuyên Sâu)
+- [Cách Quay Video Đóng Hàng Shopee / TikTok Quét Mã Vận Đơn Chuẩn Thắng Khiếu Nại](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/quay-video-dong-hang-shopee-tiktok-chong-bom-hang.html)
+- [Tự Động Đối Soát Chuyển Khoản VietQR (SePay / Casso) Vào Google Sheets Bằng Apps Script (0đ Server)](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/tu-dong-doi-soat-vietqr-sepay-google-sheets-apps-script.html)
 - [Cách Tính Lương Gross – Net & Thuế TNCN 2026 (Biểu Thuế 5 Bậc, 15,5Tr / 6,2Tr)](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/cach-tinh-thue-tncn-2026-5-bac.html)
 - [5 Điều Khoản Bắt Buộc Trong Hợp Đồng Trọ & Cách Thu Tiền VietQR](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/mau-hop-dong-phieu-thu-nha-tro-vietqr.html)
 - [Công Thức Tính Phí Sàn Shopee / TikTok Shop 2026 & ROAS Hòa Vốn](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/tinh-phi-san-shopee-tiktok-2026.html)
