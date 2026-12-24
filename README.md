@@ -20,12 +20,13 @@ Bộ giải pháp thực chiến cho nhà bán hàng TMĐT, kế toán, chủ nh
 
 ---
 
-## 1. Bộ 11 Công Cụ Web Miễn Phí (Không cần đăng nhập)
+## 1. Bộ 12 Công Cụ Web Miễn Phí (Không cần đăng nhập)
 
 | Công cụ | Tính năng nổi bật | Link dùng ngay |
 | :--- | :--- | :--- |
 | **VietPack Cam Pro — Quay Video Đóng Hàng Chống Bom Hàng** | React 18 + TS 30fps ghi đè thời gian mili-giây & SHA-256 trực tiếp lên khung hình, súng quét USB HID/QR, lưu thẳng thư mục ổ cứng & Biên bản PDF. | [Mở Studio](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/) |
 | **Ghép 4 Tem Vận Đơn Shopee / TikTok A6 Lên 1 Tờ A4 (100% Offline)** | Gộp nhiều file PDF phiếu giao hàng vào 1 tờ A4 (tiết kiệm 75% giấy), tự kẻ đường cắt, đánh số thứ tự & chèn nhắc quay video mở hàng không upload server. | [Ghép 4 Tem A4](https://tinhgenshin1906-bot.github.io/vietkit-studio/ghep-4-tem-van-don-a6-len-a4.html) |
+| **Tính Thuế Hộ Kinh Doanh, Shop Online & Nhà Trọ 2026 (Ngưỡng 1 Tỷ/Năm)** | Cập nhật Nghị định 141/2026 (miễn thuế ≤ 1 tỷ/năm) & Nghị quyết 198/2025 (bãi bỏ lệ phí môn bài), tính số thuế sàn TMĐT khấu trừ thừa. | [Tính Thuế HKD](https://tinhgenshin1906-bot.github.io/vietkit-studio/tinh-thue-ho-kinh-doanh-2026.html) |
 | **VietSaoKe Pro — Bóc Tách Sao Kê PDF Sang Excel (100% Offline)** | PDF.js Web Worker gom tọa độ (X,Y), nối diễn giải đa dòng, đối soát số dư toán học & xuất Excel 3 sheet chuẩn kế toán không upload server. | [Mở VietSaoKe](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietsaoke-pro/) |
 | **Tính Tiền Hoàn Thuế TNCN 2026 & Thuế Thưởng Tết 2027** | Tính chính xác tiền được hoàn thuế đầu 2027 theo Luật 109/2025/QH15 (15,5tr/6,2tr, 5 bậc áp dụng cả năm 2026) & thuế lương tháng 13, xuất ảnh PNG. | [Tính Hoàn Thuế](https://tinhgenshin1906-bot.github.io/vietkit-studio/quyet-toan-hoan-thue-2026-thuong-tet.html) |
 | **Tạo Mã Nhúng VietQR & Test Webhook SePay / Casso** | Sinh khung thanh toán VietQR động nhúng LadiPage/WordPress + tạo lệnh cURL/JSON test tự động hóa Google Apps Script. | [Mở công cụ](https://tinhgenshin1906-bot.github.io/vietkit-studio/tao-nut-vietqr-webhook.html) |

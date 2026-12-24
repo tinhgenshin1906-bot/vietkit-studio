@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính Thuế Hộ Kinh Doanh 2026 — Ngưỡng Miễn Thuế 1 Tỷ/Năm &amp; Bỏ Thuế Môn Bài | VietKit Studio</title>
+  <meta name="description" content="Công cụ tính thuế GTGT &amp; TNCN Hộ kinh doanh, chủ shop Shopee/TikTok, quán ăn Cafe và chủ nhà trọ năm 2026 miễn phí: cập nhật ngưỡng miễn thuế 1 tỷ đồng/năm (NĐ 141/2026/NĐ-CP), bãi bỏ lệ phí môn bài (NQ 198/2025/QH15) &amp; tính hoàn thuế sàn đã khấu trừ." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tinhgenshin1906-bot.github.io/vietkit-studio/tinh-thue-ho-kinh-doanh-2026.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tính Thuế Hộ Kinh Doanh 2026 — Ngưỡng 1 Tỷ/Năm &amp; Bỏ Thuế Môn Bài" />
+  <meta property="og:description" content="Kiểm tra ngay shop online, nhà trọ hay quán ăn của bạn có thuộc diện miễn thuế 0đ năm 2026 không, thuế GTGT/TNCN thực nộp &amp; số thuế sàn đã khấu trừ có được hoàn lại." />
+  <meta property="og:image" content="https://tinhgenshin1906-bot.github.io/vietkit-studio/og-cover.png?v=20261217v3" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Công Cụ Tính Thuế Hộ Kinh Doanh 2026 — VietKit Studio",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web Browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ngưỡng doanh thu miễn thuế cho Hộ kinh doanh và cá nhân bán hàng online năm 2026 là bao nhiêu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Theo quy định áp dụng cho năm 2026 (Nghị định 141/2026/NĐ-CP), hộ kinh doanh và cá nhân kinh doanh có tổng doanh thu cả năm từ 1 tỷ đồng trở xuống được miễn hoàn toàn thuế GTGT và thuế TNCN."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Năm 2026 hộ kinh doanh còn phải đóng lệ phí môn bài không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Không. Theo Điều 10 Nghị quyết 198/2025/QH15, việc thu và nộp lệ phí môn bài chính thức chấm dứt kể từ ngày 01/01/2026 đối với toàn bộ doanh nghiệp và hộ kinh doanh."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Thuế suất bán hàng Shopee/TikTok và cho thuê nhà trọ khi doanh thu trên 1 tỷ/năm là bao nhiêu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Khi vượt ngưỡng chịu thuế, tỷ lệ thuế trên doanh thu đối với bán hàng hóa/TMĐT là 1,5% (1% GTGT + 0,5% TNCN); quán ăn/F&B/sản xuất là 4,5% (3% GTGT + 1,5% TNCN); dịch vụ là 7% (5% GTGT + 2% TNCN); cho thuê nhà/bất động sản là 10% (5% GTGT + 5% TNCN)."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261217v2" />
+  <style>
+    .status-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .status-exempt { background: #dcfce7; color: #166534; }
+    .status-taxable { background: #fef3c7; color: #92400e; }
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .cmp-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .cmp-card small { display: block; color: #64748b; font-size: 0.78rem; margin-bottom: 3px; }
+    .cmp-card strong { font-size: 1.08rem; color: #0f172a; }
+    .cmp-card.good { background: #ecfdf5; border-color: #a7f3d0; }
+    .cmp-card.good strong { color: #047857; }
+    .check-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #1e293b;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .check-toggle input { width: 16px; height: 16px; accent-color: #0f766e; }
+    @media (max-width: 640px) { .cmp-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">VK</span>
+        <span>VietKit Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="vietsaoke-pro/">VietSaoKe PDF</a>
+        <a href="tinh-lai-lo-shopee.html">Lãi Lỗ Shopee</a>
+        <a class="active" href="tinh-thue-ho-kinh-doanh-2026.html">Thuế HKD 2026</a>
+        <a href="dich-vu-tu-dong-hoa-48h.html">Dịch vụ 48h</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="vietsaoke-pro/">Bóc Sao Kê PDF</a>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:26px;">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="badge badge-live" style="margin-bottom:8px;">Cập nhật 2026 • Ngưỡng Miễn Thuế 1 Tỷ/Năm (NĐ 141/2026) &amp; Bỏ Môn Bài (NQ 198/2025)</span>
+          <h1 style="margin:0 0 6px; font-size: clamp(1.45rem, 2.6vw, 2rem);">Tính Thuế Hộ Kinh Doanh, Shop Online &amp; Cho Thuê Nhà 2026</h1>
+          <p>Tra cứu nhanh bạn có được <strong>miễn thuế 0đ</strong> theo ngưỡng mới <strong>1 tỷ đồng/năm</strong> không, số thuế GTGT + TNCN phải nộp khi vượt ngưỡng &amp; ước tính số thuế sàn TMĐT đã khấu trừ có thể đề nghị hoàn lại.</p>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <section class="panel">
+          <div class="form-section-title" style="margin-top:0;">1. Chọn nhóm ngành nghề kinh doanh</div>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="hk-sector">Nhóm ngành nghề (quyết định tỷ lệ GTGT &amp; TNCN)</label>
+              <select id="hk-sector">
+                <option value="ecom" selected>Bán hàng online Shopee / TikTok / Bán lẻ hàng hóa (1% GTGT + 0,5% TNCN = 1,5%)</option>
+                <option value="fnb">Quán ăn, Cafe, Trà sữa, Sản xuất, Vận tải (3% GTGT + 1,5% TNCN = 4,5%)</option>
+                <option value="rent">Cho thuê nhà trọ, căn hộ, mặt bằng (5% GTGT + 5% TNCN = 10%)</option>
+                <option value="service">Dịch vụ, Tư vấn, Làm đẹp, Spa, Sửa chữa (5% GTGT + 2% TNCN = 7%)</option>
+                <option value="other">Hoạt động kinh doanh khác (2% GTGT + 1% TNCN = 3%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hk-rev-month">Doanh thu trung bình / tháng (VNĐ)</label>
+              <input id="hk-rev-month" type="number" min="0" step="5000000" value="75000000" />
+            </div>
+            <div class="field">
+              <label for="hk-months">Số tháng hoạt động trong năm 2026</label>
+              <input id="hk-months" type="number" min="1" max="12" value="12" />
+            </div>
+            <div class="field">
+              <label for="hk-threshold">Ngưỡng doanh thu miễn thuế năm (VNĐ)</label>
+              <select id="hk-threshold">
+                <option value="1000000000" selected>1.000.000.000đ / năm (NĐ 141/2026 — Chính thức)</option>
+                <option value="500000000">500.000.000đ / năm (So sánh kịch bản cũ)</option>
+                <option value="100000000">100.000.000đ / năm (Quy định trước 2026)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hk-withheld">Thuế sàn TMĐT đã khấu trừ hộ trong năm (VNĐ)</label>
+              <input id="hk-withheld" type="number" min="0" step="500000" value="13500000" />
+            </div>
+          </div>
+
+          <label class="check-toggle">
+            <input id="hk-relief30" type="checkbox" checked />
+            <span>Áp dụng chính sách hỗ trợ giảm <strong>30% thuế TNCN</strong> (2026–2027) cho hộ có doanh thu từ 1 tỷ đến 10 tỷ/năm</span>
+          </label>
+
+          <div class="form-section-title">2. Tóm tắt 3 điểm mới quan trọng năm 2026</div>
+          <ul class="inline-note" style="margin:0; padding-left:18px; line-height:1.65;">
+            <li><strong>Ngưỡng miễn thuế 1 tỷ đồng/năm:</strong> Hộ kinh doanh, cá nhân bán online và cho thuê nhà có tổng doanh thu năm ≤ 1 tỷ đồng được miễn 100% thuế GTGT và TNCN.</li>
+            <li><strong>Bãi bỏ hoàn toàn Lệ phí môn bài:</strong> Từ 01/01/2026 không còn phải đóng lệ phí môn bài 300k–1.000k/năm (Điều 10 Nghị quyết 198/2025/QH15).</li>
+            <li><strong>Lưu sổ sách &amp; sao kê minh bạch:</strong> Nên lưu sổ doanh thu và sao kê ngân hàng dạng Excel rõ ràng để dễ dàng chứng minh doanh thu hoặc làm thủ tục hoàn phần thuế sàn đã khấu trừ thừa!</li>
+          </ul>
+        </section>
+
+        <aside class="preview-sticky">
+          <div class="receipt-card">
+            <div class="receipt-header">
+              <div class="receipt-header-top">
+                <div>
+                  <p class="receipt-house">ƯỚC TÍNH NGHĨA VỤ THUẾ HKD 2026</p>
+                  <p id="hk-sector-sub" class="receipt-sub">Phân phối, cung cấp hàng hóa / Bán hàng TMĐT</p>
+                </div>
+                <span id="hk-badge" class="status-pill status-exempt">MIỄN THUẾ (≤ 1 TỶ)</span>
+              </div>
+            </div>
+            <div class="receipt-body">
+              <div class="receipt-total-box" style="margin-bottom:12px;">
+                <div>
+                  <span class="receipt-total-label">TỔNG THUẾ PHẢI NỘP NĂM 2026</span>
+                  <div class="inline-note" id="hk-annual-rev-note">Doanh thu năm: 900.000.000đ</div>
+                </div>
+                <span id="hk-total-tax" class="receipt-total-amount">0đ</span>
+              </div>
+
+              <table class="receipt-table">
+                <thead><tr><th>Khoản mục thuế &amp; lệ phí</th><th>Số tiền</th></tr></thead>
+                <tbody id="hk-tbody"></tbody>
+              </table>
+
+              <div class="cmp-grid">
+                <div class="cmp-card good">
+                  <small>Tiết kiệm so với mức cũ (100tr/năm)</small>
+                  <strong id="hk-saved">0đ</strong>
+                </div>
+                <div class="cmp-card" id="hk-diff-card">
+                  <small id="hk-diff-label">Chênh lệch với thuế sàn đã khấu trừ</small>
+                  <strong id="hk-diff-val">0đ</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="upsell-banner" id="hk-upsell">
+            <h4>Cần tổng hợp sao kê ngân hàng PDF sang Excel để chứng minh doanh thu &amp; kê khai thuế 2026?</h4>
+            <p>Dùng ngay <strong>VietSaoKe Pro (100% Offline, 0 upload dữ liệu)</strong> chuyển sao kê VCB/MB/TCB/ACB sang Excel 3 sheet chuẩn kế toán, hoặc sở hữu <strong>Combo Chủ Shop Toàn Diện 2026 (349k)</strong>.</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn btn-primary btn-sm" href="vietsaoke-pro/">Mở VietSaoKe Pro Offline →</a>
+              <a class="btn btn-soft btn-sm" href="index.html?buy=COMBO-SHOP-TOAN-DIEN">Combo Chủ Shop (349k)</a>
+              <a class="btn btn-secondary btn-sm" href="dich-vu-tu-dong-hoa-48h.html">Dịch vụ tự động hóa 48h</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>VietKit Studio</strong> — Công cụ ước tính thuế Hộ kinh doanh 2026 tham khảo (vui lòng đối chiếu hướng dẫn chi tiết của Cơ quan Thuế địa phương khi kê khai chính thức).</div>
+      <div><a href="index.html">Quay lại trang chủ</a></div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const SECTORS = {
+      ecom: {
+        name: "Bán hàng online Shopee / TikTok / Bán lẻ hàng hóa",
+        vat: 0.01,
+        pit: 0.005,
+        upsellHtml: `
+          <h4>Chủ Shop Shopee / TikTok cần tổng hợp doanh thu, sao kê &amp; chống bom hàng 2026?</h4>
+          <p>Dùng ngay <strong>VietSaoKe Pro (100% Offline)</strong> chuyển sao kê PDF sang Excel 3 sheet chuẩn đối soát, <strong>Bộ Excel Lãi Lỗ 50 SKU (99k)</strong> hoặc <strong>Combo Chủ Shop Toàn Diện (349k)</strong> (VietPack PRO + Extension + VietSaoKe PRO + Excel Shop).</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="vietsaoke-pro/">Mở VietSaoKe Pro Offline →</a>
+            <a class="btn btn-soft btn-sm" href="index.html?buy=COMBO-SHOP-TOAN-DIEN">Combo Chủ Shop (349k)</a>
+            <a class="btn btn-secondary btn-sm" href="dich-vu-tu-dong-hoa-48h.html">Setup Kho &amp; SePay 48h</a>
+          </div>`
+      },
+      fnb: {
+        name: "Quán ăn, Cafe, Trà sữa, Sản xuất & Vận tải",
+        vat: 0.03,
+        pit: 0.015,
+        upsellHtml: `
+          <h4>Quản lý quán Cafe / Quán ăn minh bạch doanh thu, Bill VietQR &amp; đối soát cuối năm?</h4>
+          <p>Trải nghiệm <strong>POS Cafe &amp; Trà Sữa v2.0 (229k)</strong>, <strong>Gọi Món QR Tại Bàn + Bếp KDS (229k)</strong> hoặc dùng <strong>VietSaoKe Pro Offline</strong> tách sổ thu chi từ sao kê PDF trong 3 giây.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="index.html?buy=CODE-POS-CAFE">POS Cafe v2.0 (229k) →</a>
+            <a class="btn btn-soft btn-sm" href="vietsaoke-pro/">Mở VietSaoKe Pro Offline</a>
+            <a class="btn btn-secondary btn-sm" href="dich-vu-tu-dong-hoa-48h.html">Tự động báo QR 48h</a>
+          </div>`
+      },
+      rent: {
+        name: "Cho thuê nhà trọ, căn hộ dịch vụ, bất động sản",
+        vat: 0.05,
+        pit: 0.05,
+        upsellHtml: `
+          <h4>Chủ nhà trọ cần sổ thu chi 12 tháng, Hợp đồng chuẩn &amp; Tự động gạch nợ VietQR?</h4>
+          <p>Sở hữu ngay <strong>Bộ Excel/Sheets 50 Phòng tự hiện QR (99k)</strong>, <strong>Bộ 5 Biểu Mẫu Word A4 (49k)</strong> hoặc dùng <strong>VietAutoPay</strong> tự động đối soát tiền phòng vào Google Sheets (0đ server).</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="index.html?buy=PT-EXCEL-PRO">Excel 50 Phòng (99k) →</a>
+            <a class="btn btn-soft btn-sm" href="index.html?buy=NON-CODE-MAU-CHUTRO">Bộ 5 Mẫu Word (49k)</a>
+            <a class="btn btn-secondary btn-sm" href="dich-vu-tu-dong-hoa-48h.html">Tự động gạch nợ 48h</a>
+          </div>`
+      },
+      service: {
+        name: "Dịch vụ, Tư vấn, Làm đẹp, Spa, Sửa chữa",
+        vat: 0.05,
+        pit: 0.02,
+        upsellHtml: `
+          <h4>Tự động hóa quản lý dòng tiền, sao kê PDF &amp; thu chuyển khoản VietQR cho tiệm dịch vụ</h4>
+          <p>Dùng <strong>VietSaoKe Pro Offline</strong> bóc sao kê PDF sang Excel 3 sheet bảo mật tuyệt đối, hoặc đặt gói <strong>Tự động hóa Google Sheets &amp; VietQR 48h (từ 490k)</strong>.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="vietsaoke-pro/">Mở VietSaoKe Pro Offline →</a>
+            <a class="btn btn-secondary btn-sm" href="dich-vu-tu-dong-hoa-48h.html">Xem Dịch Vụ 48h (Từ 490k)</a>
+          </div>`
+      },
+      other: {
+        name: "Hoạt động kinh doanh khác",
+        vat: 0.02,
+        pit: 0.01,
+        upsellHtml: `
+          <h4>Tổng hợp sao kê ngân hàng PDF &amp; tự động hóa sổ sách 0đ tiền server</h4>
+          <p>Trải nghiệm <strong>VietSaoKe Pro (PDF → Excel 100% Offline)</strong> hoặc đặt thiết kế file Excel / Google Apps Script theo đúng quy trình của bạn trong 48 giờ.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="vietsaoke-pro/">Mở VietSaoKe Pro Offline →</a>
+            <a class="btn btn-secondary btn-sm" href="dich-vu-tu-dong-hoa-48h.html">Dịch vụ tự động hóa 48h</a>
+          </div>`
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => new Intl.NumberFormat("vi-VN").format(Math.round(n)) + "đ";
+
+    function calcOldLicenseFee(annualRev) {
+      if (annualRev <= 100e6) return 0;
+      if (annualRev <= 300e6) return 300000;
+      if (annualRev <= 500e6) return 500000;
+      return 1000000;
+    }
+
+    function render() {
+      const key = $("hk-sector").value;
+      const s = SECTORS[key] || SECTORS.ecom;
+      const monthly = Math.max(0, Number($("hk-rev-month").value) || 0);
+      const months = Math.min(12, Math.max(1, Number($("hk-months").value) || 12));
+      const threshold = Number($("hk-threshold").value) || 1e9;
+      const withheld = Math.max(0, Number($("hk-withheld").value) || 0);
+      const relief30 = $("hk-relief30").checked;
+
+      const annualRev = monthly * months;
+      const isExempt = annualRev <= threshold;
+
+      let vatTax = isExempt ? 0 : annualRev * s.vat;
+      let pitBase = isExempt ? 0 : annualRev * s.pit;
+      let pitDiscount = (!isExempt && relief30 && annualRev <= 10e9) ? pitBase * 0.30 : 0;
+      let pitTax = pitBase - pitDiscount;
+      const totalTax = vatTax + pitTax;
+
+      // Compare vs pre-2026 rules (100M threshold + license fee, no 30% relief)
+      const oldTax = (annualRev > 100e6 ? annualRev * (s.vat + s.pit) : 0) + calcOldLicenseFee(annualRev);
+      const saved = Math.max(0, oldTax - totalTax);
+
+      $("hk-sector-sub").textContent = s.name;
+      $("hk-annual-rev-note").textContent = `Tổng doanh thu năm (${months} tháng): ${fmt(annualRev)}`;
+      $("hk-total-tax").textContent = fmt(totalTax);
+
+      const badge = $("hk-badge");
+      if (isExempt) {
+        badge.textContent = "MIỄN THUẾ 0đ";
+        badge.className = "status-pill status-exempt";
+      } else {
+        badge.textContent = `CHỊU THUẾ (${((s.vat + s.pit) * 100).toFixed(1).replace(".0", "")}%)`;
+        badge.className = "status-pill status-taxable";
+      }
+
+      const rows = [
+        ["Tổng doanh thu cả năm 2026", `<strong>${fmt(annualRev)}</strong>`],
+        [`Ngưỡng miễn thuế áp dụng`, fmt(threshold)],
+        [`Thuế GTGT (${(s.vat * 100).toFixed(1).replace(".0", "")}%)`, isExempt ? "0đ (Được miễn)" : fmt(vatTax)],
+        [`Thuế TNCN (${(s.pit * 100).toFixed(1).replace(".0", "")}%)`, isExempt ? "0đ (Được miễn)" : fmt(pitBase)],
+        ...(pitDiscount > 0 ? [["Giảm 30% thuế TNCN (DT 1–10 tỷ)", `<span style="color:#047857;">-${fmt(pitDiscount)}</span>`]] : []),
+        ["Lệ phí môn bài 2026 (NQ 198/2025)", `<strong style="color:#047857;">0đ (Đã bãi bỏ)</strong>`],
+        ["Tổng thuế thực tế theo mức cũ (100tr + Môn bài)", fmt(oldTax)]
+      ];
+
+      $("hk-tbody").innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td style="text-align:right;">${v}</td></tr>`).join("");
+      $("hk-saved").textContent = "+" + fmt(saved);
+
+      const diff = withheld - totalTax;
+      const diffCard = $("hk-diff-card");
+      if (withheld === 0) {
+        $("hk-diff-label").textContent = "Số thuế cần chủ động nộp";
+        $("hk-diff-val").textContent = fmt(totalTax);
+        diffCard.className = "cmp-card";
+      } else if (diff > 0) {
+        $("hk-diff-label").textContent = "Thuế sàn đã trừ thừa (Đề nghị hoàn)";
+        $("hk-diff-val").textContent = "+" + fmt(diff);
+        diffCard.className = "cmp-card good";
+      } else if (diff < 0) {
+        $("hk-diff-label").textContent = "Cần nộp bổ sung sau phần sàn trừ";
+        $("hk-diff-val").textContent = fmt(Math.abs(diff));
+        diffCard.className = "cmp-card";
+      } else {
+        $("hk-diff-label").textContent = "Đã khấu trừ đủ 100%";
+        $("hk-diff-val").textContent = "0đ";
+        diffCard.className = "cmp-card good";
+      }
+
+      $("hk-upsell").innerHTML = s.upsellHtml;
+    }
+
+    ["hk-sector", "hk-rev-month", "hk-months", "hk-threshold", "hk-withheld", "hk-relief30"].forEach((id) => {
+      $(id).addEventListener("input", render);
+      $(id).addEventListener("change", render);
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
