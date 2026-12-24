@@ -13,7 +13,8 @@ Bộ giải pháp thực chiến cho nhà bán hàng TMĐT, hộ kinh doanh và 
 - **VietAutoPay Sheet Engine (Google Apps Script đối soát VietQR SePay/Casso + LockService + Email & Telegram — 0đ Server):** [Chạy Live Sandbox Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietautopay-demo.html) • [Cẩm nang kiến trúc LockService](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/tu-dong-doi-soat-vietqr-sepay-google-sheets-apps-script.html)
 - **Open-Source Starters (MIT — Code chạy ngay trong repo này):**
   - [`open-source/vietqr-sepay-apps-script-starter`](./open-source/vietqr-sepay-apps-script-starter/) — Google Apps Script nhận Webhook SePay ghi vào Google Sheets.
-  - [`open-source/vn-2026-ecom-tax-sdk`](./open-source/vn-2026-ecom-tax-sdk/) — Zero-dependency ES Module tính Thuế TNCN 2026 5 bậc (Luật 109/2025/QH15), Lãi lỗ/ROAS Shopee 2026 & nhận diện mã vận đơn VN.
+  - [`open-source/viet-bank-pdf-coordinate-parser`](./open-source/viet-bank-pdf-coordinate-parser/) — Thuật toán gom tọa độ `(X, Y)` PDF.js & chuẩn hóa số tiền VNĐ cho sao kê ngân hàng.
+  - [`open-source/vn-2026-ecom-tax-sdk`](./open-source/vn-2026-ecom-tax-sdk/) — Zero-dependency ES Module tính Hoàn Thuế TNCN 2026 (Luật 109/2025/QH15), Lãi lỗ/ROAS Shopee 2026 & nhận diện mã vận đơn VN.
 
 ---
 
