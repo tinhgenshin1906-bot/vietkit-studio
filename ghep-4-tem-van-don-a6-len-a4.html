@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghép 4 Tem Vận Đơn Shopee / TikTok A6 Lên 1 Tờ A4 Miễn Phí (100% Offline) | VietKit Studio</title>
+  <meta name="description" content="Công cụ ghép 4 phiếu giao hàng A6 Shopee, TikTok Shop, Lazada, GHN, GHTK lên 1 tờ giấy A4 (tiết kiệm 75% giấy in), kẻ đường cắt, đánh số đơn & chèn lưu ý quay video mở hàng. Chạy 100% offline trên trình duyệt, không tải thông tin khách lên server." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tinhgenshin1906-bot.github.io/vietkit-studio/ghep-4-tem-van-don-a6-len-a4.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ghép 4 Tem Vận Đơn Shopee / TikTok A6 Lên 1 Tờ A4 (100% Offline)" />
+  <meta property="og:description" content="Tiết kiệm 75% giấy in A4, ghép cùng lúc nhiều file PDF Shopee + TikTok, tự kẻ đường cắt & chèn nhắc quay video mở hàng — bảo mật tuyệt đối không upload dữ liệu khách hàng." />
+  <meta property="og:image" content="https://tinhgenshin1906-bot.github.io/vietkit-studio/og-cover.png?v=20261217v3" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Ghép 4 Tem Vận Đơn Shopee / TikTok A6 Lên 1 Tờ A4 — VietKit Studio",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web Browser (100% Offline)",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ghép 4 đơn Shopee/TikTok lên 1 tờ A4 trên công cụ này có làm lộ số điện thoại khách hàng không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tuyệt đối không. Toàn bộ lõi xử lý PDF (pdf-lib) chạy 100% cục bộ trong trình duyệt máy tính của bạn, không tải file phiếu giao hàng lên bất kỳ máy chủ trung gian nào — bạn thậm chí có thể ngắt mạng Internet sau khi mở trang vẫn ghép bình thường."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Có thể ghép chung file phiếu giao hàng Shopee và TikTok Shop vào cùng 1 bản in A4 không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Có. Bạn có thể chọn hoặc kéo thả cùng lúc nhiều file PDF từ Shopee, TikTok Shop, Lazada, GHN, GHTK để gộp chung thành 1 file A4 duy nhất, tự đánh số thứ tự #01/N và kẻ đường cắt rõ ràng."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261217v2" />
+  <style>
+    .drop-zone {
+      border: 2px dashed #0f766e;
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .drop-zone.dragover {
+      border-color: #0284c7;
+      background: #e0f2fe;
+      transform: scale(1.01);
+    }
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+    }
+    .file-item button {
+      border: none;
+      background: #fee2e2;
+      color: #b91c1c;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .kpi-box small {
+      display: block;
+      font-size: 0.76rem;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+    .kpi-box strong {
+      font-size: 1.15rem;
+      color: #0f172a;
+    }
+    .kpi-box.save {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .kpi-box.save strong {
+      color: #047857;
+    }
+    .pdf-frame-wrap {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1e293b;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pdf-frame-wrap iframe {
+      width: 100%;
+      height: 440px;
+      border: none;
+      display: block;
+      background: #ffffff;
+    }
+    .toggle-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .toggle-item input {
+      width: 16px;
+      height: 16px;
+      accent-color: #0f766e;
+    }
+    .bridge-banner {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .bridge-banner h4 {
+      margin: 0 0 6px;
+      color: #5eead4;
+      font-size: 1rem;
+    }
+    .bridge-banner p {
+      margin: 0 0 12px;
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    @media (max-width: 640px) {
+      .kpi-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">VK</span>
+        <span>VietKit Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="vietpack-cam/">VietPack Cam Pro</a>
+        <a class="active" href="ghep-4-tem-van-don-a6-len-a4.html">Ghép 4 Tem A4</a>
+        <a href="tinh-lai-lo-shopee.html">Lãi Lỗ Sàn TMĐT</a>
+        <a href="dich-vu-tu-dong-hoa-48h.html">Dịch vụ 48h</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="vietpack-cam/">Quay Đóng Hàng</a>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:26px;">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="badge badge-live" style="margin-bottom:8px;">100% Offline Trên Trình Duyệt • 0 Upload Dữ Liệu Khách Hàng • Shopee / TikTok / Lazada / GHN</span>
+          <h1 style="margin:0 0 6px; font-size: clamp(1.45rem, 2.6vw, 2rem);">Ghép 4 Tem Vận Đơn A6 Lên 1 Tờ A4 (Tiết Kiệm 75% Giấy In)</h1>
+          <p>Gộp nhiều file phiếu giao hàng PDF từ Shopee, TikTok Shop, Lazada thành 1 bản in A4 gọn đẹp — tự kẻ đường cắt, đánh số thứ tự đơn &amp; chèn dòng nhắc khách <strong>"Quay video khi mở hàng"</strong>.</p>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <section class="panel">
+          <div class="form-section-title" style="margin-top:0;">1. Chọn file PDF Phiếu Giao Hàng (hoặc chạy thử 8 tem mẫu)</div>
+
+          <div id="drop-zone" class="drop-zone" role="button" tabindex="0">
+            <div style="font-size:1.7rem; margin-bottom:4px;">📄</div>
+            <strong style="color:#0f172a; display:block; margin-bottom:4px;">Kéo thả hoặc bấm để chọn 1 hay nhiều file PDF vận đơn</strong>
+            <div class="inline-note">Hỗ trợ PDF từ Shopee, TikTok Shop, Lazada, GHN, GHTK, Viettel Post — xử lý cục bộ 100% trên máy bạn.</div>
+            <input id="file-input" type="file" accept="application/pdf,.pdf" multiple style="display:none;" />
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button id="btn-sample" class="btn btn-soft btn-sm" type="button">⚡ Tạo 8 Tem Vận Đơn Mẫu (SPX/TikTok/GHN) Test Ngay</button>
+            <button id="btn-clear" class="btn btn-secondary btn-sm" type="button" style="display:none;">Xóa hết file</button>
+          </div>
+
+          <div id="file-list" class="file-list"></div>
+
+          <div class="form-section-title">2. Cấu hình khổ giấy &amp; bố cục ghép</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="opt-layout">Số tem trên mỗi trang in</label>
+              <select id="opt-layout">
+                <option value="4up" selected>4 tem / 1 tờ A4 dọc (2×2 • Tiết kiệm 75% giấy)</option>
+                <option value="2up">2 tem / 1 tờ A4 ngang (2×1 • Tem lớn dễ đọc)</option>
+                <option value="6up">6 tem / 1 tờ A4 dọc (2×3 • Tiết kiệm 83% giấy)</option>
+                <option value="a6">Giữ nguyên khổ nhiệt A6 (100×148mm • Đóng dấu nhắc)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="opt-margin">Lề an toàn máy in (mm)</label>
+              <select id="opt-margin">
+                <option value="6" selected>6 mm (Chuẩn máy in Laser/Phun A4)</option>
+                <option value="10">10 mm (Lề rộng, không lo mất mã vạch)</option>
+                <option value="2">2 mm (Sát mép tối đa)</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label for="opt-note">Dòng lưu ý in mép dưới mỗi tem (tự chuyển không dấu để rõ nét 100%)</label>
+              <input id="opt-note" type="text" value="LUU Y: VUI LONG QUAY VIDEO KHI MO HANG DE DUOC HO TRO DOI TRA" maxlength="80" />
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <label class="toggle-item">
+              <input id="opt-cutlines" type="checkbox" checked />
+              <span>Kẻ đường cắt đứt nét giữa các tem trên tờ A4</span>
+            </label>
+            <label class="toggle-item">
+              <input id="opt-number" type="checkbox" checked />
+              <span>Đánh số thứ tự đơn (<code>#01/08</code>...) góc trên phải giúp nhân viên kho kiểm đếm</span>
+            </label>
+            <label class="toggle-item">
+              <input id="opt-stamp" type="checkbox" checked />
+              <span>Chèn dòng nhắc khách quay video mở hàng ở cạnh dưới mỗi tem</span>
+            </label>
+          </div>
+
+          <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button id="btn-merge" class="btn btn-primary" style="flex:1;" type="button" disabled>🖨️ Ghép File PDF Ngay</button>
+          </div>
+          <p id="status-line" class="inline-note" style="margin:8px 0 0;">Chưa có file PDF nào — hãy tải file từ Kênh Người Bán hoặc bấm "Tạo 8 Tem Vận Đơn Mẫu" để xem kết quả ngay.</p>
+        </section>
+
+        <aside class="preview-sticky">
+          <div class="panel">
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <small>Tổng tem đầu vào</small>
+                <strong id="k-in">0 tem</strong>
+              </div>
+              <div class="kpi-box">
+                <small>Số tờ A4 cần in</small>
+                <strong id="k-out">0 tờ</strong>
+              </div>
+              <div class="kpi-box save">
+                <small>Tiết kiệm giấy in</small>
+                <strong id="k-save">0%</strong>
+              </div>
+            </div>
+
+            <div class="pdf-frame-wrap" id="pdf-preview-wrap">
+              <div style="color:#94a3b8; font-size:0.9rem; padding:24px; text-align:center;">
+                Bản xem trước file PDF đã ghép sẽ hiện trực tiếp tại đây.<br />
+                <span style="font-size:0.8rem; color:#64748b;">Không tải dữ liệu lên mạng • Bảo mật tuyệt đối SĐT khách hàng.</span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+              <button id="btn-download" class="btn btn-primary" style="flex:1;" type="button" disabled>⬇️ Tải File PDF Đã Ghép</button>
+              <button id="btn-print" class="btn btn-secondary" type="button" disabled>🖨️ Mở Tab In Ngay</button>
+            </div>
+          </div>
+
+          <div class="bridge-banner">
+            <h4>Bước 2 sau khi in tem: Quay Video Đóng Hàng Thắng 100% Khiếu Nại!</h4>
+            <p>
+              Dùng ngay <strong>VietPack Cam Pro</strong> — quét chính mã vạch trên tờ tem bạn vừa in để tự quay video 30fps đóng dấu mili-giây &amp; <strong>SHA-256</strong> chống cắt ghép, lưu thẳng vào ổ cứng theo ngày (miễn phí trải nghiệm • Bản PRO trọn đời chỉ <strong>249.000đ</strong> — 0đ phí tháng!).
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn btn-primary btn-sm" href="vietpack-cam/">Mở VietPack Cam Pro Miễn Phí →</a>
+              <a class="btn btn-secondary btn-sm" style="background:#ffffff; color:#0f172a;" href="index.html?buy=VIETPACK-SHOP-PRO">Bản Quyền Kho PRO (249k)</a>
+              <a class="btn btn-secondary btn-sm" style="background:#fef08a; color:#0f172a;" href="dich-vu-tu-dong-hoa-48h.html">Setup Kho Đa Bàn 48h</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>VietKit Studio</strong> — Công cụ ghép 4 tem vận đơn Shopee/TikTok A6 lên A4 100% offline.</div>
+      <div><a href="index.html">Quay lại trang chủ</a> • <a href="huong-dan/quay-video-dong-hang-shopee-tiktok-chong-bom-hang.html">Cẩm nang chống bom hàng</a></div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script>
+  (function () {
+    const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
+    const $ = (id) => document.getElementById(id);
+
+    const state = {
+      files: [], // { name, bytes: Uint8Array, pageCount }
+      outputBytes: null,
+      outputUrl: null,
+      outputFilename: "VietKit_4Tem_A4.pdf"
+    };
+
+    const MM_TO_PT = 2.83464567;
+    const A4_W = 595.28;
+    const A4_H = 841.89;
+    const A6_W = 297.64;
+    const A6_H = 419.53;
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function toAscii(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .replace(/[^\x20-\x7E]/g, " ")
+        .trim();
+    }
+
+    function totalInputPages() {
+      return state.files.reduce((sum, f) => sum + f.pageCount, 0);
+    }
+
+    function renderFileList() {
+      const list = $("file-list");
+      const total = totalInputPages();
+      $("btn-merge").disabled = total === 0;
+      $("btn-clear").style.display = state.files.length ? "inline-flex" : "none";
+
+      if (!state.files.length) {
+        list.innerHTML = "";
+        $("k-in").textContent = "0 tem";
+        $("k-out").textContent = "0 tờ";
+        $("k-save").textContent = "0%";
+        return;
+      }
+
+      list.innerHTML = state.files
+        .map((f, idx) => `
+          <div class="file-item">
+            <div><strong>${f.name}</strong> <span style="color:#64748b;">(${f.pageCount} trang • ${(f.bytes.length / 1024).toFixed(1)} KB)</span></div>
+            <button type="button" data-remove="${idx}">Xóa</button>
+          </div>
+        `)
+        .join("");
+
+      list.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.files.splice(Number(btn.dataset.remove), 1);
+          renderFileList();
+          if (state.files.length) mergeNow();
+          else resetPreview();
+        });
+      });
+    }
+
+    function resetPreview() {
+      if (state.outputUrl) {
+        URL.revokeObjectURL(state.outputUrl);
+        state.outputUrl = null;
+      }
+      state.outputBytes = null;
+      $("btn-download").disabled = true;
+      $("btn-print").disabled = true;
+      $("pdf-preview-wrap").innerHTML = `<div style="color:#94a3b8; font-size:0.9rem; padding:24px; text-align:center;">Bản xem trước file PDF đã ghép sẽ hiện trực tiếp tại đây.</div>`;
+    }
+
+    async function addPdfBytes(name, uint8) {
+      const doc = await PDFDocument.load(uint8, { ignoreEncryption: true });
+      const pageCount = doc.getPageCount();
+      if (pageCount < 1) return;
+      state.files.push({ name, bytes: uint8, pageCount });
+    }
+
+    async function handleFileInput(fileList) {
+      let added = 0;
+      for (const file of Array.from(fileList)) {
+        if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") continue;
+        try {
+          const buf = new Uint8Array(await file.arrayBuffer());
+          await addPdfBytes(file.name, buf);
+          added++;
+        } catch (err) {
+          toast("Không đọc được file " + file.name + " (có thể bị mã hóa mật khẩu).");
+        }
+      }
+      if (added > 0) {
+        renderFileList();
+        await mergeNow();
+      }
+    }
+
+    async function buildSamplePdf() {
+      const sample = await PDFDocument.create();
+      const fontBold = await sample.embedFont(StandardFonts.HelveticaBold);
+      const fontReg = await sample.embedFont(StandardFonts.Helvetica);
+
+      const orders = [
+        { carrier: "SPX EXPRESS", code: "SPXVN0688421001", platform: "SHOPEE", cod: "289,000 VND", sku: "1x Ao Polo Cotton Den - Size L", buyer: "Nguyen Minh Anh - Q.7, TP.HCM" },
+        { carrier: "TIKTOK J&T", code: "TTVN2612889012", platform: "TIKTOK SHOP", cod: "420,000 VND", sku: "2x Binh Giu Nhiet Inox 304 900ml", buyer: "Tran Quoc Bao - Cau Giay, Ha Noi" },
+        { carrier: "SPX EXPRESS", code: "SPXVN0688421003", platform: "SHOPEE", cod: "0 VND (DA TT)", sku: "1x Tai Nghe Bluetooth Pro + Op", buyer: "Le Thi Thu Ha - Hai Chau, Da Nang" },
+        { carrier: "GHN EXPRESS", code: "GHN884129044", platform: "SHOPEE", cod: "195,000 VND", sku: "3x Cap Sac Nhanh Type-C 65W", buyer: "Pham Van Nam - Bien Hoa, Dong Nai" },
+        { carrier: "LEX EXPRESS", code: "LEXVN339788005", platform: "LAZADA", cod: "540,000 VND", sku: "1x Ban Phim Co Mini LED RGB", buyer: "Hoang Gia Huy - Thu Duc, TP.HCM" },
+        { carrier: "TIKTOK J&T", code: "TTVN2612889066", platform: "TIKTOK SHOP", cod: "310,000 VND", sku: "1x Kem Chong Nang 50ml + Qua tang", buyer: "Vo Ngoc Linh - Ninh Kieu, Can Tho" },
+        { carrier: "GHTK", code: "S2148891207", platform: "SHOPEE", cod: "165,000 VND", sku: "2x Vo The Thao Pickleball", buyer: "Dang Thanh Tung - Thanh Xuan, Ha Noi" },
+        { carrier: "SPX EXPRESS", code: "SPXVN0688421008", platform: "SHOPEE", cod: "690,000 VND", sku: "1x May Say Toc Ion Am 2000W", buyer: "Bui Kim Ngan - Binh Thanh, TP.HCM" }
+      ];
+
+      for (let i = 0; i < orders.length; i++) {
+        const o = orders[i];
+        const page = sample.addPage([A6_W, A6_H]);
+        // Outer border
+        page.drawRectangle({ x: 10, y: 10, width: A6_W - 20, height: A6_H - 20, borderColor: rgb(0.15, 0.15, 0.15), borderWidth: 1.5 });
+        // Header bar
+        page.drawRectangle({ x: 10, y: A6_H - 52, width: A6_W - 20, height: 42, color: rgb(0.08, 0.12, 0.2) });
+        page.drawText(o.platform + "  |  " + o.carrier, { x: 20, y: A6_H - 36, size: 11, font: fontBold, color: rgb(1, 1, 1) });
+        // Waybill & pseudo barcode bars
+        page.drawText("MA VAN DON:", { x: 20, y: A6_H - 72, size: 8, font: fontReg, color: rgb(0.35, 0.35, 0.35) });
+        page.drawText(o.code, { x: 20, y: A6_H - 88, size: 13, font: fontBold, color: rgb(0, 0, 0) });
+        for (let b = 0; b < 46; b++) {
+          const w = ((b * 7 + i * 3) % 3) === 0 ? 2.8 : 1.3;
+          page.drawRectangle({ x: 20 + b * 5.4, y: A6_H - 134, width: w, height: 38, color: rgb(0, 0, 0) });
+        }
+        // Divider
+        page.drawLine({ start: { x: 10, y: A6_H - 148 }, end: { x: A6_W - 10, y: A6_H - 148 }, thickness: 1, color: rgb(0.6, 0.6, 0.6) });
+        // Recipient
+        page.drawText("NGUOI NHAN:", { x: 20, y: A6_H - 166, size: 8, font: fontBold, color: rgb(0.2, 0.2, 0.2) });
+        page.drawText(o.buyer, { x: 20, y: A6_H - 182, size: 10, font: fontReg, color: rgb(0, 0, 0) });
+        // Product box
+        page.drawRectangle({ x: 18, y: A6_H - 270, width: A6_W - 36, height: 74, borderColor: rgb(0.75, 0.75, 0.75), borderWidth: 1 });
+        page.drawText("NOI DUNG HANG HOA (TONG SL: 1-3):", { x: 24, y: A6_H - 214, size: 8, font: fontBold, color: rgb(0.1, 0.1, 0.1) });
+        page.drawText(o.sku, { x: 24, y: A6_H - 234, size: 9.5, font: fontReg, color: rgb(0, 0, 0) });
+        // COD Box
+        page.drawRectangle({ x: 18, y: 56, width: A6_W - 36, height: 58, color: rgb(0.95, 0.96, 0.98), borderColor: rgb(0.3, 0.3, 0.3), borderWidth: 1 });
+        page.drawText("TIEN THU NGUOI NHAN (COD):", { x: 26, y: 96, size: 8, font: fontBold, color: rgb(0.25, 0.25, 0.25) });
+        page.drawText(o.cod, { x: 26, y: 70, size: 15, font: fontBold, color: rgb(0, 0, 0) });
+        page.drawText("Mau test VietKit Studio - Khong dung gui hang that", { x: 20, y: 24, size: 7.5, font: fontReg, color: rgb(0.45, 0.45, 0.45) });
+      }
+      return await sample.save();
+    }
+
+    async function mergeNow() {
+      const total = totalInputPages();
+      if (!total) return;
+
+      $("status-line").textContent = "Đang ghép " + total + " tem vận đơn cục bộ trên trình duyệt...";
+      const layout = $("opt-layout").value;
+      const marginMm = Number($("opt-margin").value) || 6;
+      const margin = marginMm * MM_TO_PT;
+      const drawCut = $("opt-cutlines").checked;
+      const drawNum = $("opt-number").checked;
+      const drawStamp = $("opt-stamp").checked;
+      const noteText = toAscii($("opt-note").value) || "QUAY VIDEO KHI MO HANG DE DUOC HO TRO DOI TRA";
+
+      let pageW = A4_W, pageH = A4_H, cols = 2, rows = 2;
+      if (layout === "2up") { pageW = A4_H; pageH = A4_W; cols = 2; rows = 1; }
+      else if (layout === "6up") { pageW = A4_W; pageH = A4_H; cols = 2; rows = 3; }
+      else if (layout === "a6") { pageW = A6_W; pageH = A6_H; cols = 1; rows = 1; }
+
+      const perSheet = cols * rows;
+      const outDoc = await PDFDocument.create();
+      const fontBold = await outDoc.embedFont(StandardFonts.HelveticaBold);
+
+      // Embed all input pages across uploaded PDFs
+      const embeddedPages = [];
+      for (const f of state.files) {
+        const srcDoc = await PDFDocument.load(f.bytes, { ignoreEncryption: true });
+        const indices = srcDoc.getPageIndices();
+        const copied = await outDoc.embedPdf(srcDoc, indices);
+        for (const ep of copied) embeddedPages.push(ep);
+      }
+
+      const sheetCount = Math.ceil(embeddedPages.length / perSheet);
+      const cellW = (pageW - margin * 2) / cols;
+      const cellH = (pageH - margin * 2) / rows;
+      const innerPad = layout === "a6" ? 2 : 5;
+      const stampReserve = drawStamp ? 14 : 0;
+
+      for (let s = 0; s < sheetCount; s++) {
+        const page = outDoc.addPage([pageW, pageH]);
+
+        // Draw dashed cut guides on multi-up A4 sheets
+        if (drawCut && perSheet > 1) {
+          for (let c = 1; c < cols; c++) {
+            const x = margin + c * cellW;
+            page.drawLine({
+              start: { x, y: margin },
+              end: { x, y: pageH - margin },
+              thickness: 0.7,
+              color: rgb(0.55, 0.55, 0.55),
+              dashArray: [4, 4]
+            });
+          }
+          for (let r = 1; r < rows; r++) {
+            const y = margin + r * cellH;
+            page.drawLine({
+              start: { x: margin, y },
+              end: { x: pageW - margin, y },
+              thickness: 0.7,
+              color: rgb(0.55, 0.55, 0.55),
+              dashArray: [4, 4]
+            });
+          }
+        }
+
+        for (let slot = 0; slot < perSheet; slot++) {
+          const idx = s * perSheet + slot;
+          if (idx >= embeddedPages.length) break;
+
+          const ep = embeddedPages[idx];
+          const col = slot % cols;
+          const rowFromTop = Math.floor(slot / cols);
+          const cellX = margin + col * cellW;
+          const cellY = pageH - margin - (rowFromTop + 1) * cellH;
+
+          const availW = cellW - innerPad * 2;
+          const availH = cellH - innerPad * 2 - stampReserve;
+          const scale = Math.min(availW / ep.width, availH / ep.height);
+          const drawW = ep.width * scale;
+          const drawH = ep.height * scale;
+
+          const drawX = cellX + (cellW - drawW) / 2;
+          const drawY = cellY + stampReserve + innerPad + (availH - drawH) / 2;
+
+          page.drawPage(ep, { x: drawX, y: drawY, width: drawW, height: drawH });
+
+          if (drawNum) {
+            const tag = `#${String(idx + 1).padStart(2, "0")}/${String(embeddedPages.length).padStart(2, "0")}`;
+            page.drawRectangle({
+              x: cellX + cellW - 44,
+              y: cellY + cellH - 16,
+              width: 39,
+              height: 12,
+              color: rgb(1, 1, 1),
+              borderColor: rgb(0.2, 0.2, 0.2),
+              borderWidth: 0.5
+            });
+            page.drawText(tag, {
+              x: cellX + cellW - 41,
+              y: cellY + cellH - 12.5,
+              size: 7.5,
+              font: fontBold,
+              color: rgb(0.05, 0.05, 0.05)
+            });
+          }
+
+          if (drawStamp) {
+            const fontSize = layout === "6up" ? 5.6 : 6.6;
+            const maxChars = layout === "6up" ? 48 : 66;
+            const clipped = noteText.length > maxChars ? noteText.slice(0, maxChars) : noteText;
+            const textW = fontBold.widthOfTextAtSize(clipped, fontSize);
+            page.drawRectangle({
+              x: cellX + innerPad,
+              y: cellY + 2,
+              width: cellW - innerPad * 2,
+              height: 11.5,
+              color: rgb(0.95, 0.98, 0.97)
+            });
+            page.drawText(clipped, {
+              x: cellX + Math.max(innerPad + 2, (cellW - textW) / 2),
+              y: cellY + 5,
+              size: fontSize,
+              font: fontBold,
+              color: rgb(0.06, 0.42, 0.38)
+            });
+          }
+        }
+      }
+
+      const saved = await outDoc.save();
+      state.outputBytes = saved;
+      if (state.outputUrl) URL.revokeObjectURL(state.outputUrl);
+      const blob = new Blob([saved], { type: "application/pdf" });
+      state.outputUrl = URL.createObjectURL(blob);
+
+      const savedPct = perSheet > 1 ? Math.round((1 - sheetCount / embeddedPages.length) * 100) : 0;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      state.outputFilename = `VietKit_${layout}_${embeddedPages.length}tem_${dateStr}.pdf`;
+
+      $("k-in").textContent = embeddedPages.length + " tem";
+      $("k-out").textContent = sheetCount + (layout === "a6" ? " tem A6" : " tờ A4");
+      $("k-save").textContent = savedPct > 0 ? savedPct + "%" : "Chuẩn A6";
+
+      $("pdf-preview-wrap").innerHTML = `<iframe title="Xem trước PDF tem vận đơn đã ghép" src="${state.outputUrl}"></iframe>`;
+      $("btn-download").disabled = false;
+      $("btn-print").disabled = false;
+      $("status-line").textContent = `Hoàn tất ghép ${embeddedPages.length} tem → ${sheetCount} trang (${(saved.length / 1024).toFixed(1)} KB). Sẵn sàng tải xuống hoặc in ngay!`;
+    }
+
+    // Events
+    const dz = $("drop-zone");
+    const fi = $("file-input");
+    dz.addEventListener("click", () => fi.click());
+    dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") fi.click(); });
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      if (e.dataTransfer && e.dataTransfer.files) handleFileInput(e.dataTransfer.files);
+    });
+    fi.addEventListener("change", () => {
+      if (fi.files && fi.files.length) handleFileInput(fi.files);
+      fi.value = "";
+    });
+
+    $("btn-sample").addEventListener("click", async () => {
+      try {
+        const bytes = await buildSamplePdf();
+        state.files = [];
+        await addPdfBytes("Mau_8_Tem_Shopee_TikTok_A6.pdf", bytes);
+        renderFileList();
+        await mergeNow();
+        toast("Đã tạo & ghép thử 8 tem vận đơn mẫu vào 2 tờ A4!");
+      } catch (e) {
+        toast("Lỗi tạo mẫu PDF: " + e.message);
+      }
+    });
+
+    $("btn-clear").addEventListener("click", () => {
+      state.files = [];
+      renderFileList();
+      resetPreview();
+      $("status-line").textContent = "Đã xóa danh sách file.";
+    });
+
+    $("btn-merge").addEventListener("click", () => mergeNow());
+
+    ["opt-layout", "opt-margin", "opt-cutlines", "opt-number", "opt-stamp"].forEach((id) => {
+      $(id).addEventListener("change", () => { if (totalInputPages() > 0) mergeNow(); });
+    });
+
+    $("btn-download").addEventListener("click", () => {
+      if (!state.outputUrl) return;
+      const a = document.createElement("a");
+      a.href = state.outputUrl;
+      a.download = state.outputFilename;
+      a.click();
+      toast("Đang tải file " + state.outputFilename);
+    });
+
+    $("btn-print").addEventListener("click", () => {
+      if (!state.outputUrl) return;
+      window.open(state.outputUrl, "_blank", "noopener");
+    });
+  })();
+  </script>
+</body>
+</html>
