@@ -220,11 +220,17 @@
             <p>Bán trực tiếp không qua trung gian, minh bạch nội dung bàn giao trước khi thanh toán qua VietQR.</p>
           </div>
           <div class="filter-bar" role="tablist" aria-label="Lọc danh mục sản phẩm">
-            <button class="filter-btn active" data-filter="all" type="button">Tất cả</button>
-            <button class="filter-btn" data-filter="service" type="button">Dịch vụ nhận ngay</button>
-            <button class="filter-btn" data-filter="code" type="button">Source Code</button>
-            <button class="filter-btn" data-filter="excel" type="button">Excel / Sheets</button>
+            <button class="filter-btn active" data-filter="all" type="button">Tất cả (26)</button>
+            <button class="filter-btn" data-filter="flagship" type="button">⭐ Flagship &amp; Combo</button>
+            <button class="filter-btn" data-filter="service" type="button">⚡ Dịch vụ 48h &amp; PRO</button>
+            <button class="filter-btn" data-filter="code" type="button">💻 Source Code</button>
+            <button class="filter-btn" data-filter="excel" type="button">📊 Excel / Word</button>
           </div>
+        </div>
+
+        <div style="margin-bottom:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <input id="product-search" type="search" placeholder="🔍 Tìm nhanh theo nhu cầu: shopee, sao kê, nhà trọ, sepay, pickleball, excel, dịch vụ..." style="flex:1; min-width:240px; padding:10px 14px; border:1px solid #cbd5e1; border-radius:10px; font-size:0.92rem; font-family:inherit; background:#ffffff;" />
+          <span id="product-count-note" class="inline-note" style="font-weight:600;">Đang hiển thị 26 giải pháp</span>
         </div>
 
         <div class="v2-standard-strip" style="background:#ffffff; border:1px solid #cbd5e1; border-left:4px solid #0f766e; border-radius:14px; padding:16px 20px; margin-bottom:22px; box-shadow:0 2px 8px rgba(15,23,42,.04);">
@@ -377,7 +383,10 @@
 
       <div id="modal-payment-section">
         <div class="checkout-qr-wrap">
-          <img id="modal-qr-img" src="vietqr-vcb.png" alt="Mã VietQR thanh toán Vietcombank" />
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+            <img id="modal-qr-img" src="vietqr-vcb.png" alt="Mã VietQR thanh toán Vietcombank" />
+            <button id="modal-save-qr-btn" class="btn btn-soft btn-sm" type="button" style="width:100%; font-size:0.78rem;">💾 Lưu ảnh mã VietQR</button>
+          </div>
           <div>
             <div class="copy-line">
               <span>Ngân hàng:</span>
@@ -414,12 +423,13 @@
             <textarea id="buyer-note" rows="2" placeholder="Ví dụ: Ngành hàng cần làm Landing Page hoặc thời gian muốn nhận file..."></textarea>
           </div>
         </div>
-        <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-          <button id="modal-submit-btn" class="btn btn-primary" style="flex:1;" type="submit">Mở Email xác nhận đơn hàng</button>
-          <button id="modal-copy-order-btn" class="btn btn-secondary" type="button">Copy nội dung gửi Email</button>
+        <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+          <button id="modal-gmail-btn" class="btn btn-primary" style="flex:1; min-width:190px;" type="button">✉️ Mở Gmail Web gửi xác nhận</button>
+          <button id="modal-submit-btn" class="btn btn-soft" type="submit">App Mail mặc định</button>
+          <button id="modal-copy-order-btn" class="btn btn-secondary" type="button">📋 Copy nội dung</button>
         </div>
         <p class="inline-note" style="margin:10px 0 0;">
-          Mẹo: Nếu là gói dịch vụ thiết kế theo yêu cầu, bạn có thể bấm gửi Email mô tả yêu cầu trước để chốt phạm vi công việc rồi mới chuyển khoản đặt cọc/thanh toán.
+          Mẹo: Dùng điện thoại hãy bấm <strong>Lưu ảnh mã VietQR</strong> rồi quét từ thư viện trong app ngân hàng. Với gói dịch vụ 48h, bạn có thể bấm <strong>Mở Gmail Web</strong> gửi yêu cầu chốt phạm vi trước rồi mới thanh toán.
         </p>
       </form>
     </div>
@@ -427,7 +437,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261225v6"></script>
-  <script src="app.js?v=20261225v6"></script>
+  <script src="config.js?v=20261225v7"></script>
+  <script src="app.js?v=20261225v7"></script>
 </body>
 </html>

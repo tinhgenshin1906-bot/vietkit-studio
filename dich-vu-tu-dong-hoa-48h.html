@@ -536,8 +536,9 @@
               </div>
               <div id="brief-preview" class="brief-box"></div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-                <button id="btn-send-email" class="btn btn-primary" style="flex:1;" type="button">✉️ Mở Email Gửi Yêu Cầu</button>
-                <button id="btn-copy-brief" class="btn btn-secondary" type="button">📋 Copy Nội Dung</button>
+                <button id="btn-gmail-web" class="btn btn-primary" style="flex:1; min-width:190px;" type="button">✉️ Mở Gmail Web Gửi Yêu Cầu</button>
+                <button id="btn-send-email" class="btn btn-soft" type="button">App Mail mặc định</button>
+                <button id="btn-copy-brief" class="btn btn-secondary" type="button">📋 Copy</button>
               </div>
               <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span class="inline-note">Đã rõ nhu cầu &amp; muốn giữ slot triển khai ngay?</span>
@@ -657,6 +658,13 @@
       } catch {
         showToast("Không thể copy tự động, bạn hãy bôi đen khung xem trước.");
       }
+    });
+
+    $("btn-gmail-web").addEventListener("click", () => {
+      const b = buildBrief();
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(b.subject)}&body=${encodeURIComponent(b.body)}`;
+      window.open(gmailUrl, "_blank", "noopener");
+      showToast("Đã mở tab Gmail Web điền sẵn bản mô tả yêu cầu.");
     });
 
     $("btn-send-email").addEventListener("click", () => {

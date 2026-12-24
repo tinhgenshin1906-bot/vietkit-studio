@@ -13,10 +13,11 @@ Bộ giải pháp thực chiến cho nhà bán hàng TMĐT, kế toán, chủ nh
 - **VietPack Cam Pro (Quay Video Đóng Hàng Chống Bom Hàng — React 18 + TS + Chrome Ext MV3 + SePay Webhook + Docker):** [Mở Live Studio](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/) • [Cẩm nang thắng khiếu nại sàn](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/quay-video-dong-hang-shopee-tiktok-chong-bom-hang.html)
 - **VietSaoKe Pro (Bóc Tách Sao Kê Ngân Hàng PDF Sang Excel 3 Sheet 100% Offline — React 18 + TS + PDF.js + SheetJS):** [Mở Live App](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietsaoke-pro/) • [Cẩm nang quyết toán 2026](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/boc-tach-sao-ke-ngan-hang-pdf-sang-excel-offline.html)
 - **VietAutoPay Sheet Engine (Google Apps Script đối soát VietQR SePay/Casso + LockService + Email & Telegram — 0đ Server):** [Chạy Live Sandbox Demo](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietautopay-demo.html) • [Cẩm nang kiến trúc LockService](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/tu-dong-doi-soat-vietqr-sepay-google-sheets-apps-script.html)
-- **Open-Source Starters (MIT — Code chạy ngay trong repo này):**
+- **Open-Source Starters (4 gói MIT — Code chạy ngay trong repo này):**
   - [`open-source/vietqr-sepay-apps-script-starter`](./open-source/vietqr-sepay-apps-script-starter/) — Google Apps Script nhận Webhook SePay ghi vào Google Sheets.
   - [`open-source/viet-bank-pdf-coordinate-parser`](./open-source/viet-bank-pdf-coordinate-parser/) — Thuật toán gom tọa độ `(X, Y)` PDF.js & chuẩn hóa số tiền VNĐ cho sao kê ngân hàng.
-  - [`open-source/vn-2026-ecom-tax-sdk`](./open-source/vn-2026-ecom-tax-sdk/) — Zero-dependency ES Module tính Hoàn Thuế TNCN 2026 (Luật 109/2025/QH15), Lãi lỗ/ROAS Shopee 2026 & nhận diện mã vận đơn VN.
+  - [`open-source/shopee-tiktok-a6-to-a4-pdf-imposition`](./open-source/shopee-tiktok-a6-to-a4-pdf-imposition/) — Module ghép 4 tem vận đơn Shopee/TikTok A6 lên 1 tờ A4 giữ nguyên mã vạch vector bằng `pdf-lib`.
+  - [`open-source/vn-2026-ecom-tax-sdk`](./open-source/vn-2026-ecom-tax-sdk/) — Zero-dependency ES Module tính Hoàn Thuế TNCN 2026 (Luật 109/2025/QH15), Thuế Hộ Kinh Doanh 2026 (NĐ 141/2026 ngưỡng 1 tỷ/năm & NQ 198/2025), Lãi lỗ/ROAS Shopee & nhận diện mã vận đơn VN.
 
 ---
 

@@ -20,7 +20,11 @@
   const buyerEmail = document.getElementById("buyer-email");
   const buyerNote = document.getElementById("buyer-note");
   const modalSubmitBtn = document.getElementById("modal-submit-btn");
+  const modalGmailBtn = document.getElementById("modal-gmail-btn");
+  const modalSaveQrBtn = document.getElementById("modal-save-qr-btn");
   const modalCopyOrderBtn = document.getElementById("modal-copy-order-btn");
+  const productSearch = document.getElementById("product-search");
+  const productCountNote = document.getElementById("product-count-note");
   const footerEmailLink = document.getElementById("footer-email-link");
   const toastEl = document.getElementById("toast");
 
@@ -31,6 +35,8 @@
 
   let currentProduct = null;
   let currentOrderCode = "";
+  let currentFilter = "all";
+  let currentQuery = "";
 
   function formatVnd(n) {
     return new Intl.NumberFormat("vi-VN").format(n) + "đ";
@@ -59,9 +65,40 @@
     return `https://img.vietqr.io/image/${b.id}-${b.accountNo}-compact2.png?${params.toString()}`;
   }
 
-  function renderProducts(filter = "all") {
+  function normVi(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d");
+  }
+
+  function renderProducts(filter = currentFilter) {
     if (!grid) return;
-    const items = cfg.products.filter((p) => filter === "all" || p.category === filter);
+    currentFilter = filter;
+    const q = normVi(currentQuery.trim());
+    const items = cfg.products.filter((p) => {
+      const catOk =
+        filter === "all"
+          ? true
+          : filter === "flagship"
+            ? /^(FLAGSHIP-|COMBO-|SVC-WAREHOUSE|SVC-SEPAY|VIETPACK-|VIETSAOKE-)/.test(p.id)
+            : p.category === filter;
+      if (!catOk) return false;
+      if (!q) return true;
+      const hay = normVi(`${p.id} ${p.title} ${p.summary} ${p.badge} ${p.deliverables.join(" ")}`);
+      return q.split(/\s+/).every((tok) => hay.includes(tok));
+    });
+
+    if (productCountNote) {
+      productCountNote.textContent = `Đang hiển thị ${items.length} / ${cfg.products.length} giải pháp`;
+    }
+
+    if (!items.length) {
+      grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:28px;"><strong>Không tìm thấy sản phẩm khớp từ khóa "${currentQuery.replace(/[<>&"]/g, "")}".</strong><p class="inline-note" style="margin:8px 0 12px;">Bạn có thể xóa từ khóa hoặc đặt làm riêng theo yêu cầu trong 48 giờ.</p><a class="btn btn-primary btn-sm" href="dich-vu-tu-dong-hoa-48h.html">Xem Dịch vụ tự động hóa 48h →</a></div>`;
+      return;
+    }
+
     grid.innerHTML = items
       .map((p) => {
         const isLive = p.status === "available";
@@ -114,7 +151,7 @@
     modalBadge.textContent = isLive ? "Thanh toán VietQR trực tiếp" : "Đăng ký nhận tin mở bán";
     modalBadge.className = `badge ${isLive ? "badge-live" : "badge-soon"}`;
     modalPaymentSection.style.display = isLive ? "block" : "none";
-    modalSubmitBtn.textContent = isLive ? "Mở Email xác nhận đơn hàng" : "Gửi Email đăng ký nhận tin";
+    modalSubmitBtn.textContent = isLive ? "App Mail mặc định" : "Gửi Email đăng ký";
 
     if (isLive) {
       modalAccNo.textContent = cfg.bank.accountNo;
@@ -210,6 +247,50 @@
         showToast("Đã copy nội dung đơn hàng — dán gửi tới " + cfg.contactEmail);
       } catch {
         showToast("Không thể sao chép tự động.");
+      }
+    });
+  }
+
+  if (productSearch) {
+    productSearch.addEventListener("input", () => {
+      currentQuery = productSearch.value || "";
+      renderProducts(currentFilter);
+    });
+  }
+
+  if (modalGmailBtn) {
+    modalGmailBtn.addEventListener("click", () => {
+      if (!currentProduct) return;
+      const isLive = currentProduct.status === "available";
+      const subject = isLive
+        ? `[${currentOrderCode}] Đặt hàng ${currentProduct.title}`
+        : `[Đăng ký mở bán] ${currentProduct.title}`;
+      const body = buildOrderText();
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(cfg.contactEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(gmailUrl, "_blank", "noopener");
+      showToast("Đã mở tab Gmail Web điền sẵn nội dung đơn hàng.");
+    });
+  }
+
+  if (modalSaveQrBtn) {
+    modalSaveQrBtn.addEventListener("click", async () => {
+      if (!currentProduct || !modalQrImg) return;
+      const qrSrc = modalQrImg.src || cfg.bank.fallbackQr;
+      const fileName = `VietQR_${currentOrderCode || "VietKit"}.png`;
+      try {
+        const res = await fetch(qrSrc, { mode: "cors" });
+        if (!res.ok) throw new Error("fetch_failed");
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast("Đã tải ảnh mã VietQR (" + fileName + ") — quét trực tiếp từ app ngân hàng!");
+      } catch {
+        window.open(qrSrc, "_blank", "noopener");
+        showToast("Đã mở ảnh mã VietQR — nhấn giữ ảnh để lưu về máy.");
       }
     });
   }

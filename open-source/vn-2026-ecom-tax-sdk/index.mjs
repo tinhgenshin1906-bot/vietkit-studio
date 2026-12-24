@@ -110,3 +110,47 @@ export function detectVnCarrier(waybill) {
   if (/^(VTP|1\d{12}|2\d{12})/.test(code)) return 'VTP';
   return 'OTHER';
 }
+
+export const HOUSEHOLD_TAX_2026_RATES = {
+  ecom: { vat: 0.01, pit: 0.005 },
+  fnb: { vat: 0.03, pit: 0.015 },
+  rent: { vat: 0.05, pit: 0.05 },
+  service: { vat: 0.05, pit: 0.02 },
+  other: { vat: 0.02, pit: 0.01 },
+};
+
+/**
+ * Vietnam 2026 Household Business Tax Calculator
+ * - Decree 141/2026/ND-CP: 1,000,000,000 VND/year VAT & PIT exemption threshold
+ * - Resolution 198/2025/QH15 Art. 10: Business license fee abolished from 01/01/2026 (0 VND)
+ * - Optional 30% PIT relief for annual revenue between 1B and 10B VND (2026-2027)
+ */
+export function calculateHouseholdBusinessTax2026({
+  annualRevenueVnd,
+  sector = 'ecom',
+  exemptionThresholdVnd = 1_000_000_000,
+  applyPitRelief30Pct = true,
+  platformWithheldVnd = 0,
+}) {
+  const rates = HOUSEHOLD_TAX_2026_RATES[sector] || HOUSEHOLD_TAX_2026_RATES.ecom;
+  const rev = Math.max(0, Number(annualRevenueVnd) || 0);
+  const isExempt = rev <= exemptionThresholdVnd;
+  const vatTax = isExempt ? 0 : Math.round(rev * rates.vat);
+  const pitBeforeRelief = isExempt ? 0 : Math.round(rev * rates.pit);
+  const pitRelief = !isExempt && applyPitRelief30Pct && rev <= 10_000_000_000 ? Math.round(pitBeforeRelief * 0.3) : 0;
+  const pitTax = pitBeforeRelief - pitRelief;
+  const totalTax = vatTax + pitTax;
+  const refundDue = Math.max(0, (Number(platformWithheldVnd) || 0) - totalTax);
+  const additionalTaxDue = Math.max(0, totalTax - (Number(platformWithheldVnd) || 0));
+  return {
+    annualRevenueVnd: rev,
+    isExempt,
+    businessLicenseFeeVnd: 0,
+    vatTax,
+    pitTax,
+    pitRelief,
+    totalTax,
+    refundDue,
+    additionalTaxDue,
+  };
+}
