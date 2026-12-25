@@ -208,6 +208,7 @@ window.VIETKIT_CONFIG = {
       summary: "5 sheet công thức tự động 100%: Dashboard 50/30/20, Bảng tính Lương Gross–Net chuẩn Luật Thuế TNCN 2026 (5 bậc 5/10/20/30/35%, 15,5tr/6,2tr), Sổ thu chi 12 tháng & Dự toán Tết 2027.",
       price: 59000,
       comparePrice: 119000,
+      demoUrl: "xem-truoc-bo-excel-tro-va-shop.html#tet",
       deliverables: [
         "File Microsoft Excel (.xlsx) & tương thích Google Sheets gồm 5 sheet liên kết tự động",
         "Áp dụng chính xác Luật Thuế TNCN 109/2025/QH15 (5 bậc mới 2026)",
@@ -240,6 +241,7 @@ window.VIETKIT_CONFIG = {
       summary: "Quản lý 5–50 phòng, tự động tính điện nước theo chỉ số cũ/mới, tạo mã VietQR tự động cho từng phòng, phiếu thu 1 chạm gửi Zalo & sổ thu chi 12 tháng.",
       price: 99000,
       comparePrice: 169000,
+      demoUrl: "xem-truoc-bo-excel-tro-va-shop.html#tro",
       deliverables: [
         "File Google Sheets bản chuẩn (tự hiện ảnh mã VietQR trong ô cho cả 50 phòng)",
         "File Microsoft Excel (.xlsx) gồm 6 sheet & hơn 700 công thức tự động",
@@ -256,6 +258,7 @@ window.VIETKIT_CONFIG = {
       summary: "Theo dõi tới 50 SKU & 200 đơn/tháng, tự động trừ phí sàn từng kênh, thuế HKD 1,5%, chi phí hoàn hàng & Ads — nắm chính xác lãi ròng thực tế của shop.",
       price: 99000,
       comparePrice: 169000,
+      demoUrl: "xem-truoc-bo-excel-tro-va-shop.html#shop",
       deliverables: [
         "File Excel & Google Sheets chuẩn gồm 5 sheet liên kết tự động (1.314 công thức)",
         "Tách riêng cấu hình phí Shopee và TikTok Shop, tự xử lý đơn hoàn hàng",
@@ -272,6 +275,7 @@ window.VIETKIT_CONFIG = {
       summary: "Sở hữu trọn bộ cả 2 hệ thống Excel & Google Sheets tự động (Phòng Trọ 50 phòng VietQR + Lãi Lỗ Shopee/TikTok 50 SKU) với giá ưu đãi nhất.",
       price: 149000,
       comparePrice: 198000,
+      demoUrl: "xem-truoc-bo-excel-tro-va-shop.html",
       deliverables: [
         "Trọn bộ PT-EXCEL-PRO (705 công thức Excel + 755 công thức Google Sheets)",
         "Trọn bộ SHOP-EXCEL-PRO (5 sheet liên kết, 1.314 công thức TMĐT 2026)",
