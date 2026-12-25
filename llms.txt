@@ -29,7 +29,7 @@
 ## Done-For-You 48h Automation Services & Accounting Packs
 
 - [Dịch Vụ Tự Động Hóa Vận Hành 48h (490k–1.490k VNĐ)](https://tinhgenshin1906-bot.github.io/vietkit-studio/dich-vu-tu-dong-hoa-48h.html): Fixed-price 48h setup for Excel/Google Sheets automation (`490k`), sub-1s VietQR Landing Pages (`590k`), SePay/Casso Webhook + Google Sheets + Telegram Bot (`790k`), and Multi-Station Warehouse Packing + VietQR Automation (`1.490k`).
-- [Bộ 5 Sổ Kế Toán Hộ Kinh Doanh Chuẩn TT88 & Ngưỡng 1 Tỷ/Năm 2026 (`119k`)](https://tinhgenshin1906-bot.github.io/vietkit-studio/index.html?buy=NON-CODE-SO-HKD-2026): 6-sheet Excel & Google Sheets workbook with 1,114 live formulas (`S1-HKD`, `S3-HKD`, `S6-HKD`, `S7-HKD`, Dashboard 1B VND tracker).
+- [Bộ 5 Sổ Kế Toán Hộ Kinh Doanh Chuẩn TT88 & Ngưỡng 1 Tỷ/Năm 2026 (`119k`)](https://tinhgenshin1906-bot.github.io/vietkit-studio/xem-truoc-so-ke-toan-hkd-2026.html): Interactive 6-sheet preview & downloadable Excel/Google Sheets workbook with 1,114 live formulas (`S1-HKD`, `S3-HKD`, `S6-HKD`, `S7-HKD`, Dashboard 1B VND tracker).
 - [Combo Chủ Shop Toàn Diện 2026 (`349k`)](https://tinhgenshin1906-bot.github.io/vietkit-studio/index.html?buy=COMBO-SHOP-TOAN-DIEN): Lifetime VietPack Cam PRO + Chrome Extension + VietSaoKe PRO + 50-SKU Shop Excel Pro.
 
 ## 4 MIT Open-Source Starters

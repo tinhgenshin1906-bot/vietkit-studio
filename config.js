@@ -191,7 +191,7 @@ window.VIETKIT_CONFIG = {
       summary: "6 sheet liên kết 1.114 công thức tự động (0 VBA — chạy mượt cả Excel & Google Sheets): Dashboard theo dõi ngưỡng miễn thuế 1 tỷ/năm (NĐ 141/2026), Sổ S1-HKD doanh thu & thuế sàn trừ hộ, S3-HKD chi phí SXKD, S6-HKD quỹ tiền mặt, S7-HKD tiền gửi ngân hàng (dán thẳng từ VietSaoKe Pro).",
       price: 119000,
       comparePrice: 229000,
-      demoUrl: "tinh-thue-ho-kinh-doanh-2026.html",
+      demoUrl: "xem-truoc-so-ke-toan-hkd-2026.html",
       deliverables: [
         "File Excel & Google Sheets chuẩn Thông tư 88/2021/TT-BTC gồm 6 sheet & 1.114 công thức tự động (300 dòng mở sẵn)",
         "Tự động cảnh báo ngưỡng miễn thuế 1 tỷ/năm, lệ phí môn bài 0đ & tính số thuế sàn Shopee/TikTok trừ thừa xin hoàn",
