@@ -183,6 +183,23 @@ window.VIETKIT_CONFIG = {
       status: "available"
     },
     {
+      id: "NON-CODE-SO-HKD-2026",
+      code: "HKD26",
+      category: "excel",
+      badge: "Mới 2026 • Chuẩn TT88/2021 & NĐ 141/2026 (1 Tỷ)",
+      title: "Bộ 5 Sổ Kế Toán Hộ Kinh Doanh Chuẩn TT88 & Theo Dõi Ngưỡng Miễn Thuế 1 Tỷ/Năm 2026 (Excel & Sheets)",
+      summary: "6 sheet liên kết 1.114 công thức tự động (0 VBA — chạy mượt cả Excel & Google Sheets): Dashboard theo dõi ngưỡng miễn thuế 1 tỷ/năm (NĐ 141/2026), Sổ S1-HKD doanh thu & thuế sàn trừ hộ, S3-HKD chi phí SXKD, S6-HKD quỹ tiền mặt, S7-HKD tiền gửi ngân hàng (dán thẳng từ VietSaoKe Pro).",
+      price: 119000,
+      comparePrice: 229000,
+      demoUrl: "tinh-thue-ho-kinh-doanh-2026.html",
+      deliverables: [
+        "File Excel & Google Sheets chuẩn Thông tư 88/2021/TT-BTC gồm 6 sheet & 1.114 công thức tự động (300 dòng mở sẵn)",
+        "Tự động cảnh báo ngưỡng miễn thuế 1 tỷ/năm, lệ phí môn bài 0đ & tính số thuế sàn Shopee/TikTok trừ thừa xin hoàn",
+        "Kèm tài liệu hướng dẫn Word (.docx) 5 phút & Checklist 4 bước lập hồ sơ hoàn thuế sàn TMĐT"
+      ],
+      status: "available"
+    },
+    {
       id: "NON-CODE-TAICHINH-2027",
       code: "TC27",
       category: "excel",
