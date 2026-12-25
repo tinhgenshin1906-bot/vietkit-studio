@@ -1,0 +1,40 @@
+# VietKit Studio
+
+> Practical Vietnamese web utilities, offline client-side Fintech/E-Commerce apps, MIT open-source SDKs, and 48-hour fixed-price automation services (zero monthly server fees).
+
+- Website: https://tinhgenshin1906-bot.github.io/vietkit-studio/
+- GitHub Repository: https://github.com/tinhgenshin1906-bot/vietkit-studio
+- Technical Engineering Blog (Hashnode): https://vietkitstudio.hashnode.dev/
+- Contact / 48h Service Inquiries: tinhgenshin1906@gmail.com
+
+## Flagship Production Applications (Live & Free to Try)
+
+- [VietPack Cam Pro (OrderGuard Studio)](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/): 30fps browser packing-video recorder for Shopee, TikTok Shop, and Lazada sellers. Stamps GMT+7 milliseconds, carrier waybill (auto-detects SPX, TikTok, Lazada LEX, GHN, GHTK, J&T, ViettelPost), QC checklist, and Web Crypto SHA-256 tamper-proof hash directly onto video frames. Supports hands-free USB HID barcode scanners, File System Access API local storage, A4 PDF dispute certificates, Chrome Extension MV3, and Node.js TypeScript warehouse sync + SePay webhook.
+- [VietSaoKe Pro (Offline Bank Statement PDF to Excel)](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietsaoke-pro/): 100% client-side offline Vietnamese bank statement parser (VCB, MB, Techcombank, ACB, BIDV, VietinBank) using local `pdfjs-dist` Web Worker coordinate clustering, multi-line Vietnamese narration joining, automatic mathematical running-balance reconciliation (`prev + credit - debit = balance`), and 3-sheet accounting `.xlsx` export. Zero server upload.
+- [VietAutoPay Sheet Engine](https://tinhgenshin1906-bot.github.io/vietkit-studio/vietautopay-demo.html): Zero-server (`0đ/month`) Google Apps Script V8 engine for automated SePay and Casso VietQR bank transfer reconciliation into Google Sheets with `LockService` race-condition protection, `TxId` idempotency, underpayment detection (`PARTIAL_PAID`), automated HTML delivery emails, and Telegram notifications.
+
+## 12 Free Vietnamese Web Tools (No Login Required)
+
+- [Ghép 4 Tem Vận Đơn Shopee/TikTok A6 Lên 1 Tờ A4 (100% Offline)](https://tinhgenshin1906-bot.github.io/vietkit-studio/ghep-4-tem-van-don-a6-len-a4.html): Vector-preserving 4-up/2-up/6-up A6-to-A4 PDF imposition using local `pdf-lib`, cutting paper use by 75% with dashed cut lines, order counters, and unboxing video reminders.
+- [Tính Thuế Hộ Kinh Doanh, Shop Online & Nhà Trọ 2026](https://tinhgenshin1906-bot.github.io/vietkit-studio/tinh-thue-ho-kinh-doanh-2026.html): Updated for Vietnam Decree `141/2026/NĐ-CP` (1 billion VND/year VAT & PIT exemption threshold), Resolution `198/2025/QH15` (abolished business license fee), 30% PIT relief (1B–10B VND), and excess marketplace tax withholding refund calculator.
+- [Tính Hoàn Thuế TNCN 2026 & Thuế Thưởng Tết 2027](https://tinhgenshin1906-bot.github.io/vietkit-studio/quyet-toan-hoan-thue-2026-thuong-tet.html): Annual 2026 PIT refund and 13th-month Tet bonus calculator under Vietnam Law `109/2025/QH15` (15.5M personal / 6.2M dependent deductions, 5 brackets 5/10/20/30/35%).
+- [Tạo Mã Nhúng VietQR & Test Webhook SePay / Casso](https://tinhgenshin1906-bot.github.io/vietkit-studio/tao-nut-vietqr-webhook.html)
+- [Tính Giá Bán, Phí Sàn & Lãi Lỗ Shopee / TikTok Shop 2026](https://tinhgenshin1906-bot.github.io/vietkit-studio/tinh-lai-lo-shopee.html)
+- [Tính Lương Gross – Net & Thuế TNCN 2026](https://tinhgenshin1906-bot.github.io/vietkit-studio/tinh-luong-gross-net.html)
+- [Tạo Phiếu Thu Tiền Phòng Trọ & Hóa Đơn VietQR](https://tinhgenshin1906-bot.github.io/vietkit-studio/phieu-thu-phong-tro.html)
+- [Tạo Hợp Đồng Thuê Phòng Trọ & Bàn Giao Tài Sản (PDF / Word)](https://tinhgenshin1906-bot.github.io/vietkit-studio/tao-hop-dong-thue-tro.html)
+- [Chia Tiền Sân Pickleball, Cầu Lông & Nhóm VietQR](https://tinhgenshin1906-bot.github.io/vietkit-studio/chia-tien-san-vietqr.html)
+- [Tạo Menu QR & Poster Bảng Giá Dán Bàn](https://tinhgenshin1906-bot.github.io/vietkit-studio/menu-qr.html)
+
+## Done-For-You 48h Automation Services & Accounting Packs
+
+- [Dịch Vụ Tự Động Hóa Vận Hành 48h (490k–1.490k VNĐ)](https://tinhgenshin1906-bot.github.io/vietkit-studio/dich-vu-tu-dong-hoa-48h.html): Fixed-price 48h setup for Excel/Google Sheets automation (`490k`), sub-1s VietQR Landing Pages (`590k`), SePay/Casso Webhook + Google Sheets + Telegram Bot (`790k`), and Multi-Station Warehouse Packing + VietQR Automation (`1.490k`).
+- [Bộ 5 Sổ Kế Toán Hộ Kinh Doanh Chuẩn TT88 & Ngưỡng 1 Tỷ/Năm 2026 (`119k`)](https://tinhgenshin1906-bot.github.io/vietkit-studio/index.html?buy=NON-CODE-SO-HKD-2026): 6-sheet Excel & Google Sheets workbook with 1,114 live formulas (`S1-HKD`, `S3-HKD`, `S6-HKD`, `S7-HKD`, Dashboard 1B VND tracker).
+- [Combo Chủ Shop Toàn Diện 2026 (`349k`)](https://tinhgenshin1906-bot.github.io/vietkit-studio/index.html?buy=COMBO-SHOP-TOAN-DIEN): Lifetime VietPack Cam PRO + Chrome Extension + VietSaoKe PRO + 50-SKU Shop Excel Pro.
+
+## 4 MIT Open-Source Starters
+
+- `open-source/vietqr-sepay-apps-script-starter` — SePay webhook to Google Sheets starter
+- `open-source/viet-bank-pdf-coordinate-parser` — PDF.js `(X, Y)` clustering & VND parser
+- `open-source/shopee-tiktok-a6-to-a4-pdf-imposition` — Vector-preserving 4-up A6-to-A4 `pdf-lib` module
+- `open-source/vn-2026-ecom-tax-sdk` — Zero-dependency ES module for Vietnam 2026 PIT, 2026 Household Business Tax (1B VND), Shopee Net Margin/ROAS, and VN carrier detection

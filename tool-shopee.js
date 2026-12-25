@@ -66,7 +66,66 @@
     el("sp-tbody").innerHTML = rows
       .map(([k, v, isRed]) => `<tr><td>${k}</td><td style="font-weight:700; ${isRed ? "color:#dc2626;" : ""}">${v}</td></tr>`)
       .join("");
+
+    window._lastSpState = { price, netRev, profit, marginPct, breakEvenRoas, recListPrice, qty, totalPlatformFee, taxAmt };
   }
+
+  function exportSpPng() {
+    const st = window._lastSpState;
+    if (!st) return;
+    const cvs = document.createElement("canvas");
+    cvs.width = 1080;
+    cvs.height = 600;
+    const ctx = cvs.getContext("2d");
+
+    const grad = ctx.createLinearGradient(0, 0, 1080, 600);
+    grad.addColorStop(0, "#0f172a");
+    grad.addColorStop(1, "#0f766e");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1080, 600);
+
+    ctx.fillStyle = "#5eead4";
+    ctx.font = "bold 22px 'Be Vietnam Pro', Arial, sans-serif";
+    ctx.fillText("PHÂN TÍCH LÃI LỖ & ROAS HÒA VỐN SÀN TMĐT 2026", 48, 62);
+
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillRect(48, 102, 984, 156);
+    ctx.fillStyle = "#99f6e4";
+    ctx.font = "bold 20px 'Be Vietnam Pro', Arial, sans-serif";
+    ctx.fillText("LÃI RÒNG THỰC TẾ / 1 ĐƠN HÀNG (BIÊN LÃI " + st.marginPct.toFixed(1) + "%)", 76, 144);
+    ctx.fillStyle = st.profit >= 0 ? "#4ade80" : "#fb7185";
+    ctx.font = "800 54px 'Be Vietnam Pro', Arial, sans-serif";
+    ctx.fillText((st.profit < 0 ? "-" : "+") + fmt(Math.abs(st.profit)), 76, 218);
+
+    const cards = [
+      ["GIÁ BÁN HIỆN TẠI", fmt(st.price), "#f8fafc"],
+      ["ROAS HÒA VỐN ADS", st.breakEvenRoas > 0 ? st.breakEvenRoas.toFixed(2) + "x" : "Lỗ vốn", "#38bdf8"],
+      ["GIÁ ĐẠT LÃI MỤC TIÊU", st.recListPrice > 0 ? fmt(st.recListPrice) : "N/A", "#fde047"]
+    ];
+    cards.forEach(([lbl, val, col], idx) => {
+      const x = 48 + idx * 336;
+      ctx.fillStyle = "rgba(15,23,42,0.72)";
+      ctx.fillRect(x, 290, 312, 165);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "bold 16px 'Be Vietnam Pro', Arial, sans-serif";
+      ctx.fillText(lbl, x + 22, 336);
+      ctx.fillStyle = col;
+      ctx.font = "800 32px 'Be Vietnam Pro', Arial, sans-serif";
+      ctx.fillText(val, x + 22, 396);
+    });
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "600 18px 'Be Vietnam Pro', Arial, sans-serif";
+    ctx.fillText("Dự kiến " + st.qty + " đơn/tháng: " + (st.profit < 0 ? "Lỗ " : "Lãi ") + fmt(Math.abs(st.profit * st.qty)) + "/tháng • Tính miễn phí tại VietKit Studio", 48, 540);
+
+    const a = document.createElement("a");
+    a.href = cvs.toDataURL("image/png");
+    a.download = "VietKit_PhanTich_LaiLo_Shopee_2026.png";
+    a.click();
+  }
+
+  const spBtn = el("btn-sp-png");
+  if (spBtn) spBtn.addEventListener("click", exportSpPng);
 
   document.querySelectorAll(".mode-tab").forEach((btn) => {
     btn.addEventListener("click", () => {

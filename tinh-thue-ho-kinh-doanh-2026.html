@@ -208,6 +208,10 @@
                   <strong id="hk-diff-val">0đ</strong>
                 </div>
               </div>
+
+              <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="btn-hk-png" class="btn btn-primary btn-sm" style="flex:1;" type="button">📸 Tải Ảnh Kết Quả PNG Gửi Zalo / Kế Toán</button>
+              </div>
             </div>
           </div>
 
@@ -380,7 +384,76 @@
       }
 
       $("hk-upsell").innerHTML = s.upsellHtml;
+      window._lastHkState = { s, annualRev, months, threshold, isExempt, vatTax, pitTax, totalTax, saved, diff, withheld };
     }
+
+    function exportHkPng() {
+      const st = window._lastHkState;
+      if (!st) return;
+      const cvs = document.createElement("canvas");
+      cvs.width = 1080;
+      cvs.height = 600;
+      const ctx = cvs.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 600);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(1, "#115e59");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 600);
+
+      ctx.fillStyle = "#5eead4";
+      ctx.font = "bold 22px 'Be Vietnam Pro', Arial, sans-serif";
+      ctx.fillText("ƯỚC TÍNH THUẾ HỘ KINH DOANH 2026 — NĐ 141/2026 & NQ 198/2025", 48, 60);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "600 20px 'Be Vietnam Pro', Arial, sans-serif";
+      ctx.fillText("Ngành nghề: " + st.s.name, 48, 98);
+
+      // Main card
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.fillRect(48, 128, 984, 150);
+      ctx.fillStyle = "#99f6e4";
+      ctx.font = "bold 20px 'Be Vietnam Pro', Arial, sans-serif";
+      ctx.fillText("TỔNG THUẾ GTGT + TNCN PHẢI NỘP NĂM 2026", 76, 168);
+      ctx.fillStyle = st.isExempt ? "#4ade80" : "#fde047";
+      ctx.font = "800 54px 'Be Vietnam Pro', Arial, sans-serif";
+      ctx.fillText(fmt(st.totalTax), 76, 238);
+
+      ctx.fillStyle = st.isExempt ? "#dcfce7" : "#fef3c7";
+      ctx.fillRect(670, 164, 330, 56);
+      ctx.fillStyle = st.isExempt ? "#166534" : "#92400e";
+      ctx.font = "bold 22px 'Be Vietnam Pro', Arial, sans-serif";
+      ctx.fillText(st.isExempt ? "MIỄN THUẾ (≤ 1 TỶ/NĂM)" : "VƯỢT NGƯỠNG 1 TỶ/NĂM", 696, 200);
+
+      // 3 KPI boxes
+      const cards = [
+        ["DOANH THU NĂM (" + st.months + " THÁNG)", fmt(st.annualRev), "#f8fafc"],
+        ["TIẾT KIỆM SO VỚI MỨC CŨ", "+" + fmt(st.saved), "#4ade80"],
+        [st.diff > 0 ? "THUẾ SÀN TRỪ THỪA (XIN HOÀN)" : "LỆ PHÍ MÔN BÀI 2026", st.diff > 0 ? "+" + fmt(st.diff) : "0đ (Đã bãi bỏ)", "#38bdf8"]
+      ];
+      cards.forEach(([lbl, val, col], idx) => {
+        const x = 48 + idx * 336;
+        ctx.fillStyle = "rgba(15,23,42,0.72)";
+        ctx.fillRect(x, 308, 312, 165);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 16px 'Be Vietnam Pro', Arial, sans-serif";
+        ctx.fillText(lbl, x + 22, 352);
+        ctx.fillStyle = col;
+        ctx.font = "800 30px 'Be Vietnam Pro', Arial, sans-serif";
+        ctx.fillText(val, x + 22, 412);
+      });
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 18px 'Be Vietnam Pro', Arial, sans-serif";
+      ctx.fillText("Tính miễn phí & tải Bộ 5 Sổ Kế Toán HKD TT88 tại: VietKit Studio (tinhgenshin1906-bot.github.io/vietkit-studio)", 48, 548);
+
+      const a = document.createElement("a");
+      a.href = cvs.toDataURL("image/png");
+      a.download = "VietKit_Thue_HoKinhDoanh_2026.png";
+      a.click();
+    }
+
+    $("btn-hk-png").addEventListener("click", exportHkPng);
 
     ["hk-sector", "hk-rev-month", "hk-months", "hk-threshold", "hk-withheld", "hk-relief30"].forEach((id) => {
       $(id).addEventListener("input", render);
