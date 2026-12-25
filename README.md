@@ -1,11 +1,14 @@
-# VietKit Studio — 3 Hệ Thống Production, 10 Công Cụ Web Miễn Phí & Dịch Vụ Tự Động Hóa 48h
+# VietKit Studio — 3 Hệ Thống Production, 12 Công Cụ Web Miễn Phí, Bộ Excel/Sheets 2026 & Dịch Vụ Tự Động Hóa 48h
 
-Bộ giải pháp thực chiến cho nhà bán hàng TMĐT, kế toán, chủ nhà trọ và lập trình viên Việt Nam: nổi bật với **VietPack Cam Pro** (quay video đóng hàng chống bom hàng Shopee/TikTok 30fps SHA-256), **VietSaoKe Pro** (bóc tách sao kê ngân hàng PDF sang Excel 3 sheet 100% offline), **VietAutoPay Sheet Engine** (đối soát VietQR SePay/Casso vào Google Sheets 0đ server), bộ 10 công cụ web miễn phí và dịch vụ tự động hóa 48h.
+Bộ giải pháp thực chiến cho nhà bán hàng TMĐT, hộ kinh doanh, kế toán, chủ nhà trọ và lập trình viên Việt Nam: nổi bật với **VietPack Cam Pro** (quay video đóng hàng chống bom hàng Shopee/TikTok 30fps SHA-256), **VietSaoKe Pro** (bóc tách sao kê ngân hàng PDF sang Excel 3 sheet 100% offline), **VietAutoPay Sheet Engine** (đối soát VietQR SePay/Casso vào Google Sheets 0đ server), bộ **12 công cụ web miễn phí**, **bộ file Excel/Google Sheets không-code (Sổ Kế Toán HKD TT88 2026, Phòng Trọ 30 Phòng, Shop 50 SKU, Quỹ Tết 2027)** và **dịch vụ tự động hóa 48h**.
 
-- **Trang chủ:** https://tinhgenshin1906-bot.github.io/vietkit-studio/
+- **Trang chủ (`27` sản phẩm & dịch vụ):** https://tinhgenshin1906-bot.github.io/vietkit-studio/
 - **Dịch vụ tự động hóa trọn gói 48h (490k–1.490k):** https://tinhgenshin1906-bot.github.io/vietkit-studio/dich-vu-tu-dong-hoa-48h.html
 - **Mở ngay VietPack Cam Pro (Live Studio):** https://tinhgenshin1906-bot.github.io/vietkit-studio/vietpack-cam/
 - **Mở ngay VietSaoKe Pro (PDF → Excel Offline):** https://tinhgenshin1906-bot.github.io/vietkit-studio/vietsaoke-pro/
+- **Xem trước tương tác 6 sheet Sổ Kế Toán HKD TT88 2026 (Ngưỡng 1 Tỷ):** https://tinhgenshin1906-bot.github.io/vietkit-studio/xem-truoc-so-ke-toan-hkd-2026.html
+- **Xem trước tương tác 3 Bộ Excel/Sheets (Phòng Trọ VietQR, Shop 50 SKU, Quỹ Tết 2027):** https://tinhgenshin1906-bot.github.io/vietkit-studio/xem-truoc-bo-excel-tro-va-shop.html
+- **AI & Search Catalog (`llms.txt`):** https://tinhgenshin1906-bot.github.io/vietkit-studio/llms.txt
 
 ---
 
@@ -55,7 +58,15 @@ Toàn bộ 8 hệ thống đều đạt chuẩn **v2.0**: Đăng ký/Đăng nh�
 
 ---
 
-## 3. Cẩm Nang & Hướng Dẫn Thực Chiến 2026 (9 Bài Chuyên Sâu)
+## 3. Bộ File Excel & Google Sheets Tự Động 2026 (Không Cần Biết Code — Xem Trước Sống Trước Khi Mua)
+- **Bộ 5 Sổ Kế Toán Hộ Kinh Doanh Chuẩn Thông Tư 88 & Ngưỡng Miễn Thuế 1 Tỷ/Năm 2026 (`119.000đ`):** 6 sheet (`Dashboard 1 Tỷ`, `S1-HKD`, `S3-HKD`, `S6-HKD`, `S7-HKD`, `Hướng dẫn`), **1.114 công thức sống** (0 VBA, dùng ngay Excel & Google Sheets) + Word hướng dẫn đối soát thuế sàn TMĐT — [👁️ Xem trước 6 sheet tương tác](https://tinhgenshin1906-bot.github.io/vietkit-studio/xem-truoc-so-ke-toan-hkd-2026.html) • [Đặt tải ngay](https://tinhgenshin1906-bot.github.io/vietkit-studio/index.html?buy=NON-CODE-SO-HKD-2026)
+- **Bộ Bảng Tính Quản Lý Phòng Trọ Tự Động (50 Phòng + VietQR Công Thức Trong Ô — `99.000đ`):** Nhập số điện/nước là tự cập nhật tổng tiền & sinh ảnh mã VietQR Napas 247 cho từng phòng — [👁️ Xem thử công thức sống](https://tinhgenshin1906-bot.github.io/vietkit-studio/xem-truoc-bo-excel-tro-va-shop.html#tro) • [Đặt tải ngay](https://tinhgenshin1906-bot.github.io/vietkit-studio/index.html?buy=PT-EXCEL-PRO)
+- **Bộ Bảng Tính Quản Lý Lãi Lỗ Shop Online 50 SKU Shopee/TikTok (`99.000đ`):** Tự tính phí sàn, voucher, hoàn hàng, ROAS hòa vốn & báo cáo lãi ròng từng SKU — [👁️ Xem thử bảng 50 SKU](https://tinhgenshin1906-bot.github.io/vietkit-studio/xem-truoc-bo-excel-tro-va-shop.html#shop) • [Đặt tải ngay](https://tinhgenshin1906-bot.github.io/vietkit-studio/index.html?buy=SHOP-EXCEL-PRO)
+- **File Excel & Sheets Tài Chính Cá Nhân, Quỹ Tết 2027 & Thuế TNCN 2026 (`59.000đ`):** 5 sheet chuẩn biểu thuế 5 bậc mới Luật 109/2025/QH15 + quỹ lì xì/mua sắm Tết 2027 — [👁️ Xem thử 5 sheet](https://tinhgenshin1906-bot.github.io/vietkit-studio/xem-truoc-bo-excel-tro-va-shop.html#tet) • [Đặt tải ngay](https://tinhgenshin1906-bot.github.io/vietkit-studio/index.html?buy=NON-CODE-TAICHINH-2027)
+
+---
+
+## 4. Cẩm Nang & Hướng Dẫn Thực Chiến 2026 (9 Bài Chuyên Sâu)
 - [Thuế Hộ Kinh Doanh 2026: Ngưỡng Miễn Thuế 1 Tỷ Đồng/Năm (NĐ 141/2026) & Bỏ Lệ Phí Môn Bài](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/thue-ho-kinh-doanh-2026-nguong-1-ty-bo-mon-bai.html)
 - [Cách Ghép 4 Đơn Shopee / TikTok Vào 1 Tờ A4 Tiết Kiệm 75% Giấy In (100% Offline)](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/cach-ghep-4-don-shopee-tiktok-vao-1-to-a4.html)
 - [Cách Tính Tiền Hoàn Thuế TNCN 2026 & Thuế Thưởng Tết 2027 (Chuẩn Luật 109/2025/QH15)](https://tinhgenshin1906-bot.github.io/vietkit-studio/huong-dan/cach-tinh-hoan-thue-tncn-2026-va-thuong-tet-2027.html)
@@ -68,5 +79,5 @@ Toàn bộ 8 hệ thống đều đạt chuẩn **v2.0**: Đăng ký/Đăng nh�
 
 ---
 
-## 4. Liên hệ & Hỗ trợ
+## 5. Liên hệ & Hỗ trợ
 - Email: `tinhgenshin1906@gmail.com`
